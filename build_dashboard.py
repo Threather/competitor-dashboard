@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 OUT = ROOT / "docs"
 TODAY = date.today()
+from datetime import datetime
+BUILD = datetime.now().strftime("%Y%m%d%H%M%S")
 NEW_DAYS, ENDED_DAYS, SOON_DAYS, ONE_OFF_DAYS = 7, 30, 5, 7
 
 ORDER = ["PassApp", "Grab", "TADA", "WOWNOW", "Moove", "Limi"]
@@ -295,6 +297,9 @@ ul.gaps{{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}}
 ul.gaps li{{display:grid;grid-template-columns:110px 160px 1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}}
 ul.gaps .op{{display:flex;align-items:center;gap:8px;color:var(--mut)}} ul.gaps .o,ul.gaps .d{{color:var(--dim)}}
 .note{{color:var(--dim);font-size:12px;margin:10px 0 0}}
+.toast{{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:all .25s;display:flex;align-items:center;gap:14px;background:#18181b;border:1px solid #3f3f46;border-radius:8px;padding:10px 12px 10px 16px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:20}}
+.toast.show{{opacity:1;transform:translate(-50%,0);pointer-events:auto}}
+.toast button{{background:var(--fg);color:#09090b;border:0;border-radius:6px;padding:6px 12px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}}
 footer{{color:var(--dim);font-size:12px;margin-top:56px}}
 @media (max-width:900px){{.strip{{grid-template-columns:repeat(3,1fr)}} .cell:nth-child(4){{border-left:0}} .cell:nth-child(n+4){{border-top:1px solid var(--line)}}}}
 @media (max-width:700px){{
@@ -327,6 +332,7 @@ footer{{color:var(--dim);font-size:12px;margin-top:56px}}
 
 <footer>Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since 1 Nov, when collection of the artwork began. Codes with no printed end date stay listed 30 days after their last post.</footer>
 </div>
+<div id="upd" class="toast"><span>New update available</span><button onclick="location.href=location.pathname+'?v='+latest">Refresh</button></div>
 <script>
 const st={{ops:new Set({json.dumps(ops)}),tier:'all',tab:{json.dumps(ops[0])}}};
 const mq=matchMedia('(max-width:700px)');
@@ -348,9 +354,17 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{{
 document.getElementById('dtog').onclick=e=>{{const on=document.body.classList.toggle('dates');
   e.target.classList.toggle('on',on); e.target.textContent=on?'Hide post dates':'Show post dates';}};
 mq.addEventListener('change',apply); apply();
+const BUILD={json.dumps(BUILD)}; let latest=BUILD;
+async function checkUpdate(){{
+  try{{const r=await fetch('version.json?t='+Date.now(),{{cache:'no-store'}});
+    const v=await r.json(); if(v.build&&v.build!==BUILD){{latest=v.build;document.getElementById('upd').classList.add('show');}}}}catch(e){{}}
+}}
+setInterval(checkUpdate,5*60*1000);
+document.addEventListener('visibilitychange',()=>{{if(!document.hidden)checkUpdate();}});
 </script>
 </body></html>"""
 
 (OUT / "index.html").write_text(page, encoding="utf-8")
 (OUT / ".nojekyll").write_text("")
+(OUT / "version.json").write_text(json.dumps({"build": BUILD}))
 print(f"wrote docs/index.html  live {len(live)} ({assumed} no end date)  ended {len(ended)} ({len(gaps)} no replacement)")
