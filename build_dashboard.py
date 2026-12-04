@@ -253,7 +253,8 @@ i{{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}}
 .how,.nr{{font-size:12px;color:var(--dim)}}
 .nr{{margin-top:6px}}
 .cell[data-op="PassApp"] .big{{color:var(--pa)}}
-.bar{{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 0;background:var(--bg)}}
+.hrow{{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:44px 0 12px}} .hrow h2{{margin:0}}
+.bar{{display:flex;gap:2px;align-items:center}}
 .chip,.seg,.tab{{background:transparent;color:var(--dim);border:1px solid transparent;border-radius:6px;padding:0 10px;min-height:34px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}}
 .chip.on,.seg.on,.tab.on{{color:var(--fg);border-color:var(--line);background:#161619}}
 .sep{{width:1px;height:20px;background:var(--line);margin:0 6px}}
@@ -298,9 +299,8 @@ footer{{color:var(--dim);font-size:12px;margin-top:56px}}
 <div class="strip" style="grid-template-columns:repeat({len(strip_cells)},minmax(0,260px))">{"".join(strip_cells)}</div>
 <p class="snote">{esc(strip_note)}</p>
 
-<h2>Running now · {len(live)}</h2>
-<div class="bar">{chips}<span class="sep op"></span>
-<button class="seg on" data-tier="all">All tiers</button><button class="seg" data-tier="tuk-tuk">Tuk-tuk</button><button class="seg" data-tier="car">Car</button><button class="seg" data-tier="bike">Bike</button></div>
+<div class="hrow"><h2>Running now · {len(live)}</h2>
+<div class="bar"><button class="seg on" data-tier="all">All</button><button class="seg" data-tier="tuk-tuk">Tuk-tuk</button><button class="seg" data-tier="car">Car</button><button class="seg" data-tier="bike">Bike</button></div></div>
 <div class="tabs">{tabs}</div>
 <div class="grid">{columns(live)}</div>
 
@@ -323,8 +323,6 @@ function apply(){{
   document.querySelectorAll('ul.gaps li[data-op]').forEach(el=>{{
     el.style.display=(m||st.ops.has(el.dataset.op))?'':'none';}});
 }}
-document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{{
-  const o=b.dataset.op; st.ops.has(o)?st.ops.delete(o):st.ops.add(o); b.classList.toggle('on'); apply();}});
 document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{{
   document.querySelectorAll('.seg').forEach(x=>x.classList.remove('on')); b.classList.add('on'); st.tier=b.dataset.tier; apply();}});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{{
