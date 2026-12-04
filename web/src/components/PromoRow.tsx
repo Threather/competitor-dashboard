@@ -28,20 +28,21 @@ export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
       </span>,
     ),
   )
-  if (p.ends) parts.push(<span key="end">Ends {p.ends}</span>)
+  if (p.ends && !showDate) parts.push(<span key="end">Ends {p.ends}</span>)
 
   return (
-    <div className={`grid gap-x-2.5 border-t px-3.5 py-2.5 first:border-t-0 ${showDate ? "grid-cols-[44px_1fr]" : "grid-cols-1"}`}>
+    <div className={`grid border-t py-2.5 first:border-t-0 ${showDate ? "grid-cols-[40px_1fr_42px] gap-x-2 px-2.5" : "grid-cols-1 gap-x-2.5 px-3.5"}`}>
       {showDate && (
         <div className="border-r pt-0.5 text-xs leading-tight text-muted-foreground">
           {p.since && <div className="text-[10px]">since</div>}
           {p.date}
+          {p.isNew && <div className="mt-1 text-[10px] font-medium text-green-300">New</div>}
         </div>
       )}
       <div className="min-w-0">
         <div className="flex items-baseline justify-between gap-2 text-sm font-semibold">
-          <span>{p.offer}</span>
-          {p.isNew && <span className="text-xs font-medium text-green-300">New</span>}
+          <span className={showDate ? "text-[13px]" : ""}>{p.offer}</span>
+          {p.isNew && !showDate && <span className="text-xs font-medium text-green-300">New</span>}
         </div>
         <div className="mt-0.5 text-xs text-muted-foreground">
           {parts.map((x, i) => (
@@ -68,6 +69,12 @@ export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
           </div>
         )}
       </div>
+      {showDate && (
+        <div className="border-l pt-0.5 pl-2 text-xs leading-tight text-muted-foreground">
+          <div className="text-[10px]">until</div>
+          {p.ends ?? "open"}
+        </div>
+      )}
     </div>
   )
 }
