@@ -60,7 +60,7 @@ def offer_line(p):
     if p["promo_key"] in DRAWS:
         return "Prize draw"
     if p["discount_pct"] and p["cap_riel"]:
-        return f"{p['discount_pct']:g}% off, up to {num(p['cap_riel'])} riel"
+        return f"{p['discount_pct']:g}% off · max {num(p['cap_riel'])}"
     if p["discount_pct"]:
         return f"{p['discount_pct']:g}% off"
     if p["discount_riel"]:
@@ -205,7 +205,7 @@ def columns(items):
     cols = []
     for o in ops:
         mine = sorted([p for p in items if p["operator"] == o], key=lambda p: (p["end_estimated"], p["end_date"]))
-        body = "".join(card(p) for p in mine) or '<p class="empty">Nothing running</p>'
+        body = f'<div class="list">{"".join(card(p) for p in mine)}</div>' if mine else '<p class="empty">Nothing running</p>'
         sub = f' <span class="sub">{NOTE[o]}</span>' if o in NOTE else ""
         cols.append(f'<section class="col" data-op="{o}"><h3>{dot(o)}{o}'
                     f'<span class="n">{len(mine)}</span>{sub}</h3>{body}</section>')
@@ -261,9 +261,10 @@ i{{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-items:start}}
 .col h3{{font-size:13px;font-weight:500;color:var(--mut);margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
 .col h3 .n{{color:var(--dim)}}
-.card{{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px;background:var(--card)}}
-.val{{font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}}
-.meta,.det,.end{{font-size:12px;color:var(--dim);margin-top:4px}}
+.list{{border:1px solid var(--line);border-radius:8px;background:var(--card)}}
+.card{{padding:10px 14px;border-top:1px solid var(--line)}} .card:first-child{{border-top:0}}
+.val{{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}}
+.meta,.det,.end{{font-size:12px;color:var(--dim);margin-top:2px}}
 .code{{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mut)}}
 .tt{{color:var(--pa)}}
 .src{{color:var(--dim);text-decoration:none}} .src:hover{{color:var(--fg)}}
