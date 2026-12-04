@@ -14,6 +14,8 @@ export interface Promo {
   since: boolean
   sortDate: string
   more: string[]
+  scope: "anywhere" | "destination" | "province"
+  place: string | null
 }
 
 export interface Operator {

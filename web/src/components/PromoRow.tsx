@@ -2,6 +2,22 @@ import { useState } from "react"
 import type { Promo } from "@/types"
 
 const TUKTUK = "#E0910F"
+const SCOPE_LABEL = { anywhere: "Anywhere", destination: "Destination", province: "Province" } as const
+
+// Column widths shared by the header row and every promotion row.
+export const gridCols = (showDate: boolean) =>
+  showDate ? "grid-cols-[34px_minmax(0,1fr)_68px_38px]" : "grid-cols-[minmax(0,1fr)_68px]"
+
+export function ListHeader({ showDate }: { showDate: boolean }) {
+  return (
+    <div className={`grid gap-x-2 border-b px-2.5 py-1.5 text-[10px] text-muted-foreground ${gridCols(showDate)}`}>
+      {showDate && <span>Posted</span>}
+      <span>Offer</span>
+      <span>Where</span>
+      {showDate && <span>Until</span>}
+    </div>
+  )
+}
 
 export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
   const [open, setOpen] = useState(false)
@@ -31,20 +47,20 @@ export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
   if (p.ends && !showDate) parts.push(<span key="end">Ends {p.ends}</span>)
 
   return (
-    <div className={`grid border-t py-2.5 first:border-t-0 ${showDate ? "grid-cols-[40px_1fr_42px] gap-x-2 px-2.5" : "grid-cols-1 gap-x-2.5 px-3.5"}`}>
+    <div className={`grid gap-x-2 border-t px-2.5 py-2 first:border-t-0 ${gridCols(showDate)}`}>
       {showDate && (
-        <div className="border-r pt-0.5 text-xs leading-tight text-muted-foreground">
-          {p.since && <div className="text-[10px]">since</div>}
+        <div className="pt-0.5 text-[11px] leading-tight text-muted-foreground">
+          {p.since && <div className="text-[9px]">since</div>}
           {p.date}
-          {p.isNew && <div className="mt-1 text-[10px] font-medium text-green-300">New</div>}
+          {p.isNew && <div className="mt-1 text-[9px] font-medium text-green-300">New</div>}
         </div>
       )}
       <div className="min-w-0">
-        <div className="flex items-baseline justify-between gap-2 text-sm font-semibold">
-          <span className={showDate ? "text-[13px]" : ""}>{p.offer}</span>
-          {p.isNew && !showDate && <span className="text-xs font-medium text-green-300">New</span>}
+        <div className="flex items-baseline justify-between gap-2 text-[13px] leading-snug font-semibold">
+          <span>{p.offer}</span>
+          {p.isNew && !showDate && <span className="text-[11px] font-medium text-green-300">New</span>}
         </div>
-        <div className="mt-0.5 text-xs text-muted-foreground">
+        <div className="mt-0.5 text-[11px] text-muted-foreground">
           {parts.map((x, i) => (
             <span key={i}>
               {i > 0 && " · "}
@@ -62,18 +78,19 @@ export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
           )}
         </div>
         {open && (
-          <div className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+          <div className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
             {p.more.map((m) => (
               <div key={m}>{m}</div>
             ))}
           </div>
         )}
       </div>
+      <div className="pt-0.5 text-[11px] leading-tight">
+        <div className={p.scope === "anywhere" ? "text-muted-foreground" : "text-sky-300"}>{SCOPE_LABEL[p.scope]}</div>
+        {p.place && <div className="mt-0.5 text-[10px] text-muted-foreground">{p.place}</div>}
+      </div>
       {showDate && (
-        <div className="border-l pt-0.5 pl-2 text-xs leading-tight text-muted-foreground">
-          <div className="text-[10px]">until</div>
-          {p.ends ?? "open"}
-        </div>
+        <div className="pt-0.5 text-[11px] leading-tight text-muted-foreground">{p.ends ?? "open"}</div>
       )}
     </div>
   )

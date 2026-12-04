@@ -1,5 +1,5 @@
 {
- "build": "20261204135230",
+ "build": "20261204135802",
  "updated": "4 Dec 2026",
  "latestPost": "4 Dec",
  "running": 24,
@@ -45,7 +45,9 @@
       "Days: Fri-Sun 5pm-6am",
       "For: all riders",
       "No end date printed · last posted 14 Nov"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     },
     {
      "offer": "60% off · max 2,000",
@@ -66,7 +68,9 @@
       "Days: Sat-Sun",
       "For: all riders",
       "No end date printed · last posted 13 Nov"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     },
     {
      "offer": "50% off · max 2,000",
@@ -86,7 +90,9 @@
       "Uses: 2",
       "For: all riders",
       "No end date printed · last posted 11 Nov"
-     ]
+     ],
+     "scope": "destination",
+     "place": "emart24 stores"
     },
     {
      "offer": "50% off · max 3,000",
@@ -107,7 +113,9 @@
       "For: all riders",
       "No end date printed · last posted 30 Nov",
       "Partners: 7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Block 21 by VNL, Borey Garnet, Borey Heng Heang City, Concord Party KTV, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Hanuman Fitness, JD Polman Hotel & Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel & Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai & Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School"
-     ]
+     ],
+     "scope": "destination",
+     "place": "Partner places"
     },
     {
      "offer": "60% off · max 2,000",
@@ -125,10 +133,12 @@
      "sortDate": "2026-11-02",
      "more": [
       "Uses: 2 per week",
-      "Days: Mon-Thu 6am-10pm",
+      "Days: Mon-Thu",
       "For: all riders",
       "No end date printed · last posted 11 Nov"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     },
     {
      "offer": "Prize draw",
@@ -145,7 +155,9 @@
      "sortDate": "2026-08-01",
      "more": [
       "For: all riders"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     }
    ]
   },
@@ -172,7 +184,9 @@
      "more": [
       "Uses: 4",
       "For: all riders"
-     ]
+     ],
+     "scope": "destination",
+     "place": "Royal Palace park, Siem Reap"
     },
     {
      "offer": "60% off · max 4,000",
@@ -191,7 +205,9 @@
      "more": [
       "Uses: 4",
       "For: all riders"
-     ]
+     ],
+     "scope": "province",
+     "place": "Siem Reap"
     },
     {
      "offer": "60% off · max 3,000",
@@ -211,7 +227,9 @@
       "Uses: 10 per month",
       "Days: Mon-Thu",
       "For: existing riders"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     },
     {
      "offer": "Prize draw",
@@ -231,7 +249,9 @@
      "more": [
       "For: all riders",
       "No end date printed · last posted 18 Nov"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     },
     {
      "offer": "8,000 riel off",
@@ -249,7 +269,9 @@
      "sortDate": "2026-11-10",
      "more": [
       "For: Oriental Bank Mastercard holders"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     },
     {
      "offer": "70% off · max 7,000",
@@ -269,7 +291,9 @@
      "more": [
       "Uses: 2",
       "For: new riders"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     },
     {
      "offer": "70% off · max 3,000",
@@ -287,7 +311,9 @@
      "more": [
       "Uses: 5",
       "For: existing riders"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     }
    ]
   },
@@ -315,7 +341,9 @@
      "more": [
       "Uses: 2",
       "For: all riders"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     },
     {
      "offer": "70% off · max 2,000",
@@ -335,7 +363,9 @@
      "more": [
       "Uses: 5",
       "For: all riders"
-     ]
+     ],
+     "scope": "province",
+     "place": "Siem Reap"
     },
     {
      "offer": "30% off · max 1,000",
@@ -353,7 +383,9 @@
      "more": [
       "Uses: 10, max 4 a day",
       "For: all riders"
-     ]
+     ],
+     "scope": "province",
+     "place": "Phnom Penh, Siem Reap"
     },
     {
      "offer": "10,000 riel off",
@@ -370,7 +402,9 @@
      "sortDate": "2026-11-30",
      "more": [
       "No end date printed · last posted 30 Nov"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     },
     {
      "offer": "80% off · max 3,000",
@@ -389,7 +423,9 @@
       "Uses: 5",
       "For: existing riders",
       "No end date printed · last posted 16 Nov"
-     ]
+     ],
+     "scope": "destination",
+     "place": "Airport"
     },
     {
      "offer": "3,000 riel off",
@@ -409,7 +445,9 @@
       "Days: Fri",
       "For: all riders",
       "No end date printed · last posted 13 Nov"
-     ]
+     ],
+     "scope": "destination",
+     "place": "Koh Norea"
     },
     {
      "offer": "Prize draw",
@@ -427,7 +465,9 @@
      "more": [
       "For: all riders",
       "No end date printed · last posted 3 Dec"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     },
     {
      "offer": "80% off · max 3,000",
@@ -447,7 +487,9 @@
       "Days: Fri-Sun",
       "For: all riders",
       "No end date printed · last posted 5 Nov"
-     ]
+     ],
+     "scope": "province",
+     "place": "Siem Reap"
     }
    ]
   },
@@ -482,7 +524,9 @@
       "Uses: unlimited",
       "For: riders who register on Telegram",
       "No end date printed · last posted 4 Dec"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     },
     {
      "offer": "$0.99 a month for 20 coupons",
@@ -490,8 +534,7 @@
      "isCode": false,
      "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid0zr3sQ1QTyyrAgbgLu9omYDgk1nyrKBFCCV1yxFwbyD6XbuDaj4tNdmJq2YG216HRl",
      "tiers": [
-      "tuk-tuk",
-      "car"
+      "all"
      ],
      "ends": null,
      "isNew": false,
@@ -501,7 +544,9 @@
      "more": [
       "For: all riders",
       "No end date printed · last posted 12 Nov"
-     ]
+     ],
+     "scope": "anywhere",
+     "place": null
     }
    ]
   },
@@ -527,7 +572,9 @@
      "more": [
       "For: new riders",
       "No end date printed · last posted 27 Nov"
-     ]
+     ],
+     "scope": "province",
+     "place": "Sihanoukville"
     }
    ]
   }

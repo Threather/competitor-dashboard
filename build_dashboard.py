@@ -205,6 +205,8 @@ def promo(p):
         "since": since,
         "sortDate": min(p["start_date"] or p["first_seen"], p["first_seen"]),
         "more": more,
+        "scope": p["scope"],
+        "place": p["place"],
     }
 
 

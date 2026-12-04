@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import type { DashboardData, Tier } from "@/types"
 import { OperatorMark } from "./OperatorMark"
-import { PromoRow } from "./PromoRow"
+import { ListHeader, PromoRow } from "./PromoRow"
 
 type Filter = "all" | Exclude<Tier, "all">
 
@@ -45,7 +45,7 @@ export function RunningNow({ data }: { data: DashboardData }) {
         ))}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] sm:items-start">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:items-start">
         {data.operators.map((o) => {
           const rows = o.promos.filter((p) => match(p.tiers))
           return (
@@ -57,7 +57,8 @@ export function RunningNow({ data }: { data: DashboardData }) {
                 {o.note && <span className="w-full text-xs font-normal text-muted-foreground">{o.note}</span>}
               </h3>
               {rows.length ? (
-                <div className="rounded-lg border bg-card">
+                <div className="overflow-hidden rounded-lg border bg-card">
+                  <ListHeader showDate={showDate} />
                   {rows.map((p) => (
                     <PromoRow key={p.name + p.offer + p.sortDate} p={p} showDate={showDate} />
                   ))}

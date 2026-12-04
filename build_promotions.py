@@ -50,6 +50,35 @@ EXTRA_CODES = {  # code seen only in notes -> its terms
                       audience="new riders", end_date="2026-12-31",
                       notes="New-rider code shown beside NOVEMBER, DAYOFF, GRABXMAS, OMTUK26 and the Kampot launch."),
 }
+# Where a promotion can be used. Anything not listed is "anywhere".
+#   destination = only trips to or from a named place
+#   province    = only inside a province or city
+# Read off each promotion's artwork and caption, 4 Dec 2026.
+SCOPE = {
+    ("Grab", "CJCC2026"): ("destination", "CJCC, Phnom Penh"),
+    ("Grab", "DONATION"): ("destination", "Orchid de Royale"),
+    ("Grab", "FRANCOPHONIE"): ("destination", "Francophonie venues"),
+    ("Grab", "IFLF2026"): ("destination", "Coconut Park, Koh Norea"),
+    ("Grab", "KPSFMIN"): ("destination", "WEE-DC"),
+    ("Grab", "MANULIFE"): ("destination", "Royal Palace park, Siem Reap"),
+    ("Grab", "WELCOMEKH"): ("destination", "Airports"),
+    ("Grab", "RUNWITHGRAB"): ("province", "Siem Reap"),
+    ("Grab", "OMTUK26"): ("province", "Provinces only"),
+    ("PassApp", "EMART24"): ("destination", "emart24 stores"),
+    ("PassApp", "FRANCOPHONIE"): ("destination", "Koh Pich expo"),
+    ("PassApp", "GO2BUS"): ("destination", "Bus stations"),
+    ("PassApp", "KHEXPO"): ("destination", "Koh Pich expo"),
+    ("PassApp", "PASSAPP-PARTNERS"): ("destination", "Partner places"),
+    ("TADA", "DDDANCHOR"): ("destination", "Koh Norea"),
+    ("TADA", "TADACAR80"): ("destination", "Airport"),
+    ("TADA", "GLOWINGNIGHT"): ("province", "Siem Reap"),
+    ("TADA", "HELLOBIKE"): ("province", "Siem Reap"),
+    ("TADA", "TADA-CAPS"): ("province", "Siem Reap"),
+    ("TADA", "BIKEDEC"): ("province", "Phnom Penh, Siem Reap"),
+    ("Limi", "LIMI-STARBUCKS"): ("destination", "Starbucks, Sihanoukville"),
+    ("Limi", "LIMI-UMALL"): ("destination", "UMALL, Sihanoukville"),
+    ("Limi", "LIMI-NEWUSER"): ("province", "Sihanoukville"),
+}
 FIELDS = ["discount_pct", "discount_riel", "cap_riel", "uses", "days", "tier", "audience", "funded_by"]
 
 c = sqlite3.connect(DB)
@@ -82,7 +111,7 @@ create table promotions (
   tier TEXT, audience TEXT, funded_by TEXT, partners TEXT,
   start_date TEXT, end_date TEXT, end_estimated INTEGER,
   first_seen TEXT, last_seen TEXT, n_images INTEGER, n_posts INTEGER,
-  hero_sha256 TEXT, summary TEXT, PRIMARY KEY (promo_key, operator));
+  hero_sha256 TEXT, summary TEXT, scope TEXT, place TEXT, PRIMARY KEY (promo_key, operator));
 create table promotion_images (promo_key TEXT, operator TEXT, sha256 TEXT, PRIMARY KEY (promo_key, operator, sha256));
 """)
 
@@ -110,11 +139,12 @@ def build(key, op, imgs, extra=None):
         rec["funded_by"] = "Destination partners"
     hero = max(imgs, key=lambda i: (i["category"] == "rider promo", bool(i["code"]), len(i["image_text"] or ""), i["bytes"]))
     summary = (extra or {}).get("notes") or max((i["notes"] or "" for i in imgs), key=len)
-    c.execute("insert into promotions values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+    scope, place = SCOPE.get((op, key), ("anywhere", None))
+    c.execute("insert into promotions values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
         key, op, TITLES.get(key, key), rec["discount_pct"], rec["discount_riel"], rec["cap_riel"],
         rec["uses"], rec["days"], rec["tier"], rec["audience"], rec["funded_by"], partners,
         min(starts) if starts else seen[0], end, est, seen[0], seen[-1],
-        len(imgs), len({i["post"] for i in imgs}), hero["sha"], summary))
+        len(imgs), len({i["post"] for i in imgs}), hero["sha"], summary, scope, place))
     c.executemany("insert or ignore into promotion_images values (?,?,?)", [(key, op, i["sha"]) for i in imgs])
 
 q = """select r.sha256, r.promo_key, p.competitor, po.posted_date, po.post_uid, r.category, r.promo_code,
