@@ -139,7 +139,15 @@ def strip_candidates(o, aud):
     return [p for p in live
             if p["operator"] == o and ({"tuk-tuk", "all"} & set(tiers(p["tier"])))
             and p["promo_key"] not in DRAWS and p["promo_key"] not in PAID
-            and not (p["funded_by"] or p["partners"]) and audience(p["audience"]) == aud]
+            and not (p["funded_by"] or p["partners"]) and audience(p["audience"]) == aud
+            and not is_event(p)]
+
+
+def is_event(p):
+    """Short event codes (a week or less, printed end date) are left out of the monthly strip."""
+    if p["end_estimated"]:
+        return False
+    return (date.fromisoformat(p["end_date"]) - date.fromisoformat(p["start_date"])).days <= ONE_OFF_DAYS
 
 
 def monthly(p):
@@ -171,8 +179,9 @@ for o in ops:
     else:
         no_code.append(o)
 strip_note = " · ".join(x for x in (
-    no_code and f"No tuk-tuk code: {', '.join(no_code)}",
-    no_cap and f"Cap not printed: {', '.join(no_cap)}") if x)
+    no_code and f"No standing tuk-tuk code: {', '.join(no_code)}",
+    no_cap and f"Cap not printed: {', '.join(no_cap)}",
+    "Event codes of a week or less are left out") if x)
 
 
 # ---------- cards ----------
