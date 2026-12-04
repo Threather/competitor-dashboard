@@ -17,7 +17,7 @@ export function RunningNow({ data }: { data: DashboardData }) {
   return (
     <section className="mt-11">
       <Button variant="outline" size="sm" className="text-xs" onClick={() => setShowDate(!showDate)}>
-        {showDate ? "Hide post dates" : "Show post dates"}
+        {showDate ? "Hide details" : "Show details"}
       </Button>
 
       <div className="mt-3.5 mb-3 flex flex-wrap items-end justify-between gap-3">

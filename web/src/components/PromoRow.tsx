@@ -6,9 +6,10 @@ const SCOPE_LABEL = { anywhere: "Anywhere", destination: "Destination", province
 
 // Column widths shared by the header row and every promotion row.
 export const gridCols = (showDate: boolean) =>
-  showDate ? "grid-cols-[34px_minmax(0,1fr)_68px_38px]" : "grid-cols-[minmax(0,1fr)_68px]"
+  showDate ? "grid-cols-[34px_minmax(0,1fr)_68px_38px]" : "grid-cols-1"
 
 export function ListHeader({ showDate }: { showDate: boolean }) {
+  if (!showDate) return null
   return (
     <div className={`grid gap-x-2 border-b px-2.5 py-1.5 text-[10px] text-muted-foreground ${gridCols(showDate)}`}>
       {showDate && <span>Posted</span>}
@@ -85,10 +86,10 @@ export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
           </div>
         )}
       </div>
-      <div className="pt-0.5 text-[11px] leading-tight">
+      {showDate && (<div className="pt-0.5 text-[11px] leading-tight">
         <div className={p.scope === "anywhere" ? "text-muted-foreground" : "text-sky-300"}>{SCOPE_LABEL[p.scope]}</div>
         {p.place && <div className="mt-0.5 text-[10px] text-muted-foreground">{p.place}</div>}
-      </div>
+      </div>)}
       {showDate && (
         <div className="pt-0.5 text-[11px] leading-tight text-muted-foreground">{p.ends ?? "open"}</div>
       )}
