@@ -69,26 +69,6 @@ for r in range(2, ws.max_row + 1):
 ws.freeze_panes = "A2"
 ws.auto_filter.ref = ws.dimensions
 
-# Summary: posts per operator per month
-s = wb.create_sheet("Summary")
-months = [m for (m,) in c.execute(
-    "select distinct substr(posted_date,1,7) from posts where posted_date is not null order by 1")]
-counts = {(o, m): n for o, m, n in c.execute("""
-  select p.competitor, substr(posted_date,1,7), count(*)
-  from posts po join pages p using(page_slug) group by 1,2""")}
-ops = [o for o in ORDER if any(k[0] == o for k in counts)] + \
-      sorted({k[0] for k in counts} - set(ORDER))
-s.append(["Posts per month"] + months + ["Total"])
-for o in ops:
-    vals = [counts.get((o, m), 0) for m in months]
-    s.append([o] + vals + [sum(vals)])
-for cell in s[1]:
-    cell.font = Font(bold=True, color="FFFFFF")
-    cell.fill = PatternFill("solid", fgColor="27272A")
-s.column_dimensions["A"].width = 18
-s.append([])
-s.append(["Note: count of Facebook posts on each operator's pages. Image links open files in data/media, so keep this workbook in the Competitor Social folder."])
-
 # Image reads: one row per read image, ride-related only (not-ride rows stay in the db)
 ir = wb.create_sheet("Image reads")
 ir_head = ["Date", "Operator", "Category", "Promo code", "Discount %", "Discount riel",
@@ -127,6 +107,6 @@ for row in ir.iter_rows(min_row=2):
 ir.freeze_panes = "A2"
 ir.auto_filter.ref = ir.dimensions
 
-wb._sheets = [wb["Summary"], wb["Image reads"], wb["Posts"]]
+wb._sheets = [wb["Image reads"], wb["Posts"]]
 wb.save(OUT)
 print(f"wrote {OUT.name}: {len(rows)} posts, {sum(len(v) for v in imgs.values())} image links")
