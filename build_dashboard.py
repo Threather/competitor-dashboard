@@ -186,12 +186,11 @@ strip_note = " · ".join(x for x in (
 
 # ---------- cards ----------
 def card(p):
-    new = '<b class="new">New</b> ' if p["first_seen"] >= new_cut else ""
+    tag = '<span class="tag new">New</span>' if p["first_seen"] >= new_cut else ""
     if p["start_date"] and p["start_date"] < p["first_seen"]:
-        when = f"Since {fmt_date(p['start_date'])}"          # printed start, before our first post
+        when = f"<small>since</small><br>{fmt_date(p['start_date'])}"   # printed start, before our first post
     else:
-        when = f"Posted {fmt_date(p['first_seen'])}"
-    tag = f'<span class="tag">{new}{when}</span>'
+        when = fmt_date(p["first_seen"])
     tt = tiers(p["tier"])
     tier_txt = " · ".join(f'<span class="{"tt" if t == "tuk-tuk" else ""}">{"all" if t == "all" else t}</span>' for t in tt)
     link = post_link(p)
@@ -211,8 +210,9 @@ def card(p):
         more.append("Partners: " + p["partners"].replace("; ", ", "))
     det = f'<details><summary></summary><p>{"<br>".join(esc(m) for m in more)}</p></details>' if more else ""
     return f"""<article class="card" data-op="{p['operator']}" data-tier="{' '.join(tt)}">
+<div class="dt">{when}</div><div class="bd">
 <div class="val">{esc(offer_line(p))}{tag}</div>
-<div class="meta">{name}{' · ' if name else ''}{tier_txt}{f' · {end}' if end else ''}{det}</div></article>"""
+<div class="meta">{name}{' · ' if name else ''}{tier_txt}{f' · {end}' if end else ''}{det}</div></div></article>"""
 
 
 def columns(items):
@@ -277,14 +277,17 @@ i{{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}}
 .col h3{{font-size:13px;font-weight:500;color:var(--mut);margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
 .col h3 .n{{color:var(--dim)}}
 .list{{border:1px solid var(--line);border-radius:8px;background:var(--card)}}
-.card{{padding:10px 14px;border-top:1px solid var(--line)}} .card:first-child{{border-top:0}}
+.card{{padding:10px 14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr}}
+.dt{{display:none;font-size:12px;color:var(--dim);line-height:1.3;padding-top:2px}} .dt small{{font-size:10px}}
+body.dates .card{{grid-template-columns:44px 1fr;column-gap:10px}} body.dates .dt{{display:block;border-right:1px solid var(--line)}}
+.dtog{{background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:0 10px;min-height:30px;font:inherit;font-size:12px;cursor:pointer}} .dtog.on{{color:var(--fg);background:#161619}} .card:first-child{{border-top:0}}
 .val{{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}}
 .meta,.det,.end{{font-size:12px;color:var(--dim);margin-top:2px}}
 .code{{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mut)}}
 .tt{{color:var(--pa)}}
 .src{{color:var(--dim);text-decoration:none}} .src:hover{{color:var(--fg)}}
 .tag{{font-size:11px;font-weight:500;white-space:nowrap}}
-.tag{{color:var(--dim);font-weight:400;font-size:12px}} .tag .new{{color:#86efac;font-weight:500}}
+.tag.new{{color:#86efac;font-size:12px;font-weight:500}}
 details{{display:inline;font-size:12px;color:var(--dim)}} summary{{display:inline;cursor:pointer;list-style:none;margin-left:6px}} summary::-webkit-details-marker{{display:none}} summary::after{{content:"···";letter-spacing:1px}} details[open] p{{display:block}} details p{{margin:6px 0 0;line-height:1.6}}
 .nm{{color:var(--mut)}} a.code{{text-decoration:none}} a.code:hover{{color:var(--fg)}}
 .empty{{color:var(--dim);font-size:13px;margin:0;padding:4px 0}}
@@ -313,7 +316,8 @@ footer{{color:var(--dim);font-size:12px;margin-top:56px}}
 <div class="strip" style="grid-template-columns:repeat({len(strip_cells)},minmax(0,260px))">{"".join(strip_cells)}</div>
 <p class="snote">{esc(strip_note)}</p>
 
-<div class="hrow"><h2>Running now · {len(live)}</h2>
+<button class="dtog" id="dtog" style="margin-top:40px">Show post dates</button>
+<div class="hrow" style="margin-top:14px"><h2>Running now · {len(live)}</h2>
 <div class="bar"><button class="seg on" data-tier="all">All</button><button class="seg" data-tier="tuk-tuk">Tuk-tuk</button><button class="seg" data-tier="car">Car</button><button class="seg" data-tier="bike">Bike</button></div></div>
 <div class="tabs">{tabs}</div>
 <div class="grid">{columns(live)}</div>
@@ -321,7 +325,7 @@ footer{{color:var(--dim);font-size:12px;margin-top:56px}}
 <h2>Ended, not replaced</h2>
 <ul class="gaps">{gap_rows}</ul>
 
-<footer>Facebook posts, terms as printed. Value = cap × uses. "Posted" is the first post since 1 Nov, when collection of the artwork began. Codes with no printed end date stay listed 30 days after their last post.</footer>
+<footer>Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since 1 Nov, when collection of the artwork began. Codes with no printed end date stay listed 30 days after their last post.</footer>
 </div>
 <script>
 const st={{ops:new Set({json.dumps(ops)}),tier:'all',tab:{json.dumps(ops[0])}}};
@@ -341,6 +345,8 @@ document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{{
   document.querySelectorAll('.seg').forEach(x=>x.classList.remove('on')); b.classList.add('on'); st.tier=b.dataset.tier; apply();}});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{{
   st.tab=b.dataset.op; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.op===st.tab)); apply();}});
+document.getElementById('dtog').onclick=e=>{{const on=document.body.classList.toggle('dates');
+  e.target.classList.toggle('on',on); e.target.textContent=on?'Hide post dates':'Show post dates';}};
 mq.addEventListener('change',apply); apply();
 </script>
 </body></html>"""
