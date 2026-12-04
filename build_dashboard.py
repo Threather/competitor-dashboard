@@ -3,7 +3,7 @@
     python build_promotions.py   # first, if new images were read
     python build_dashboard.py
 
-Writes docs/index.html (text only). Only derived text goes into docs/ -- never the db.
+Writes docs/index.html (text only) plus docs/logo.png (PassApp logo, kept in the repo). Only derived text goes into docs/ -- never the db.
 Minimal layout: tuk-tuk strip -> running now (cards) -> ended without a replacement.
 """
 import html, json, re, sqlite3, sys
@@ -221,12 +221,14 @@ page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Ride-hailing promotions</title>
+<link rel="icon" href="logo.png">
 <style>
 :root{{--bg:#09090b;--card:#0f0f12;--line:#232327;--mut:#b4b4bc;--dim:#85858e;--fg:#fafafa;--pa:#E0910F}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}}
 .wrap{{max-width:1400px;margin:0 auto;padding:40px 28px 72px}}
 h1{{font-size:20px;font-weight:600;margin:0}}
+.brand{{display:flex;align-items:center;gap:14px}} .brand img{{border-radius:10px;flex:none}}
 .upd{{color:var(--dim);font-size:13px;margin:2px 0 0}}
 h2{{font-size:13px;font-weight:500;color:var(--dim);margin:44px 0 12px}}
 i{{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}}
@@ -279,8 +281,8 @@ footer{{color:var(--dim);font-size:12px;margin-top:56px}}
   ul.gaps li{{grid-template-columns:1fr auto}} ul.gaps .o{{grid-column:1/-1}}
 }}
 </style></head><body><div class="wrap">
-<h1>Ride-hailing promotions</h1>
-<p class="upd">Updated {TODAY.day} {TODAY.strftime('%b %Y')} · posts collected to {fmt_date(latest_post)}</p>
+<div class="brand"><img src="logo.png" alt="PassApp" width="40" height="40"><div><h1>Ride-hailing promotions</h1>
+<p class="upd">Updated {TODAY.day} {TODAY.strftime('%b %Y')} · posts collected to {fmt_date(latest_post)}</p></div></div>
 
 <h2>Tuk-tuk · the most one code saves a rider in a month</h2>
 <div class="strip" style="grid-template-columns:repeat({len(strip_cells)},minmax(0,260px))">{"".join(strip_cells)}</div>
