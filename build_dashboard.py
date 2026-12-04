@@ -318,7 +318,7 @@ footer{{color:var(--dim);font-size:12px;margin-top:56px}}
 <div class="brand"><img src="logo-passapp.png" alt="PassApp" width="40" height="40"><div><h1>Ride-hailing promotions</h1>
 <p class="upd">Updated {TODAY.day} {TODAY.strftime('%b %Y')} · posts collected to {fmt_date(latest_post)}</p></div></div>
 
-<h2>Tuk-tuk · the most one code saves a rider in a month</h2>
+<h2>Biggest tuk-tuk saving in a month from a promotion</h2>
 <div class="strip" style="grid-template-columns:repeat({len(strip_cells)},minmax(0,260px))">{"".join(strip_cells)}</div>
 <p class="snote">{esc(strip_note)}</p>
 
