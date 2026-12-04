@@ -220,7 +220,8 @@ def card(p):
 def columns(items):
     cols = []
     for o in ops:
-        mine = sorted([p for p in items if p["operator"] == o], key=lambda p: (p["end_estimated"], p["end_date"]))
+        mine = sorted([p for p in items if p["operator"] == o],               # newest first, by the date shown
+                      key=lambda p: min(p["start_date"] or p["first_seen"], p["first_seen"]), reverse=True)
         body = f'<div class="list">{"".join(card(p) for p in mine)}</div>' if mine else '<p class="empty">Nothing running</p>'
         sub = f' <span class="sub">{NOTE[o]}</span>' if o in NOTE else ""
         cols.append(f'<section class="col" data-op="{o}"><h3>{dot(o)}{o}'
