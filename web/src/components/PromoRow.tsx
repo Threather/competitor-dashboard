@@ -45,7 +45,8 @@ export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
       </span>,
     ),
   )
-  if (p.ends && !showDate) parts.push(<span key="end">Ends {p.ends}</span>)
+  if (p.ended && !showDate) parts.push(<span key="end" className="text-red-300/80">Ended {p.endedOn}</span>)
+  else if (p.ends && !showDate) parts.push(<span key="end">Ends {p.ends}</span>)
 
   return (
     <div className={`grid gap-x-2 border-t px-2.5 py-2 first:border-t-0 ${gridCols(showDate)}`}>
@@ -53,13 +54,13 @@ export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
         <div className="pt-0.5 text-[11px] leading-tight text-muted-foreground">
           {p.since && <div className="text-[9px]">since</div>}
           {p.date}
-          {p.isNew && <div className="mt-1 text-[9px] font-medium text-green-300">New</div>}
+          {p.isNew && !p.ended && <div className="mt-1 text-[9px] font-medium text-green-300">New</div>}
         </div>
       )}
-      <div className="min-w-0">
+      <div className={`min-w-0 ${p.ended ? "opacity-60" : ""}`}>
         <div className="flex items-baseline justify-between gap-2 text-[13px] leading-snug font-semibold">
           <span>{p.offer}</span>
-          {p.isNew && !showDate && <span className="text-[11px] font-medium text-green-300">New</span>}
+          {p.isNew && !p.ended && !showDate && <span className="text-[11px] font-medium text-green-300">New</span>}
         </div>
         <div className="mt-0.5 text-[11px] text-muted-foreground">
           {parts.map((x, i) => (
@@ -91,7 +92,16 @@ export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
         {p.place && <div className="mt-0.5 text-[10px] text-muted-foreground">{p.place}</div>}
       </div>)}
       {showDate && (
-        <div className="pt-0.5 text-[11px] leading-tight text-muted-foreground">{p.ends ?? "open"}</div>
+        <div className="pt-0.5 text-[11px] leading-tight text-muted-foreground">
+          {p.ended ? (
+            <span className="text-red-300/80">
+              <span className="block text-[9px]">ended</span>
+              {p.endedOn}
+            </span>
+          ) : (
+            p.ends ?? "open"
+          )}
+        </div>
       )}
     </div>
   )

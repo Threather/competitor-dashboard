@@ -16,6 +16,10 @@ export interface Promo {
   more: string[]
   scope: "anywhere" | "destination" | "province"
   place: string | null
+  startISO: string
+  endISO: string
+  ended: boolean
+  endedOn: string
 }
 
 export interface Operator {
@@ -33,14 +37,6 @@ export interface StripCell {
   how: string
 }
 
-export interface Gap {
-  op: string
-  logo: string | null
-  color: string
-  name: string
-  ended: string
-}
-
 export interface DashboardData {
   build: string
   updated: string
@@ -48,6 +44,12 @@ export interface DashboardData {
   running: number
   strip: { cells: StripCell[]; note: string }
   operators: Operator[]
-  gaps: Gap[]
+  today: string
+  historyFrom: string
   footer: string
+}
+
+export interface DateRange {
+  from: string
+  to: string
 }

@@ -207,12 +207,17 @@ def promo(p):
         "more": more,
         "scope": p["scope"],
         "place": p["place"],
+        "startISO": min(p["start_date"] or p["first_seen"], p["first_seen"]),
+        "endISO": p["end_date"],
+        "ended": p["end_date"] < TODAY.isoformat(),
+        "endedOn": fmt_date(p["end_date"]),
     }
 
 
 operators = []
 for o in ops:
-    mine = sorted((promo(p) for p in live if p["operator"] == o), key=lambda x: x["sortDate"], reverse=True)
+    # every promotion since 1 Nov, running and ended; the app filters by date
+    mine = sorted((promo(p) for p in promos if p["operator"] == o), key=lambda x: x["sortDate"], reverse=True)
     operators.append({"name": o, "color": COLOR[o], "logo": LOGO.get(o), "note": NOTE.get(o), "promos": mine})
 
 res = [(p, *successor(p)) for p in ended]
@@ -225,8 +230,8 @@ data = {
     "running": len(live),
     "strip": {"cells": strip_cells, "note": strip_note},
     "operators": operators,
-    "gaps": [{"op": p["operator"], "logo": LOGO.get(p["operator"]), "color": COLOR[p["operator"]],
-              "name": label(p), "ended": fmt_date(p["end_date"])} for p in gaps],
+    "today": TODAY.isoformat(),
+    "historyFrom": min(p["first_seen"] for p in promos),
     "footer": ("Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since "
                "1 Nov, when collection of the artwork began. Codes with no printed end date stay listed "
                "30 days after their last post."),

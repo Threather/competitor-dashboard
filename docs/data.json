@@ -1,6 +1,6 @@
 {
- "build": "20261204140211",
- "updated": "4 Dec 2026, 2:02 pm",
+ "build": "20261204141045",
+ "updated": "4 Dec 2026, 2:10 pm",
  "latestPost": "4 Dec",
  "running": 24,
  "strip": {
@@ -28,6 +28,55 @@
    "note": null,
    "promos": [
     {
+     "offer": "70% off · max 3,000",
+     "name": "BLACKFRIDAY",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0YtNREbEaiRSKSNrak4F9ufeVFVb7DMCeuna6bjqz4YVWHEbxDTZ52LS3T5KmCDnAl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "30 Nov",
+     "isNew": false,
+     "date": "25 Nov",
+     "since": false,
+     "sortDate": "2026-11-25",
+     "more": [
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-25",
+     "endISO": "2026-11-30",
+     "ended": true,
+     "endedOn": "30 Nov"
+    },
+    {
+     "offer": "50% off · max 2,000",
+     "name": "OMTUK",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0EojZYaGcWQtQmQRu9AYygoiT2aZU7mDNiuSP2nb2UcYgnNMNrhGePpk4QwhmZvZ6l",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "25 Nov",
+     "isNew": false,
+     "date": "21 Nov",
+     "since": false,
+     "sortDate": "2026-11-21",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-21",
+     "endISO": "2026-11-25",
+     "ended": true,
+     "endedOn": "25 Nov"
+    },
+    {
      "offer": "50% off · max 3,000",
      "name": "SAFERIDE",
      "isCode": true,
@@ -47,7 +96,36 @@
       "No end date printed · last posted 14 Nov"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-11-14",
+     "endISO": "2026-12-14",
+     "ended": false,
+     "endedOn": "14 Dec"
+    },
+    {
+     "offer": "50% off · max 5,000",
+     "name": "FRANCOPHONIE",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid021oCcH7uYyJSTs9DQcCDFFvYMJzKpztPCYgAiKmWyS5wGKoEuN69T45DWK118GmLFl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "16 Nov",
+     "isNew": false,
+     "date": "13 Nov",
+     "since": false,
+     "sortDate": "2026-11-13",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "destination",
+     "place": "Koh Pich expo",
+     "startISO": "2026-11-13",
+     "endISO": "2026-11-16",
+     "ended": true,
+     "endedOn": "16 Nov"
     },
     {
      "offer": "60% off · max 2,000",
@@ -70,7 +148,36 @@
       "No end date printed · last posted 13 Nov"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-11-13",
+     "endISO": "2026-12-13",
+     "ended": false,
+     "endedOn": "13 Dec"
+    },
+    {
+     "offer": "1,111 riel off",
+     "name": "PASS1111",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid02LPDMwettuc6rZwBPBF7C3jXJip1Y5e5VMCPZQKMSbcJWY2SDA827d3xkKxQQefbWl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "11 Nov",
+     "isNew": false,
+     "date": "11 Nov",
+     "since": false,
+     "sortDate": "2026-11-11",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-11",
+     "endISO": "2026-11-11",
+     "ended": true,
+     "endedOn": "11 Nov"
     },
     {
      "offer": "50% off · max 2,000",
@@ -92,7 +199,35 @@
       "No end date printed · last posted 11 Nov"
      ],
      "scope": "destination",
-     "place": "emart24 stores"
+     "place": "emart24 stores",
+     "startISO": "2026-11-11",
+     "endISO": "2026-12-11",
+     "ended": false,
+     "endedOn": "11 Dec"
+    },
+    {
+     "offer": "80% off · max 2,000",
+     "name": "GO2BUS",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0eJtsiGsWR7WiCZumNXbUn1G2qRJHTenrHLz7Ski6n6Zwv1jHV2MBmWTHtPoPePt6l",
+     "tiers": [
+      "tuk-tuk"
+     ],
+     "ends": "26 Nov",
+     "isNew": false,
+     "date": "6 Nov",
+     "since": false,
+     "sortDate": "2026-11-06",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "destination",
+     "place": "Bus stations",
+     "startISO": "2026-11-06",
+     "endISO": "2026-11-26",
+     "ended": true,
+     "endedOn": "26 Nov"
     },
     {
      "offer": "50% off · max 3,000",
@@ -115,7 +250,36 @@
       "Partners: 7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Block 21 by VNL, Borey Garnet, Borey Heng Heang City, Concord Party KTV, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Hanuman Fitness, JD Polman Hotel & Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel & Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai & Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School"
      ],
      "scope": "destination",
-     "place": "Partner places"
+     "place": "Partner places",
+     "startISO": "2026-11-05",
+     "endISO": "2026-12-30",
+     "ended": false,
+     "endedOn": "30 Dec"
+    },
+    {
+     "offer": "5,000 riel off",
+     "name": "KHEXPO",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid02zGdYnmZGUJsiN2EcGRQX5N7PXcxRDg7w9AeyM3s1NN3XV3mxTqAiLJjhDQRDv35il",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "8 Nov",
+     "isNew": false,
+     "date": "4 Nov",
+     "since": false,
+     "sortDate": "2026-11-04",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "destination",
+     "place": "Koh Pich expo",
+     "startISO": "2026-11-04",
+     "endISO": "2026-11-08",
+     "ended": true,
+     "endedOn": "8 Nov"
     },
     {
      "offer": "60% off · max 2,000",
@@ -138,7 +302,11 @@
       "No end date printed · last posted 11 Nov"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-11-02",
+     "endISO": "2026-12-11",
+     "ended": false,
+     "endedOn": "11 Dec"
     },
     {
      "offer": "Prize draw",
@@ -157,7 +325,11 @@
       "For: all riders"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-08-01",
+     "endISO": "2026-12-31",
+     "ended": false,
+     "endedOn": "31 Dec"
     }
    ]
   },
@@ -186,7 +358,11 @@
       "For: all riders"
      ],
      "scope": "destination",
-     "place": "Royal Palace park, Siem Reap"
+     "place": "Royal Palace park, Siem Reap",
+     "startISO": "2026-12-04",
+     "endISO": "2026-12-05",
+     "ended": false,
+     "endedOn": "5 Dec"
     },
     {
      "offer": "60% off · max 4,000",
@@ -207,7 +383,11 @@
       "For: all riders"
      ],
      "scope": "province",
-     "place": "Siem Reap"
+     "place": "Siem Reap",
+     "startISO": "2026-12-04",
+     "endISO": "2026-12-06",
+     "ended": false,
+     "endedOn": "6 Dec"
     },
     {
      "offer": "60% off · max 3,000",
@@ -229,7 +409,60 @@
       "For: existing riders"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-12-01",
+     "endISO": "2026-12-31",
+     "ended": false,
+     "endedOn": "31 Dec"
+    },
+    {
+     "offer": "50% off · max 4,000",
+     "name": "OMTUK26",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02PSMPR9SEtDvp6hyanCUbJMNhGbdMpmq66eJRmizrqHMTnLQMfxQe4dQQBaBq6Atpl",
+     "tiers": [
+      "tuk-tuk"
+     ],
+     "ends": "27 Nov",
+     "isNew": false,
+     "date": "23 Nov",
+     "since": false,
+     "sortDate": "2026-11-23",
+     "more": [
+      "Uses: 3",
+      "For: existing riders"
+     ],
+     "scope": "province",
+     "place": "Provinces only",
+     "startISO": "2026-11-23",
+     "endISO": "2026-11-27",
+     "ended": true,
+     "endedOn": "27 Nov"
+    },
+    {
+     "offer": "4,000 riel off",
+     "name": "KPSFMIN",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02D8kk9PAagcwPkdxp1pqfutNX3Hsa5RL3nKCNQb1ZvWNdWWnaa7zjbDq7VPCqs9U2l",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "20 Nov",
+     "isNew": false,
+     "date": "21 Nov",
+     "since": false,
+     "sortDate": "2026-11-21",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "destination",
+     "place": "WEE-DC",
+     "startISO": "2026-11-21",
+     "endISO": "2026-11-20",
+     "ended": true,
+     "endedOn": "20 Nov"
     },
     {
      "offer": "Prize draw",
@@ -251,7 +484,111 @@
       "No end date printed · last posted 18 Nov"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-11-18",
+     "endISO": "2026-12-18",
+     "ended": false,
+     "endedOn": "18 Dec"
+    },
+    {
+     "offer": "4,000 riel off",
+     "name": "CJCC2026",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02o8m9SxR2FjYjgbjtMNhV5cK6RGy2BygUThEyiyyW2W6RH8aakzCeApJdKYBsGekJl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "18 Nov",
+     "isNew": false,
+     "date": "17 Nov",
+     "since": false,
+     "sortDate": "2026-11-17",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "destination",
+     "place": "CJCC, Phnom Penh",
+     "startISO": "2026-11-17",
+     "endISO": "2026-11-18",
+     "ended": true,
+     "endedOn": "18 Nov"
+    },
+    {
+     "offer": "3,000 riel off",
+     "name": "DAYOFF",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0YXHvMUa5YJbpQ1EtoxPMmREK4ueaeYD1PWgLWjThwMe5QnDkDAnkRG9MrCSEm6Y2l",
+     "tiers": [
+      "tuk-tuk",
+      "bike"
+     ],
+     "ends": "30 Nov",
+     "isNew": false,
+     "date": "14 Nov",
+     "since": false,
+     "sortDate": "2026-11-14",
+     "more": [
+      "Uses: 6",
+      "Days: Sat-Sun",
+      "For: existing riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-14",
+     "endISO": "2026-11-30",
+     "ended": true,
+     "endedOn": "30 Nov"
+    },
+    {
+     "offer": "50% off · max 6,000",
+     "name": "FRANCOPHONIE",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid034fxrMNVFAJQevQNiS4sGF3r54bgRVDsGGC4zkvrLCHUXS8ewGXNCYYPGje4dsiicl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "17 Nov",
+     "isNew": false,
+     "date": "13 Nov",
+     "since": false,
+     "sortDate": "2026-11-13",
+     "more": [
+      "Uses: 4",
+      "For: all riders"
+     ],
+     "scope": "destination",
+     "place": "Francophonie venues",
+     "startISO": "2026-11-13",
+     "endISO": "2026-11-17",
+     "ended": true,
+     "endedOn": "17 Nov"
+    },
+    {
+     "offer": "50% off · max 20,000",
+     "name": "WELCOMEKH",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02LXjRoTmKKVDcgMp5q3Ps9JmwTELkr15TgLdXabmoebeNUrzqDQBeFXVnp6mJposKl",
+     "tiers": [
+      "car"
+     ],
+     "ends": "20 Nov",
+     "isNew": false,
+     "date": "12 Nov",
+     "since": false,
+     "sortDate": "2026-11-12",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "destination",
+     "place": "Airports",
+     "startISO": "2026-11-12",
+     "endISO": "2026-11-20",
+     "ended": true,
+     "endedOn": "20 Nov"
     },
     {
      "offer": "8,000 riel off",
@@ -271,7 +608,109 @@
       "For: Oriental Bank Mastercard holders"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-11-10",
+     "endISO": "2027-02-10",
+     "ended": false,
+     "endedOn": "10 Feb 2027"
+    },
+    {
+     "offer": "50% off · max 5,000",
+     "name": "DONATION",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl",
+     "tiers": [
+      "all"
+     ],
+     "ends": "7 Nov",
+     "isNew": false,
+     "date": "7 Nov",
+     "since": false,
+     "sortDate": "2026-11-07",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "destination",
+     "place": "Orchid de Royale",
+     "startISO": "2026-11-07",
+     "endISO": "2026-11-07",
+     "ended": true,
+     "endedOn": "7 Nov"
+    },
+    {
+     "offer": "30% off · max 3,000",
+     "name": "ECOFRIENDLY",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02d3wbxuSzg8vokfTw3xq4ZaWQ284Y9az8hbDFXvtBoW5hs1RhHVdMXhnbEuPzyTcbl",
+     "tiers": [
+      "car"
+     ],
+     "ends": "30 Nov",
+     "isNew": false,
+     "date": "6 Nov",
+     "since": false,
+     "sortDate": "2026-11-06",
+     "more": [
+      "Uses: 4",
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-06",
+     "endISO": "2026-11-30",
+     "ended": true,
+     "endedOn": "30 Nov"
+    },
+    {
+     "offer": "50% off",
+     "name": "IFLF2026",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0drMfh2UGpg7MBYXvLBRc9gVnmEwCLkdpcbesxz1v9vD5DW9Pg7txFeqrdR3zPPs2l",
+     "tiers": [
+      "all"
+     ],
+     "ends": "8 Nov",
+     "isNew": false,
+     "date": "6 Nov",
+     "since": false,
+     "sortDate": "2026-11-06",
+     "more": [
+      "Uses: 4",
+      "For: all riders"
+     ],
+     "scope": "destination",
+     "place": "Coconut Park, Koh Norea",
+     "startISO": "2026-11-06",
+     "endISO": "2026-11-08",
+     "ended": true,
+     "endedOn": "8 Nov"
+    },
+    {
+     "offer": "60% off · max 3,000",
+     "name": "NOVEMBER",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02VPnSfRJV9zTSSZX6b2kkAy4TCuMXFZcZYNiy9499Bg7Ag6epUeYbx4a2HZcWkJAbl",
+     "tiers": [
+      "tuk-tuk",
+      "bike"
+     ],
+     "ends": "30 Nov",
+     "isNew": false,
+     "date": "3 Nov",
+     "since": false,
+     "sortDate": "2026-11-03",
+     "more": [
+      "Uses: 10 per month",
+      "Days: Mon-Thu",
+      "For: existing riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-03",
+     "endISO": "2026-11-30",
+     "ended": true,
+     "endedOn": "30 Nov"
     },
     {
      "offer": "70% off · max 7,000",
@@ -293,7 +732,11 @@
       "For: new riders"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-11-03",
+     "endISO": "2026-12-31",
+     "ended": false,
+     "endedOn": "31 Dec"
     },
     {
      "offer": "70% off · max 3,000",
@@ -313,7 +756,11 @@
       "For: existing riders"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-11-01",
+     "endISO": "2026-12-31",
+     "ended": false,
+     "endedOn": "31 Dec"
     }
    ]
   },
@@ -343,7 +790,11 @@
       "For: all riders"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-12-04",
+     "endISO": "2026-12-04",
+     "ended": false,
+     "endedOn": "4 Dec"
     },
     {
      "offer": "70% off · max 2,000",
@@ -365,7 +816,11 @@
       "For: all riders"
      ],
      "scope": "province",
-     "place": "Siem Reap"
+     "place": "Siem Reap",
+     "startISO": "2026-12-03",
+     "endISO": "2026-12-08",
+     "ended": false,
+     "endedOn": "8 Dec"
     },
     {
      "offer": "30% off · max 1,000",
@@ -385,7 +840,35 @@
       "For: all riders"
      ],
      "scope": "province",
-     "place": "Phnom Penh, Siem Reap"
+     "place": "Phnom Penh, Siem Reap",
+     "startISO": "2026-12-01",
+     "endISO": "2026-12-31",
+     "ended": false,
+     "endedOn": "31 Dec"
+    },
+    {
+     "offer": "70% off · max 2,500",
+     "name": "PAYDAY",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02XH77ThdVVRkZrWC3esDP5yfTc8q7cpmCVM4s6mxm4ysmWhmRJ344hM1fDLS6q2NNl",
+     "tiers": [
+      "all"
+     ],
+     "ends": "30 Nov",
+     "isNew": true,
+     "date": "30 Nov",
+     "since": false,
+     "sortDate": "2026-11-30",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-30",
+     "endISO": "2026-11-30",
+     "ended": true,
+     "endedOn": "30 Nov"
     },
     {
      "offer": "10,000 riel off",
@@ -404,7 +887,86 @@
       "No end date printed · last posted 30 Nov"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-11-30",
+     "endISO": "2026-12-30",
+     "ended": false,
+     "endedOn": "30 Dec"
+    },
+    {
+     "offer": "70% off · max 2,500",
+     "name": "OMTOUK",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid037QRkoScEDxSQ6NUQ7rPP9P42mFp1vWqXSncyXVkhCLMX8SNHGfk7nL8usQmdEP6Al",
+     "tiers": [
+      "tuk-tuk",
+      "car",
+      "bike"
+     ],
+     "ends": "25 Nov",
+     "isNew": false,
+     "date": "23 Nov",
+     "since": false,
+     "sortDate": "2026-11-23",
+     "more": [
+      "Uses: 5",
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-23",
+     "endISO": "2026-11-25",
+     "ended": true,
+     "endedOn": "25 Nov"
+    },
+    {
+     "offer": "Terms not published",
+     "name": "Free TADA cap, Siem Reap",
+     "isCode": false,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02gqEbmPgFAHXJNUa5DUJY6YUxW9H6Pdbi5x6GDNDrEQGJcNVTkbZ1duLuttJVwWq5l",
+     "tiers": [
+      "all"
+     ],
+     "ends": "25 Nov",
+     "isNew": false,
+     "date": "22 Nov",
+     "since": false,
+     "sortDate": "2026-11-22",
+     "more": [
+      "For: Siem Reap riders"
+     ],
+     "scope": "province",
+     "place": "Siem Reap",
+     "startISO": "2026-11-22",
+     "endISO": "2026-11-25",
+     "ended": true,
+     "endedOn": "25 Nov"
+    },
+    {
+     "offer": "50% off · max 2,000",
+     "name": "FRIYAY50",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02jm4Ju1ZzTQb5qggTj5qGohhpaDRNBsyKR4Cp6rkYDPren9jpgeE6Xj6HtdeKef8yl",
+     "tiers": [
+      "tuk-tuk",
+      "car",
+      "bike"
+     ],
+     "ends": "20 Nov",
+     "isNew": false,
+     "date": "20 Nov",
+     "since": false,
+     "sortDate": "2026-11-20",
+     "more": [
+      "Uses: 4",
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-20",
+     "endISO": "2026-11-20",
+     "ended": true,
+     "endedOn": "20 Nov"
     },
     {
      "offer": "80% off · max 3,000",
@@ -425,7 +987,11 @@
       "No end date printed · last posted 16 Nov"
      ],
      "scope": "destination",
-     "place": "Airport"
+     "place": "Airport",
+     "startISO": "2026-11-16",
+     "endISO": "2026-12-16",
+     "ended": false,
+     "endedOn": "16 Dec"
     },
     {
      "offer": "3,000 riel off",
@@ -447,7 +1013,11 @@
       "No end date printed · last posted 13 Nov"
      ],
      "scope": "destination",
-     "place": "Koh Norea"
+     "place": "Koh Norea",
+     "startISO": "2026-11-13",
+     "endISO": "2026-12-13",
+     "ended": false,
+     "endedOn": "13 Dec"
     },
     {
      "offer": "Prize draw",
@@ -467,7 +1037,11 @@
       "No end date printed · last posted 3 Dec"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-11-07",
+     "endISO": "2027-01-02",
+     "ended": false,
+     "endedOn": "2 Jan 2027"
     },
     {
      "offer": "80% off · max 3,000",
@@ -489,7 +1063,35 @@
       "No end date printed · last posted 5 Nov"
      ],
      "scope": "province",
-     "place": "Siem Reap"
+     "place": "Siem Reap",
+     "startISO": "2026-11-05",
+     "endISO": "2026-12-05",
+     "ended": false,
+     "endedOn": "5 Dec"
+    },
+    {
+     "offer": "30% off · max 1,000",
+     "name": "HAPPYRIDE",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0Zt2sMbjatpKCHuSzq2zUgo8xzZo4cZNqLFyutnjaoWryAErfu5nDDyVT3po1LDh4l",
+     "tiers": [
+      "bike"
+     ],
+     "ends": "30 Nov",
+     "isNew": false,
+     "date": "1 Nov",
+     "since": false,
+     "sortDate": "2026-11-01",
+     "more": [
+      "Uses: 10, max 4 a day",
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-01",
+     "endISO": "2026-11-30",
+     "ended": true,
+     "endedOn": "30 Nov"
     }
    ]
   },
@@ -498,7 +1100,80 @@
    "color": "#D94F4F",
    "logo": "logo-wownow.png",
    "note": null,
-   "promos": []
+   "promos": [
+    {
+     "offer": "60% off · max 2,500",
+     "name": "WOWDAY11",
+     "isCode": true,
+     "link": "https://www.facebook.com/wownowtaxiapp/posts/pfbid0f4aXQ78Fvkjwad598JLoVbAKdSs4A4vnNnQkLub6Drz1CALThmLAENNmm8yFZUo2l",
+     "tiers": [
+      "tuk-tuk"
+     ],
+     "ends": "30 Nov",
+     "isNew": false,
+     "date": "4 Nov",
+     "since": false,
+     "sortDate": "2026-11-04",
+     "more": [
+      "Days: 11am-7pm daily",
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-04",
+     "endISO": "2026-11-30",
+     "ended": true,
+     "endedOn": "30 Nov"
+    },
+    {
+     "offer": "50% off · max 2,000",
+     "name": "WOW11",
+     "isCode": true,
+     "link": "https://www.facebook.com/wownowtaxiapp/posts/pfbid036SHxc32yCj7U8X3iRTGwN1L3pLidujwXKys7S4zte4QZBLwqu94eqCsEcXXNH2Rol",
+     "tiers": [
+      "tuk-tuk"
+     ],
+     "ends": "30 Nov",
+     "isNew": false,
+     "date": "3 Nov",
+     "since": false,
+     "sortDate": "2026-11-03",
+     "more": [
+      "Uses: 5",
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-03",
+     "endISO": "2026-11-30",
+     "ended": true,
+     "endedOn": "30 Nov"
+    },
+    {
+     "offer": "18,000 riel off",
+     "name": "New-rider tuk-tuk pack",
+     "isCode": false,
+     "link": "https://www.facebook.com/wownowtaxiapp/posts/pfbid02fLQwsWJWwvFHJu5xog7Vcdu45XDsKDeMqnxBaTUhQa9Gd3hbzZjAkCTggqWKjgLdl",
+     "tiers": [
+      "tuk-tuk"
+     ],
+     "ends": "30 Nov",
+     "isNew": false,
+     "date": "1 Nov",
+     "since": true,
+     "sortDate": "2026-11-01",
+     "more": [
+      "Uses: 6 coupons",
+      "For: new riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-01",
+     "endISO": "2026-11-30",
+     "ended": true,
+     "endedOn": "30 Nov"
+    }
+   ]
   },
   {
    "name": "Moove",
@@ -526,7 +1201,11 @@
       "No end date printed · last posted 4 Dec"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-11-30",
+     "endISO": "2027-01-03",
+     "ended": false,
+     "endedOn": "3 Jan 2027"
     },
     {
      "offer": "$0.99 a month for 20 coupons",
@@ -546,7 +1225,34 @@
       "No end date printed · last posted 12 Nov"
      ],
      "scope": "anywhere",
-     "place": null
+     "place": null,
+     "startISO": "2026-11-12",
+     "endISO": "2026-12-12",
+     "ended": false,
+     "endedOn": "12 Dec"
+    },
+    {
+     "offer": "Prize draw",
+     "name": "XANADU",
+     "isCode": true,
+     "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid02tJ79iU9Gv9Xxk7um5GurJ4nPirCJKwn8k4EDf35TAUWF7GcQEFsJPE8TmyRKqwqNl",
+     "tiers": [
+      "all"
+     ],
+     "ends": "24 Nov",
+     "isNew": false,
+     "date": "1 Nov",
+     "since": false,
+     "sortDate": "2026-11-01",
+     "more": [
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-01",
+     "endISO": "2026-11-24",
+     "ended": true,
+     "endedOn": "24 Nov"
     }
    ]
   },
@@ -556,6 +1262,48 @@
    "logo": null,
    "note": "Sihanoukville only",
    "promos": [
+    {
+     "offer": "Terms not published",
+     "name": "Free rides to UMALL prize booth",
+     "isCode": false,
+     "link": "https://www.facebook.com/limicambodia/posts/pfbid02Mj5dtA2CqMEB4eNPAZxSXTt5ZA3ZWgj81S5ix79mR4yXf1ChG29qD4hQ16MHPPV9l",
+     "tiers": [
+      "all"
+     ],
+     "ends": "7 Nov",
+     "isNew": false,
+     "date": "4 Nov",
+     "since": false,
+     "sortDate": "2026-11-04",
+     "more": [],
+     "scope": "destination",
+     "place": "UMALL, Sihanoukville",
+     "startISO": "2026-11-04",
+     "endISO": "2026-11-07",
+     "ended": true,
+     "endedOn": "7 Nov"
+    },
+    {
+     "offer": "Terms not published",
+     "name": "Free Starbucks voucher ride",
+     "isCode": false,
+     "link": "https://www.facebook.com/limicambodia/posts/pfbid0NBHsnnRBEmxjzsytv6o9Y72uwjx4xNnWeJ7Vs5grmfx4gKfba42ZMtm6kMZxPnQdl",
+     "tiers": [
+      "all"
+     ],
+     "ends": "10 Nov",
+     "isNew": false,
+     "date": "4 Nov",
+     "since": false,
+     "sortDate": "2026-11-04",
+     "more": [],
+     "scope": "destination",
+     "place": "Starbucks, Sihanoukville",
+     "startISO": "2026-11-04",
+     "endISO": "2026-11-10",
+     "ended": true,
+     "endedOn": "10 Nov"
+    },
     {
      "offer": "32,000 riel off",
      "name": "New-user bundle",
@@ -574,40 +1322,16 @@
       "No end date printed · last posted 27 Nov"
      ],
      "scope": "province",
-     "place": "Sihanoukville"
+     "place": "Sihanoukville",
+     "startISO": "2026-11-03",
+     "endISO": "2026-12-27",
+     "ended": false,
+     "endedOn": "27 Dec"
     }
    ]
   }
  ],
- "gaps": [
-  {
-   "op": "WOWNOW",
-   "logo": "logo-wownow.png",
-   "color": "#D94F4F",
-   "name": "WOWDAY11",
-   "ended": "30 Nov"
-  },
-  {
-   "op": "WOWNOW",
-   "logo": "logo-wownow.png",
-   "color": "#D94F4F",
-   "name": "New-rider tuk-tuk pack",
-   "ended": "30 Nov"
-  },
-  {
-   "op": "WOWNOW",
-   "logo": "logo-wownow.png",
-   "color": "#D94F4F",
-   "name": "WOW11",
-   "ended": "30 Nov"
-  },
-  {
-   "op": "Moove",
-   "logo": "logo-moove.png",
-   "color": "#5B8DEF",
-   "name": "XANADU",
-   "ended": "24 Nov"
-  }
- ],
+ "today": "2026-12-04",
+ "historyFrom": "2026-11-01",
  "footer": "Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since 1 Nov, when collection of the artwork began. Codes with no printed end date stay listed 30 days after their last post."
 }

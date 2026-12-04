@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react"
-import { EndedGaps } from "@/components/EndedGaps"
 import { RunningNow } from "@/components/RunningNow"
 import { SavingStrip } from "@/components/SavingStrip"
 import { UpdateNotice } from "@/components/UpdateNotice"
@@ -35,7 +34,6 @@ export default function App() {
         <SavingStrip data={data} />
       </div>
       <RunningNow data={data} />
-      <EndedGaps gaps={data.gaps} />
 
       <footer className="mt-14 text-xs text-muted-foreground">{data.footer}</footer>
       <UpdateNotice build={data.build} />
