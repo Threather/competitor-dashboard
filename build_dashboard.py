@@ -3,7 +3,7 @@
     python build_promotions.py   # first, if new images were read
     python build_dashboard.py
 
-Writes docs/index.html and docs/img/<operator>-<key>.jpg (artwork, 640px).
+Writes docs/index.html (text only, no images).
 Only public promo artwork and derived text go into docs/ -- never the db.
 """
 import html, json, re, sqlite3, sys
@@ -90,7 +90,6 @@ def post_link(p):
 
 def card(p, state):
     op = p["operator"]
-    img = save_img(p)
     end = date.fromisoformat(p["end_date"])
     days_left = (end - TODAY).days
     if state == "ended":
@@ -114,7 +113,6 @@ def card(p, state):
     is_code = p["title"] == p["promo_key"]
     soon = " soon" if state == "live" and not p["end_estimated"] and days_left <= SOON_DAYS else ""
     return f"""<article class="card{soon}" data-op="{esc(op)}" data-tier="{' '.join(tiers(p['tier']))}" data-aud="{audience(p['audience'])}">
-  {f'<a class="art" href="{img}" target="_blank"><img src="{img}" alt="{esc(code)} artwork" loading="lazy"></a>' if img else '<div class="art none">No artwork (video post)</div>'}
   <div class="body">
     <div class="code{' mono' if is_code else ''}">{esc(code)}</div>
     <dl>{facts}</dl>{partners}
@@ -130,7 +128,6 @@ ended = [p for p in promos if (TODAY - timedelta(days=ENDED_DAYS)).isoformat() <
 new_cut = (TODAY - timedelta(days=NEW_DAYS)).isoformat()
 ops = [o for o in ORDER if any(p["operator"] == o for p in promos)]
 
-IMG.mkdir(parents=True, exist_ok=True)
 
 
 def columns(items, state):
@@ -218,7 +215,7 @@ footer{{color:var(--dim);font-size:12px;margin-top:40px;border-top:1px solid var
 @media (max-width:700px){{ul.feed li{{grid-template-columns:56px 1fr;}} ul.feed .k{{display:none}} ul.feed .t{{grid-column:1/-1}}}}
 </style></head><body><div class="wrap">
 <header><h1>Ride-hailing promotions</h1>
-<p>Updated {TODAY.day} {TODAY.strftime('%B %Y')} · latest post collected {fmt_date(latest_post)} · Facebook pages of {len(ops)} operators, read from each post's artwork</p></header>
+<p>Updated {TODAY.day} {TODAY.strftime('%B %Y')} · latest post collected {fmt_date(latest_post)} · Facebook pages of {len(ops)} operators, terms as printed on each post</p></header>
 
 <div class="bar"><span class="lbl">Operator</span>{chips}
 <span class="lbl">Tier</span><button class="seg on" data-tier="all">All</button><button class="seg" data-tier="tuk-tuk">Tuk-tuk</button><button class="seg" data-tier="car">Car</button><button class="seg" data-tier="bike">Bike</button>
@@ -264,5 +261,4 @@ document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{{
 
 (OUT / "index.html").write_text(page, encoding="utf-8")
 (OUT / ".nojekyll").write_text("")
-print(f"wrote docs/index.html  live {len(live)}  new {len(new_rows)}  ended {len(ended)}  "
-      f"images {len(list(IMG.glob('*.jpg')))}")
+print(f"wrote docs/index.html  live {len(live)}  new {len(new_rows)}  ended {len(ended)}")
