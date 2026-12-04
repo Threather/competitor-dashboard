@@ -1,0 +1,156 @@
+"""Group image_reads into one row per promotion. Rebuilds `promotions` and
+`promotion_images` from scratch every run (safe to rerun after new reads).
+
+Grouping key (image_reads.promo_key):
+  - the promo code when there is one
+  - otherwise a fixed key from KEYLESS below (matched on notes / funded_by)
+  - PassApp partner-destination coupons all share PASSAPP-PARTNERS
+Second codes that only appear in notes ("Same image: GRABFIRST ...") are
+pulled out by EXTRA_CODES so they become promotions of their own.
+
+End date rule: the latest printed end date across the promotion's images.
+If none was printed: last time it was seen + 30 days, flagged end_estimated=1.
+
+    python build_promotions.py
+"""
+import re, sqlite3, sys
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+DB = Path(__file__).resolve().parent / "data" / "ci.db"
+GRACE_DAYS = 30
+
+KEYLESS = [  # (operator, regex on notes/funded_by/image_text, key)
+    ("PassApp", r"partner-destination coupon", "PASSAPP-PARTNERS"),
+    ("Grab", r"Blood-drive vouchers", "DONATION"),
+    ("Limi", r"UMALL", "LIMI-UMALL"),
+    ("Limi", r"Starbucks", "LIMI-STARBUCKS"),
+    ("Limi", r"new.?(user|rider)|\$8|\$20|weekend coupons", "LIMI-NEWUSER"),
+    ("Moove", r"XANADU", "XANADU"),
+    ("Moove", r"0\.99|Monthly Savings|subscription", "MOVE-PACK"),
+    ("Moove", r"Telegram", "MOVE-TELEGRAM"),
+    ("TADA", r"caps", "TADA-CAPS"),
+    ("TADA", r"Survey", "TADA-SURVEY"),
+    ("WOWNOW", r"new-rider pack", "WOWNOW-NEWRIDER"),
+]
+TITLES = {
+    "PASSAPP-PARTNERS": "Partner-destination coupons",
+    "LIMI-NEWUSER": "New-user coupon bundle",
+    "LIMI-UMALL": "Free rides to UMALL prize booth",
+    "LIMI-STARBUCKS": "Free Starbucks voucher ride",
+    "MOVE-PACK": "$0.99 monthly coupon pack",
+    "MOVE-TELEGRAM": "Telegram sign-up discount",
+    "TADA-CAPS": "Free TADA cap, Siem Reap",
+    "TADA-SURVEY": "Heineken survey ride coupon",
+    "WOWNOW-NEWRIDER": "New-rider tuk-tuk pack",
+}
+EXTRA_CODES = {  # code seen only in notes -> its terms
+    "GRABFIRST": dict(discount_pct=70, cap_riel=7000, uses="2", tier="tuk-tuk, bike, car",
+                      audience="new riders", end_date="2026-12-31",
+                      notes="New-rider code shown beside NOVEMBER, DAYOFF, GRABXMAS, OMTUK26 and the Kampot launch."),
+}
+FIELDS = ["discount_pct", "discount_riel", "cap_riel", "uses", "days", "tier", "audience", "funded_by"]
+
+c = sqlite3.connect(DB)
+cols = [r[1] for r in c.execute("pragma table_info(image_reads)")]
+if "promo_key" not in cols:
+    c.execute("alter table image_reads add column promo_key text")
+
+rows = c.execute("""
+  select r.sha256, p.competitor, r.promo_code, r.funded_by, coalesce(r.notes,'') || ' ' || coalesce(r.image_text,'')
+  from image_reads r join post_media pm using(sha256) join posts po using(post_uid) join pages p using(page_slug)
+  where r.category = 'rider promo' group by r.sha256""").fetchall()
+unkeyed = []
+for sha, op, code, fund, text in rows:
+    key = code
+    if not key:
+        for kop, pat, k in KEYLESS:
+            if op == kop and re.search(pat, f"{fund or ''} {text}", re.I):
+                key = k
+                break
+    if not key:
+        unkeyed.append((op, sha[:8], text[:60]))
+    c.execute("update image_reads set promo_key=? where sha256=?", (key, sha))
+
+c.executescript("""
+drop table if exists promotion_images;
+drop table if exists promotions;
+create table promotions (
+  promo_key TEXT, operator TEXT, title TEXT,
+  discount_pct REAL, discount_riel INTEGER, cap_riel INTEGER, uses TEXT, days TEXT,
+  tier TEXT, audience TEXT, funded_by TEXT, partners TEXT,
+  start_date TEXT, end_date TEXT, end_estimated INTEGER,
+  first_seen TEXT, last_seen TEXT, n_images INTEGER, n_posts INTEGER,
+  hero_sha256 TEXT, summary TEXT, PRIMARY KEY (promo_key, operator));
+create table promotion_images (promo_key TEXT, operator TEXT, sha256 TEXT, PRIMARY KEY (promo_key, operator, sha256));
+""")
+
+def build(key, op, imgs, extra=None):
+    """imgs: list of dicts for the images in this promotion."""
+    seen = sorted(i["posted"] for i in imgs)
+    def pick(f):  # most common non-null value, ties -> latest post
+        vals = [i[f] for i in sorted(imgs, key=lambda i: i["posted"], reverse=True) if i[f] not in (None, "")]
+        return max(set(vals), key=vals.count) if vals else None
+    rec = {f: pick(f) for f in FIELDS}
+    if extra:
+        rec.update({k: v for k, v in extra.items() if k in FIELDS})
+    starts = [i["start_date"] for i in imgs if i["start_date"]]
+    ends = [i["end_date"] for i in imgs if i["end_date"]]
+    if extra and extra.get("end_date"):
+        ends.append(extra["end_date"])
+    end = max(ends) if ends else None
+    est = 0
+    if not end:
+        end = (date.fromisoformat(seen[-1]) + timedelta(days=GRACE_DAYS)).isoformat()
+        est = 1
+    partners = None
+    if key == "PASSAPP-PARTNERS":
+        partners = "; ".join(sorted({i["funded_by"] for i in imgs if i["funded_by"]}))
+        rec["funded_by"] = "Destination partners"
+    hero = max(imgs, key=lambda i: (i["category"] == "rider promo", bool(i["code"]), len(i["image_text"] or ""), i["bytes"]))
+    summary = (extra or {}).get("notes") or max((i["notes"] or "" for i in imgs), key=len)
+    c.execute("insert into promotions values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+        key, op, TITLES.get(key, key), rec["discount_pct"], rec["discount_riel"], rec["cap_riel"],
+        rec["uses"], rec["days"], rec["tier"], rec["audience"], rec["funded_by"], partners,
+        min(starts) if starts else seen[0], end, est, seen[0], seen[-1],
+        len(imgs), len({i["post"] for i in imgs}), hero["sha"], summary))
+    c.executemany("insert or ignore into promotion_images values (?,?,?)", [(key, op, i["sha"]) for i in imgs])
+
+q = """select r.sha256, r.promo_key, p.competitor, po.posted_date, po.post_uid, r.category, r.promo_code,
+          r.discount_pct, r.discount_riel, r.cap_riel, r.uses, r.days, r.tier, r.audience, r.funded_by,
+          r.start_date, r.end_date, r.notes, r.image_text, m.bytes
+   from image_reads r join media m using(sha256) join post_media pm using(sha256)
+   join posts po using(post_uid) join pages p using(page_slug)
+   where {} group by r.sha256"""
+names = ["sha", "key", "op", "posted", "post", "category", "code", "discount_pct", "discount_riel",
+         "cap_riel", "uses", "days", "tier", "audience", "funded_by", "start_date", "end_date",
+         "notes", "image_text", "bytes"]
+groups = {}
+for r in c.execute(q.format("r.promo_key is not null")):
+    i = dict(zip(names, r))
+    groups.setdefault((i["key"], i["op"]), []).append(i)
+for (key, op), imgs in groups.items():
+    build(key, op, imgs)
+
+for code, terms in EXTRA_CODES.items():
+    imgs = [dict(zip(names, r)) for r in c.execute(
+        q.format("(r.notes like ? or r.image_text like ?)"), (f"%{code}%", f"%{code}%"))]
+    for i in imgs:  # these images belong to another code; use EXTRA terms, not theirs
+        for f in FIELDS + ["start_date", "end_date"]:
+            i[f] = None
+    if imgs:
+        build(code, imgs[0]["op"], imgs, terms)
+
+c.commit()
+today = date.today().isoformat()
+print(f"promotions {c.execute('select count(*) from promotions').fetchone()[0]}  "
+      f"(from {len(rows)} promo images)")
+print(f"active on {today}: {c.execute('select count(*) from promotions where end_date >= ?', (today,)).fetchone()[0]}  "
+      f"of which end estimated: {c.execute('select count(*) from promotions where end_date >= ? and end_estimated=1', (today,)).fetchone()[0]}")
+for op, n in c.execute("select operator, count(*) from promotions group by 1 order by 2 desc"):
+    print(f"  {op:8} {n}")
+if unkeyed:
+    print("NOT GROUPED (no code, no rule):")
+    for u in unkeyed:
+        print("  ", u)

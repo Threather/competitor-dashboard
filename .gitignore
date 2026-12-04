@@ -1,0 +1,9 @@
+# PUBLIC REPO. Whitelist only: everything is ignored unless listed below.
+# Never add: data/ (ci.db, images, backups), Scrapper/ (cookies.json), *.xlsx
+*
+!.gitignore
+!docs/
+!docs/**
+!build_dashboard.py
+!build_promotions.py
+!export_excel.py
