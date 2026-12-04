@@ -16,6 +16,7 @@ export function RunningNow({ data }: { data: DashboardData }) {
     data.operators.reduce((n, o) => n + o.promos.filter((p) => p.ended === ended && overlaps(p, range)).length, 0)
   const running = count(false)
   const old = count(true)
+  const inRange = running + old
 
   // Old promotions: most recently ended first.
   const byEnd = useMemo(
@@ -36,12 +37,13 @@ export function RunningNow({ data }: { data: DashboardData }) {
 
       <div className="mt-5 mb-3 flex flex-wrap items-end justify-between gap-3">
         <h2 className="text-[13px] font-medium text-muted-foreground">
-          Running now · {running}
-          {range && (
-            <span>
-              {" "}
-              · also running {fmt(range.from)} – {fmt(range.to)}
-            </span>
+          {range ? (
+            <>
+              Running {fmt(range.from)} – {fmt(range.to)} · {inRange}
+              {old > 0 && <span className="font-normal"> · {old} have ended since (dimmed)</span>}
+            </>
+          ) : (
+            <>Running now · {running}</>
           )}
         </h2>
         <ToggleGroup type="single" value={tier} onValueChange={(v) => v && setTier(v as TierFilter)} size="sm">
@@ -53,34 +55,33 @@ export function RunningNow({ data }: { data: DashboardData }) {
       </div>
       <OperatorLists
         operators={data.operators}
-        pick={(p) => !p.ended && overlaps(p, range)}
+        // with dates picked: everything that ran in the period, live or ended, in one list
+        pick={(p) => (range ? overlaps(p, range) : !p.ended)}
         tier={tier}
         showDetails={showDetails}
         empty="Nothing running"
       />
 
-      <div className="mt-10">
+      {!range && (<div className="mt-10">
         <Button variant="outline" size="sm" className="text-xs" onClick={() => setShowOld(!showOld)}>
           {showOld ? "Hide old promotions" : `Old promotions · ${old}`}
         </Button>
         {showOld && (
           <div className="mt-4">
             <p className="mb-3 text-[13px] text-muted-foreground">
-              {range
-                ? `Ended, and running at some point ${fmt(range.from)} – ${fmt(range.to)}.`
-                : `Ended since ${fmt(data.historyFrom)}.`}{" "}
-              These are no longer available.
+              Ended since {fmt(data.historyFrom)}. These are no longer available.
+              Pick dates above to see everything that ran in a period.
             </p>
             <OperatorLists
               operators={byEnd}
-              pick={(p) => p.ended && overlaps(p, range)}
+              pick={(p) => p.ended}
               tier={tier}
               showDetails={showDetails}
               empty="None ended"
             />
           </div>
         )}
-      </div>
+      </div>)}
     </section>
   )
 }
