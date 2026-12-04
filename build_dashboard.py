@@ -21,6 +21,13 @@ ORDER = ["PassApp", "Grab", "TADA", "WOWNOW", "Moove", "Limi"]
 COLOR = {"PassApp": "#E0910F", "Grab": "#3FB950", "TADA": "#F2C230", "WOWNOW": "#D94F4F",
          "Moove": "#5B8DEF", "Limi": "#A78BFA"}
 NOTE = {"Limi": "Sihanoukville only"}
+LOGO = {"PassApp": "logo-passapp.png", "Grab": "logo-grab.png"}   # files in docs/
+
+
+def dot(o):
+    if o in LOGO:
+        return f'<img class="lg" src="{LOGO[o]}" alt="">'
+    return f'<i style="background:{COLOR.get(o, "#85858e")}"></i>'
 DRAWS = {"RIDEWIN", "LUCKY", "TADAWIN2", "XANADU"}
 PAID = {"MOVE-PACK": "$0.99 a month for 20 coupons"}   # bought, not a discount code
 
@@ -155,7 +162,7 @@ for o in ops:
     if known:
         (val, how), p = known[0]
         strip_cells.append(
-            f'<div class="cell" data-op="{o}"><div class="ch"><i style="background:{COLOR[o]}"></i>{o}</div>'
+            f'<div class="cell" data-op="{o}"><div class="ch">{dot(o)}{o}</div>'
             f'<div class="big">{num(val)}<small> riel</small></div>'
             f'<div class="how">{esc(label(p))} · {esc(how)}</div></div>')
     elif cands:
@@ -199,7 +206,7 @@ def columns(items):
         mine = sorted([p for p in items if p["operator"] == o], key=lambda p: (p["end_estimated"], p["end_date"]))
         body = "".join(card(p) for p in mine) or '<p class="empty">Nothing running</p>'
         sub = f' <span class="sub">{NOTE[o]}</span>' if o in NOTE else ""
-        cols.append(f'<section class="col" data-op="{o}"><h3><i style="background:{COLOR[o]}"></i>{o}'
+        cols.append(f'<section class="col" data-op="{o}"><h3>{dot(o)}{o}'
                     f'<span class="n">{len(mine)}</span>{sub}</h3>{body}</section>')
     return "".join(cols)
 
@@ -208,12 +215,12 @@ def columns(items):
 res = [(p, *successor(p)) for p in ended]
 gaps = sorted([p for p, k, _ in res if k == "gap"], key=lambda p: (ORDER.index(p["operator"]), p["end_date"]))
 others = len(ended) - len(gaps)
-gap_rows = "".join(f'<li data-op="{p["operator"]}"><span class="op"><i style="background:{COLOR[p["operator"]]}"></i>{p["operator"]}</span>'
+gap_rows = "".join(f'<li data-op="{p["operator"]}"><span class="op">{dot(p["operator"])}{p["operator"]}</span>'
                    f'<span class="code">{esc(label(p))}</span><span class="o"></span>'
                    f'<span class="d">Ended {fmt_date(p["end_date"])}</span></li>' for p in gaps) \
     or '<li class="empty">Every code that ended has been replaced.</li>'
 
-chips = "".join(f'<button class="chip on" data-op="{o}"><i style="background:{COLOR[o]}"></i>{o}</button>' for o in ops)
+chips = "".join(f'<button class="chip on" data-op="{o}">{dot(o)}{o}</button>' for o in ops)
 tabs = "".join(f'<button class="tab{" on" if o == ops[0] else ""}" data-op="{o}">{o}</button>' for o in ops)
 assumed = sum(1 for p in live if p["end_estimated"])
 
@@ -221,7 +228,7 @@ page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Ride-hailing promotions</title>
-<link rel="icon" href="logo.png">
+<link rel="icon" href="logo-passapp.png">
 <style>
 :root{{--bg:#09090b;--card:#0f0f12;--line:#232327;--mut:#b4b4bc;--dim:#85858e;--fg:#fafafa;--pa:#E0910F}}
 *{{box-sizing:border-box}}
@@ -232,6 +239,7 @@ h1{{font-size:20px;font-weight:600;margin:0}}
 .upd{{color:var(--dim);font-size:13px;margin:2px 0 0}}
 h2{{font-size:13px;font-weight:500;color:var(--dim);margin:44px 0 12px}}
 i{{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}}
+.lg{{width:16px;height:16px;border-radius:4px;flex:none;display:inline-block}}
 .sub{{color:var(--dim);font-weight:400;font-size:12px}}
 .strip{{display:grid;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:8px}}
 .cell{{padding:16px 18px;border-left:1px solid var(--line)}}
@@ -281,7 +289,7 @@ footer{{color:var(--dim);font-size:12px;margin-top:56px}}
   ul.gaps li{{grid-template-columns:1fr auto}} ul.gaps .o{{grid-column:1/-1}}
 }}
 </style></head><body><div class="wrap">
-<div class="brand"><img src="logo.png" alt="PassApp" width="40" height="40"><div><h1>Ride-hailing promotions</h1>
+<div class="brand"><img src="logo-passapp.png" alt="PassApp" width="40" height="40"><div><h1>Ride-hailing promotions</h1>
 <p class="upd">Updated {TODAY.day} {TODAY.strftime('%b %Y')} · posts collected to {fmt_date(latest_post)}</p></div></div>
 
 <h2>Tuk-tuk · the most one code saves a rider in a month</h2>
