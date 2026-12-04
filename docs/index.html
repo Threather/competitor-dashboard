@@ -12,13 +12,14 @@ h1{font-size:20px;font-weight:600;margin:0}
 h2{font-size:13px;font-weight:500;color:var(--dim);margin:44px 0 12px}
 i{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
 .sub{color:var(--dim);font-weight:400;font-size:12px}
-.strip{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:8px}
+.strip{display:grid;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:8px}
 .cell{padding:16px 18px;border-left:1px solid var(--line)}
 .cell:first-child{border-left:0}
 .ch{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
 .big{font-size:26px;font-weight:600;margin:6px 0 2px;letter-spacing:-.01em}
 .big small{font-size:13px;font-weight:400;color:var(--dim)}
 .np{font-size:15px;font-weight:500;color:var(--dim)}
+.snote{color:var(--dim);font-size:12px;margin:10px 0 0}
 .how,.nr{font-size:12px;color:var(--dim)}
 .nr{margin-top:6px}
 .cell[data-op="PassApp"] .big{color:var(--pa)}
@@ -62,8 +63,9 @@ footer{color:var(--dim);font-size:12px;margin-top:56px}
 <h1>Ride-hailing promotions</h1>
 <p class="upd">Updated 4 Dec 2026 · posts collected to 2 Dec</p>
 
-<h2>Tuk-tuk · most one code gives a rider</h2>
-<div class="strip"><div class="cell" data-op="PassApp"><div class="ch"><i style="background:#E0910F"></i>PassApp</div><div class="big">4,000<small> riel</small></div><div class="how">WEEKDAY · 2,000 × 2/wk</div></div><div class="cell" data-op="Grab"><div class="ch"><i style="background:#3FB950"></i>Grab</div><div class="big">30,000<small> riel</small></div><div class="how">GRABXMAS · 3,000 × 10/mo</div></div><div class="cell" data-op="TADA"><div class="ch"><i style="background:#F2C230"></i>TADA</div><div class="big"><span class="np">—</span></div><div class="how"></div></div><div class="cell" data-op="WOWNOW"><div class="ch"><i style="background:#D94F4F"></i>WOWNOW</div><div class="big"><span class="np">—</span></div><div class="how"></div></div><div class="cell" data-op="Moove"><div class="ch"><i style="background:#5B8DEF"></i>Moove</div><div class="big"><span class="np">Not published</span></div><div class="how">Telegram sign-up · 10% off</div></div><div class="cell" data-op="Limi"><div class="ch"><i style="background:#A78BFA"></i>Limi <span class="sub">Sihanoukville only</span></div><div class="big"><span class="np">—</span></div><div class="how"></div></div></div>
+<h2>Tuk-tuk · the most one code saves a rider in a month</h2>
+<div class="strip" style="grid-template-columns:repeat(2,minmax(0,260px))"><div class="cell" data-op="PassApp"><div class="ch"><i style="background:#E0910F"></i>PassApp</div><div class="big">16,000<small> riel</small></div><div class="how">WEEKDAY · 2,000 × 2 a week × 4 weeks</div></div><div class="cell" data-op="Grab"><div class="ch"><i style="background:#3FB950"></i>Grab</div><div class="big">30,000<small> riel</small></div><div class="how">GRABXMAS · 3,000 × 10 uses</div></div></div>
+<p class="snote">No tuk-tuk code: TADA, WOWNOW, Limi · Cap not printed: Moove (Telegram sign-up, 10% off)</p>
 
 <h2>Running now · 19</h2>
 <div class="bar"><button class="chip on" data-op="PassApp"><i style="background:#E0910F"></i>PassApp</button><button class="chip on" data-op="Grab"><i style="background:#3FB950"></i>Grab</button><button class="chip on" data-op="TADA"><i style="background:#F2C230"></i>TADA</button><button class="chip on" data-op="WOWNOW"><i style="background:#D94F4F"></i>WOWNOW</button><button class="chip on" data-op="Moove"><i style="background:#5B8DEF"></i>Moove</button><button class="chip on" data-op="Limi"><i style="background:#A78BFA"></i>Limi</button><span class="sep op"></span>
@@ -125,7 +127,7 @@ function apply(){
   document.querySelectorAll('.card').forEach(el=>{
     const t=el.dataset.tier.split(' ');
     el.style.display=(st.tier==='all'||t.includes(st.tier)||t.includes('all'))?'':'none';});
-  document.querySelectorAll('.strip .cell,ul.gaps li[data-op]').forEach(el=>{
+  document.querySelectorAll('ul.gaps li[data-op]').forEach(el=>{
     el.style.display=(m||st.ops.has(el.dataset.op))?'':'none';});
 }
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{

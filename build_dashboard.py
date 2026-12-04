@@ -134,23 +134,37 @@ def strip_candidates(o, aud):
             and not (p["funded_by"] or p["partners"]) and audience(p["audience"]) == aud]
 
 
-def strip_cell(o):
-    best = {}
-    for aud in ("all", "new"):
-        cands = sorted(strip_candidates(o, aud), key=lambda p: (rider_value(p) or (0,))[0], reverse=True)
-        best[aud] = cands
-    main = best["all"]
-    if main:
-        p = main[0]
-        v = rider_value(p)
-        big = f'{num(v[0])}<small> riel</small>' if v else '<span class="np">Not published</span>'
-        how = f"{label(p)} · {v[1] if v else offer_line(p)}"
+def monthly(p):
+    """Most one rider can save with this code in a month: (riel, sum as text) or None.
+    Weekly limits are multiplied by 4 weeks and the sum says so."""
+    per = p["cap_riel"] or (p["discount_riel"] if not p["discount_pct"] else None)
+    n = uses_n(p["uses"])
+    if not per or not n:
+        return None
+    u = (p["uses"] or "").lower()
+    if "week" in u:
+        return per * n * 4, f"{num(per)} × {n} a week × 4 weeks"
+    return per * n, f"{num(per)} × {n} uses"
+
+
+strip_cells, no_code, no_cap = [], [], []
+for o in ops:
+    cands = strip_candidates(o, "all")
+    scored = [(monthly(p), p) for p in cands]
+    known = sorted([x for x in scored if x[0]], key=lambda x: x[0][0], reverse=True)
+    if known:
+        (val, how), p = known[0]
+        strip_cells.append(
+            f'<div class="cell" data-op="{o}"><div class="ch"><i style="background:{COLOR[o]}"></i>{o}</div>'
+            f'<div class="big">{num(val)}<small> riel</small></div>'
+            f'<div class="how">{esc(label(p))} · {esc(how)}</div></div>')
+    elif cands:
+        no_cap.append(f"{o} ({label(cands[0])}, {offer_line(cands[0]).lower()})")
     else:
-        big, how = '<span class="np">—</span>', ""
-    newline = ""
-    sub = f' <span class="sub">{NOTE[o]}</span>' if o in NOTE else ""
-    return (f'<div class="cell" data-op="{o}"><div class="ch"><i style="background:{COLOR[o]}"></i>{o}{sub}</div>'
-            f'<div class="big">{big}</div><div class="how">{esc(how)}</div>{newline}</div>')
+        no_code.append(o)
+strip_note = " · ".join(x for x in (
+    no_code and f"No tuk-tuk code: {', '.join(no_code)}",
+    no_cap and f"Cap not printed: {', '.join(no_cap)}") if x)
 
 
 # ---------- cards ----------
@@ -199,7 +213,6 @@ gap_rows = "".join(f'<li data-op="{p["operator"]}"><span class="op"><i style="ba
                    f'<span class="d">Ended {fmt_date(p["end_date"])}</span></li>' for p in gaps) \
     or '<li class="empty">Every code that ended has been replaced.</li>'
 
-strip = "".join(strip_cell(o) for o in ops)
 chips = "".join(f'<button class="chip on" data-op="{o}"><i style="background:{COLOR[o]}"></i>{o}</button>' for o in ops)
 tabs = "".join(f'<button class="tab{" on" if o == ops[0] else ""}" data-op="{o}">{o}</button>' for o in ops)
 assumed = sum(1 for p in live if p["end_estimated"])
@@ -218,13 +231,14 @@ h1{{font-size:20px;font-weight:600;margin:0}}
 h2{{font-size:13px;font-weight:500;color:var(--dim);margin:44px 0 12px}}
 i{{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}}
 .sub{{color:var(--dim);font-weight:400;font-size:12px}}
-.strip{{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:8px}}
+.strip{{display:grid;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:8px}}
 .cell{{padding:16px 18px;border-left:1px solid var(--line)}}
 .cell:first-child{{border-left:0}}
 .ch{{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}}
 .big{{font-size:26px;font-weight:600;margin:6px 0 2px;letter-spacing:-.01em}}
 .big small{{font-size:13px;font-weight:400;color:var(--dim)}}
 .np{{font-size:15px;font-weight:500;color:var(--dim)}}
+.snote{{color:var(--dim);font-size:12px;margin:10px 0 0}}
 .how,.nr{{font-size:12px;color:var(--dim)}}
 .nr{{margin-top:6px}}
 .cell[data-op="PassApp"] .big{{color:var(--pa)}}
@@ -268,8 +282,9 @@ footer{{color:var(--dim);font-size:12px;margin-top:56px}}
 <h1>Ride-hailing promotions</h1>
 <p class="upd">Updated {TODAY.day} {TODAY.strftime('%b %Y')} · posts collected to {fmt_date(latest_post)}</p>
 
-<h2>Tuk-tuk · most one code gives a rider</h2>
-<div class="strip">{strip}</div>
+<h2>Tuk-tuk · the most one code saves a rider in a month</h2>
+<div class="strip" style="grid-template-columns:repeat({len(strip_cells)},minmax(0,260px))">{"".join(strip_cells)}</div>
+<p class="snote">{esc(strip_note)}</p>
 
 <h2>Running now · {len(live)}</h2>
 <div class="bar">{chips}<span class="sep op"></span>
@@ -293,7 +308,7 @@ function apply(){{
   document.querySelectorAll('.card').forEach(el=>{{
     const t=el.dataset.tier.split(' ');
     el.style.display=(st.tier==='all'||t.includes(st.tier)||t.includes('all'))?'':'none';}});
-  document.querySelectorAll('.strip .cell,ul.gaps li[data-op]').forEach(el=>{{
+  document.querySelectorAll('ul.gaps li[data-op]').forEach(el=>{{
     el.style.display=(m||st.ops.has(el.dataset.op))?'':'none';}});
 }}
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{{
