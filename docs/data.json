@@ -1,0 +1,566 @@
+{
+ "build": "20261204134304",
+ "updated": "4 Dec 2026",
+ "latestPost": "4 Dec",
+ "running": 24,
+ "strip": {
+  "cells": [
+   {
+    "op": "PassApp",
+    "value": 16000,
+    "code": "WEEKDAY",
+    "how": "2,000 × 2 a week × 4 weeks"
+   },
+   {
+    "op": "Grab",
+    "value": 30000,
+    "code": "GRABXMAS",
+    "how": "3,000 × 10 uses"
+   }
+  ],
+  "note": "No standing tuk-tuk code: TADA, WOWNOW, Limi · Cap not printed: Moove (Telegram sign-up, 10% off) · Event codes of a week or less are left out"
+ },
+ "operators": [
+  {
+   "name": "PassApp",
+   "color": "#E0910F",
+   "logo": "logo-passapp.png",
+   "note": null,
+   "promos": [
+    {
+     "offer": "50% off · max 3,000",
+     "name": "SAFERIDE",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0H6kboRY7GGgseBsQwdf6dkGQfzpqqSsNqrhm9e5NiwhohQa3TCNk1N1qwaVUgNBnl",
+     "tiers": [
+      "car"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "14 Nov",
+     "since": false,
+     "sortDate": "2026-11-14",
+     "more": [
+      "Uses: 2",
+      "Days: Fri-Sun 5pm-6am",
+      "For: all riders",
+      "No end date printed · last posted 14 Nov"
+     ]
+    },
+    {
+     "offer": "60% off · max 2,000",
+     "name": "WEEKEND",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid02WAzmi685fKPFA49FGfDnz2wownsXfbWF4u3B7FRZ1kZxnwacoU2ZbJcnFySABHFhl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "13 Nov",
+     "since": false,
+     "sortDate": "2026-11-13",
+     "more": [
+      "Uses: 2",
+      "Days: Sat-Sun",
+      "For: all riders",
+      "No end date printed · last posted 13 Nov"
+     ]
+    },
+    {
+     "offer": "50% off · max 2,000",
+     "name": "EMART24",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid02HdsnRxjiRCTby5q6XrRQFNtxC3ByRr7Ttv5GymUFECtvdnzGwVF8Ky9HzT4M8SwFl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "11 Nov",
+     "since": false,
+     "sortDate": "2026-11-11",
+     "more": [
+      "Uses: 2",
+      "For: all riders",
+      "No end date printed · last posted 11 Nov"
+     ]
+    },
+    {
+     "offer": "50% off · max 3,000",
+     "name": "Partner locations",
+     "isCode": false,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0ASG3EMjCxi99ikSrv9YuCUsgofMds1Hg3cvVFw933rbY7Tkxgo3z842srWECYbY1l",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "5 Nov",
+     "since": false,
+     "sortDate": "2026-11-05",
+     "more": [
+      "Uses: 2",
+      "For: all riders",
+      "No end date printed · last posted 30 Nov",
+      "Partners: 7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Block 21 by VNL, Borey Garnet, Borey Heng Heang City, Concord Party KTV, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Hanuman Fitness, JD Polman Hotel & Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel & Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai & Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School"
+     ]
+    },
+    {
+     "offer": "60% off · max 2,000",
+     "name": "WEEKDAY",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0uZ4ULJqzLVP4hEJKKdENQ1AF4ayePa4pnGuFKeHNKnXXwazhhPy8KW7Zr3KxtWA3l",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "2 Nov",
+     "since": false,
+     "sortDate": "2026-11-02",
+     "more": [
+      "Uses: 2 per week",
+      "Days: Mon-Thu 6am-10pm",
+      "For: all riders",
+      "No end date printed · last posted 11 Nov"
+     ]
+    },
+    {
+     "offer": "Prize draw",
+     "name": "RIDEWIN",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0WDcsoQmwDQ4XnFQxw93peo6yE2JdX8CbkMHs9bQzCy41M65ymi2DnFDSyXbxya7Pl",
+     "tiers": [
+      "all"
+     ],
+     "ends": "31 Dec",
+     "isNew": false,
+     "date": "1 Aug",
+     "since": true,
+     "sortDate": "2026-08-01",
+     "more": [
+      "For: all riders"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Grab",
+   "color": "#3FB950",
+   "logo": "logo-grab.png",
+   "note": null,
+   "promos": [
+    {
+     "offer": "50% off · max 4,000",
+     "name": "MANULIFE",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02xJQ7YxJWbXQb2278t1eWg81PijZ4VbsQtHoXLFGDETr8Tfi5JcPEyLtt84JRE53tl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "5 Dec",
+     "isNew": true,
+     "date": "4 Dec",
+     "since": false,
+     "sortDate": "2026-12-04",
+     "more": [
+      "Uses: 4",
+      "For: all riders"
+     ]
+    },
+    {
+     "offer": "60% off · max 4,000",
+     "name": "RUNWITHGRAB",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0Tg5YF1y22JtywtyKktfJ1oTdR4T3bxvMyRnsMGhgwibsgPWYLPy6ifm2XQnHmZuel",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "6 Dec",
+     "isNew": true,
+     "date": "4 Dec",
+     "since": false,
+     "sortDate": "2026-12-04",
+     "more": [
+      "Uses: 4",
+      "For: all riders"
+     ]
+    },
+    {
+     "offer": "60% off · max 3,000",
+     "name": "GRABXMAS",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02qeT5HVRsu4XC9t8htS1SNzwmWq2zrTMiVHXBJukChcu7FpbQXGh32B7Bhjrdn1aLl",
+     "tiers": [
+      "tuk-tuk",
+      "bike"
+     ],
+     "ends": "31 Dec",
+     "isNew": true,
+     "date": "1 Dec",
+     "since": false,
+     "sortDate": "2026-12-01",
+     "more": [
+      "Uses: 10 per month",
+      "Days: Mon-Thu",
+      "For: existing riders"
+     ]
+    },
+    {
+     "offer": "Prize draw",
+     "name": "LUCKY",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid037PLPYBRP6kuPSsd5sngYAQ3boLCVfa6ZXYv4Vm7o7dF1SkFYboYNgckpF1Fdw6EYl",
+     "tiers": [
+      "tuk-tuk",
+      "car",
+      "bike"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "18 Nov",
+     "since": false,
+     "sortDate": "2026-11-18",
+     "more": [
+      "For: all riders",
+      "No end date printed · last posted 18 Nov"
+     ]
+    },
+    {
+     "offer": "8,000 riel off",
+     "name": "ORIENTAL",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid021pBciwhXL1GxU951hEqYS9CtqprFYfQ4tjSTd1LWppTeoSxasMUaWnWs5DSC4oLxl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "10 Feb 2027",
+     "isNew": false,
+     "date": "10 Nov",
+     "since": true,
+     "sortDate": "2026-11-10",
+     "more": [
+      "For: Oriental Bank Mastercard holders"
+     ]
+    },
+    {
+     "offer": "70% off · max 7,000",
+     "name": "GRABFIRST",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02qeT5HVRsu4XC9t8htS1SNzwmWq2zrTMiVHXBJukChcu7FpbQXGh32B7Bhjrdn1aLl",
+     "tiers": [
+      "tuk-tuk",
+      "car",
+      "bike"
+     ],
+     "ends": "31 Dec",
+     "isNew": false,
+     "date": "3 Nov",
+     "since": false,
+     "sortDate": "2026-11-03",
+     "more": [
+      "Uses: 2",
+      "For: new riders"
+     ]
+    },
+    {
+     "offer": "70% off · max 3,000",
+     "name": "GRABBIKE",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0xUZEBnkcXRn6VCR8aRgQJxx68wra3y4snMmCLu4pNpWQe3MJ7pKLMgb9e3VSkxjyl",
+     "tiers": [
+      "bike"
+     ],
+     "ends": "31 Dec",
+     "isNew": false,
+     "date": "1 Nov",
+     "since": false,
+     "sortDate": "2026-11-01",
+     "more": [
+      "Uses: 5",
+      "For: existing riders"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "TADA",
+   "color": "#F2C230",
+   "logo": "logo-tada.png",
+   "note": null,
+   "promos": [
+    {
+     "offer": "50% off · max 1,500",
+     "name": "KHWEDDING",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0KdRY5nLwG2i72xYgNh1zULC2T75P4N36MZWNrsdeLwt8uMrSfdwY9H7f36NDa9utl",
+     "tiers": [
+      "tuk-tuk",
+      "car",
+      "bike"
+     ],
+     "ends": "4 Dec",
+     "isNew": true,
+     "date": "4 Dec",
+     "since": false,
+     "sortDate": "2026-12-04",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ]
+    },
+    {
+     "offer": "70% off · max 2,000",
+     "name": "GLOWINGNIGHT",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0kckXHPS1f19BAUDKCrfeWTzCKVTK5XZ74hcdno7UMDgH4VobYdjUFGHN1j9NZh5cl",
+     "tiers": [
+      "tuk-tuk",
+      "car",
+      "bike"
+     ],
+     "ends": "8 Dec",
+     "isNew": true,
+     "date": "3 Dec",
+     "since": false,
+     "sortDate": "2026-12-03",
+     "more": [
+      "Uses: 5",
+      "For: all riders"
+     ]
+    },
+    {
+     "offer": "30% off · max 1,000",
+     "name": "BIKEDEC",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0wcYCJCiwAu5cTzGUURCh6a7qxXC2Y3rpPmMB21Vrfy7bfLmK9N2jh6EhLUA5Mh5ql",
+     "tiers": [
+      "bike"
+     ],
+     "ends": "31 Dec",
+     "isNew": true,
+     "date": "1 Dec",
+     "since": false,
+     "sortDate": "2026-12-01",
+     "more": [
+      "Uses: 10, max 4 a day",
+      "For: all riders"
+     ]
+    },
+    {
+     "offer": "10,000 riel off",
+     "name": "Heineken survey",
+     "isCode": false,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02aCP5Nbq4d89zQon6vNffu3SRi5NcbNaDp4rwcjJCBKs5PsvTyuhxoSkaxLRxHAq7l",
+     "tiers": [
+      "all"
+     ],
+     "ends": null,
+     "isNew": true,
+     "date": "30 Nov",
+     "since": false,
+     "sortDate": "2026-11-30",
+     "more": [
+      "No end date printed · last posted 30 Nov"
+     ]
+    },
+    {
+     "offer": "80% off · max 3,000",
+     "name": "TADACAR80",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02JDWiLPCJMZTHxTRDBhBvY3eoNrjbGwD9cWrULFG3NkP8dsLM7sADm1fXswbsF1ffl",
+     "tiers": [
+      "car"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "16 Nov",
+     "since": false,
+     "sortDate": "2026-11-16",
+     "more": [
+      "Uses: 5",
+      "For: existing riders",
+      "No end date printed · last posted 16 Nov"
+     ]
+    },
+    {
+     "offer": "3,000 riel off",
+     "name": "DDDANCHOR",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0QwW9oLFezijX1g1UM29cqDpk9nMAqCEQcRF9hb75zV9cuDnTqg7BUCbeh6qMP3U7l",
+     "tiers": [
+      "car"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "13 Nov",
+     "since": false,
+     "sortDate": "2026-11-13",
+     "more": [
+      "Uses: 2",
+      "Days: Fri",
+      "For: all riders",
+      "No end date printed · last posted 13 Nov"
+     ]
+    },
+    {
+     "offer": "Prize draw",
+     "name": "TADAWIN2",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0pQow4zrzA8nHUbJ4fAzmC4SQAknK5mw33MnXEuCuDQj7sdE5y1fV6Phbpdp2FuYJl",
+     "tiers": [
+      "all"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "7 Nov",
+     "since": false,
+     "sortDate": "2026-11-07",
+     "more": [
+      "For: all riders",
+      "No end date printed · last posted 3 Dec"
+     ]
+    },
+    {
+     "offer": "80% off · max 3,000",
+     "name": "HELLOBIKE",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02wNZDDdP1sVzmi9vf1Ho6bSnQjfsXozBUvLhfCPhu7qUWYZ6jg7KmdL1bj9xatY46l",
+     "tiers": [
+      "bike"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "5 Nov",
+     "since": false,
+     "sortDate": "2026-11-05",
+     "more": [
+      "Uses: 3 a week",
+      "Days: Fri-Sun",
+      "For: all riders",
+      "No end date printed · last posted 5 Nov"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "WOWNOW",
+   "color": "#D94F4F",
+   "logo": "logo-wownow.png",
+   "note": null,
+   "promos": []
+  },
+  {
+   "name": "Moove",
+   "color": "#5B8DEF",
+   "logo": "logo-moove.png",
+   "note": null,
+   "promos": [
+    {
+     "offer": "10% off",
+     "name": "Telegram sign-up",
+     "isCode": false,
+     "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid02zNrhMG8pkM4F6wUnQ7hpWk8taSpWGQH4HYZ5ca2KwaTUuSKvyrdcBFBifTjtjvBal",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": null,
+     "isNew": true,
+     "date": "30 Nov",
+     "since": false,
+     "sortDate": "2026-11-30",
+     "more": [
+      "Uses: unlimited",
+      "For: riders who register on Telegram",
+      "No end date printed · last posted 4 Dec"
+     ]
+    },
+    {
+     "offer": "$0.99 a month for 20 coupons",
+     "name": "",
+     "isCode": false,
+     "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid0zr3sQ1QTyyrAgbgLu9omYDgk1nyrKBFCCV1yxFwbyD6XbuDaj4tNdmJq2YG216HRl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "12 Nov",
+     "since": false,
+     "sortDate": "2026-11-12",
+     "more": [
+      "For: all riders",
+      "No end date printed · last posted 12 Nov"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Limi",
+   "color": "#A78BFA",
+   "logo": null,
+   "note": "Sihanoukville only",
+   "promos": [
+    {
+     "offer": "32,000 riel off",
+     "name": "New-user bundle",
+     "isCode": false,
+     "link": "https://www.facebook.com/limicambodia/posts/pfbid0ggPcfS5mEY4CLZCMCVRVgjnffTYjmqFPxchtZ57mRPXCoHEZKTCXCgXa2NqwUnPMl",
+     "tiers": [
+      "all"
+     ],
+     "ends": null,
+     "isNew": false,
+     "date": "3 Nov",
+     "since": false,
+     "sortDate": "2026-11-03",
+     "more": [
+      "For: new riders",
+      "No end date printed · last posted 27 Nov"
+     ]
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "op": "WOWNOW",
+   "logo": "logo-wownow.png",
+   "color": "#D94F4F",
+   "name": "WOWDAY11",
+   "ended": "30 Nov"
+  },
+  {
+   "op": "WOWNOW",
+   "logo": "logo-wownow.png",
+   "color": "#D94F4F",
+   "name": "New-rider tuk-tuk pack",
+   "ended": "30 Nov"
+  },
+  {
+   "op": "WOWNOW",
+   "logo": "logo-wownow.png",
+   "color": "#D94F4F",
+   "name": "WOW11",
+   "ended": "30 Nov"
+  },
+  {
+   "op": "Moove",
+   "logo": "logo-moove.png",
+   "color": "#5B8DEF",
+   "name": "XANADU",
+   "ended": "24 Nov"
+  }
+ ],
+ "footer": "Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since 1 Nov, when collection of the artwork began. Codes with no printed end date stay listed 30 days after their last post."
+}

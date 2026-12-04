@@ -1,4 +1,8 @@
-"""Build the promotions dashboard from data/ci.db into docs/ (served by GitHub Pages).
+"""Export the promotions dashboard data from data/ci.db to docs/data.json.
+
+The page itself is the React app in web/ (Vite + shadcn/ui), built into docs/.
+All judgement (grouping, monthly value, successors, sorting) stays here in
+Python; the app only displays what this file writes.
 
     python build_promotions.py   # first, if new images were read
     python build_dashboard.py
@@ -168,14 +172,10 @@ def monthly(p):
 strip_cells, no_code, no_cap = [], [], []
 for o in ops:
     cands = strip_candidates(o, "all")
-    scored = [(monthly(p), p) for p in cands]
-    known = sorted([x for x in scored if x[0]], key=lambda x: x[0][0], reverse=True)
+    known = sorted([(monthly(p), p) for p in cands if monthly(p)], key=lambda x: x[0][0], reverse=True)
     if known:
         (val, how), p = known[0]
-        strip_cells.append(
-            f'<div class="cell" data-op="{o}"><div class="ch">{dot(o)}{o}</div>'
-            f'<div class="big">{num(val)}<small> riel</small></div>'
-            f'<div class="how">{esc(label(p))} · {esc(how)}</div></div>')
+        strip_cells.append({"op": o, "value": val, "code": label(p), "how": how})
     elif cands:
         no_cap.append(f"{o} ({label(cands[0])}, {offer_line(cands[0]).lower()})")
     else:
@@ -186,186 +186,52 @@ strip_note = " · ".join(x for x in (
     "Event codes of a week or less are left out") if x)
 
 
-# ---------- cards ----------
-def card(p):
-    tag = '<span class="tag new">New</span>' if p["first_seen"] >= new_cut else ""
-    if p["start_date"] and p["start_date"] < p["first_seen"]:
-        when = f"<small>since</small><br>{fmt_date(p['start_date'])}"   # printed start, before our first post
-    else:
-        when = fmt_date(p["first_seen"])
-    tt = tiers(p["tier"])
-    tier_txt = " · ".join(f'<span class="{"tt" if t == "tuk-tuk" else ""}">{"all" if t == "all" else t}</span>' for t in tt)
-    link = post_link(p)
-    is_code = p["title"] == p["promo_key"] and p["promo_key"] not in PAID
-    name = esc(label(p)) if p["promo_key"] not in PAID else ""
-    if name and not is_code:
-        name = f'<span class="nm">{name}</span>'
-    elif name and link:
-        name = f'<a class="code" href="{esc(link)}" target="_blank" rel="noopener">{name}</a>'
-    elif name:
-        name = f'<span class="code">{name}</span>'
-    end = f'Ends {fmt_date(p["end_date"])}' if not p["end_estimated"] else ""
+def promo(p):
+    since = bool(p["start_date"] and p["start_date"] < p["first_seen"])
     more = [x for x in (p["uses"] and f"Uses: {p['uses']}", p["days"] and f"Days: {p['days']}",
                         p["audience"] and f"For: {p['audience']}",
                         p["end_estimated"] and f"No end date printed · last posted {fmt_date(p['last_seen'])}") if x]
     if p["partners"]:
         more.append("Partners: " + p["partners"].replace("; ", ", "))
-    det = f'<details><summary></summary><p>{"<br>".join(esc(m) for m in more)}</p></details>' if more else ""
-    return f"""<article class="card" data-op="{p['operator']}" data-tier="{' '.join(tt)}">
-<div class="dt">{when}</div><div class="bd">
-<div class="val">{esc(offer_line(p))}{tag}</div>
-<div class="meta">{name}{' · ' if name else ''}{tier_txt}{f' · {end}' if end else ''}{det}</div></div></article>"""
+    return {
+        "offer": offer_line(p),
+        "name": label(p) if p["promo_key"] not in PAID else "",
+        "isCode": p["title"] == p["promo_key"] and p["promo_key"] not in PAID,
+        "link": post_link(p),
+        "tiers": tiers(p["tier"]),
+        "ends": None if p["end_estimated"] else fmt_date(p["end_date"]),
+        "isNew": p["first_seen"] >= new_cut,
+        "date": fmt_date(p["start_date"] if since else p["first_seen"]),
+        "since": since,
+        "sortDate": min(p["start_date"] or p["first_seen"], p["first_seen"]),
+        "more": more,
+    }
 
 
-def columns(items):
-    cols = []
-    for o in ops:
-        mine = sorted([p for p in items if p["operator"] == o],               # newest first, by the date shown
-                      key=lambda p: min(p["start_date"] or p["first_seen"], p["first_seen"]), reverse=True)
-        body = f'<div class="list">{"".join(card(p) for p in mine)}</div>' if mine else '<p class="empty">Nothing running</p>'
-        sub = f' <span class="sub">{NOTE[o]}</span>' if o in NOTE else ""
-        cols.append(f'<section class="col" data-op="{o}"><h3>{dot(o)}{o}'
-                    f'<span class="n">{len(mine)}</span>{sub}</h3>{body}</section>')
-    return "".join(cols)
+operators = []
+for o in ops:
+    mine = sorted((promo(p) for p in live if p["operator"] == o), key=lambda x: x["sortDate"], reverse=True)
+    operators.append({"name": o, "color": COLOR[o], "logo": LOGO.get(o), "note": NOTE.get(o), "promos": mine})
 
-
-# ---------- ended without a replacement ----------
 res = [(p, *successor(p)) for p in ended]
 gaps = sorted([p for p, k, _ in res if k == "gap"], key=lambda p: (ORDER.index(p["operator"]), p["end_date"]))
-others = len(ended) - len(gaps)
-gap_rows = "".join(f'<li data-op="{p["operator"]}"><span class="op">{dot(p["operator"])}{p["operator"]}</span>'
-                   f'<span class="code">{esc(label(p))}</span><span class="o"></span>'
-                   f'<span class="d">Ended {fmt_date(p["end_date"])}</span></li>' for p in gaps) \
-    or '<li class="empty">Every code that ended has been replaced.</li>'
 
-chips = "".join(f'<button class="chip on" data-op="{o}">{dot(o)}{o}</button>' for o in ops)
-tabs = "".join(f'<button class="tab{" on" if o == ops[0] else ""}" data-op="{o}">{o}</button>' for o in ops)
-assumed = sum(1 for p in live if p["end_estimated"])
-
-page = f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Ride-hailing promotions</title>
-<link rel="icon" href="logo-passapp.png">
-<style>
-:root{{--bg:#09090b;--card:#0f0f12;--line:#232327;--mut:#b4b4bc;--dim:#85858e;--fg:#fafafa;--pa:#E0910F}}
-*{{box-sizing:border-box}}
-body{{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}}
-.wrap{{max-width:1400px;margin:0 auto;padding:40px 28px 72px}}
-h1{{font-size:20px;font-weight:600;margin:0}}
-.brand{{display:flex;align-items:center;gap:14px}} .brand img{{border-radius:10px;flex:none}}
-.upd{{color:var(--dim);font-size:13px;margin:2px 0 0}}
-h2{{font-size:13px;font-weight:500;color:var(--dim);margin:44px 0 12px}}
-i{{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}}
-.lg{{width:16px;height:16px;border-radius:4px;flex:none;display:inline-block}}
-.sub{{color:var(--dim);font-weight:400;font-size:12px}}
-.strip{{display:grid;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:8px}}
-.cell{{padding:16px 18px;border-left:1px solid var(--line)}}
-.cell:first-child{{border-left:0}}
-.ch{{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}}
-.big{{font-size:26px;font-weight:600;margin:6px 0 2px;letter-spacing:-.01em}}
-.big small{{font-size:13px;font-weight:400;color:var(--dim)}}
-.np{{font-size:15px;font-weight:500;color:var(--dim)}}
-.snote{{color:var(--dim);font-size:12px;margin:10px 0 0}}
-.how,.nr{{font-size:12px;color:var(--dim)}}
-.nr{{margin-top:6px}}
-.cell[data-op="PassApp"] .big{{color:var(--pa)}}
-.hrow{{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:44px 0 12px}} .hrow h2{{margin:0}}
-.bar{{display:flex;gap:2px;align-items:center}}
-.chip,.seg,.tab{{background:transparent;color:var(--dim);border:1px solid transparent;border-radius:6px;padding:0 10px;min-height:34px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}}
-.chip.on,.seg.on,.tab.on{{color:var(--fg);border-color:var(--line);background:#161619}}
-.sep{{width:1px;height:20px;background:var(--line);margin:0 6px}}
-.tabs{{display:none}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-items:start}}
-.col h3{{font-size:13px;font-weight:500;color:var(--mut);margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
-.col h3 .n{{color:var(--dim)}}
-.list{{border:1px solid var(--line);border-radius:8px;background:var(--card)}}
-.card{{padding:10px 14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr}}
-.dt{{display:none;font-size:12px;color:var(--dim);line-height:1.3;padding-top:2px}} .dt small{{font-size:10px}}
-body.dates .card{{grid-template-columns:44px 1fr;column-gap:10px}} body.dates .dt{{display:block;border-right:1px solid var(--line)}}
-.dtog{{background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:0 10px;min-height:30px;font:inherit;font-size:12px;cursor:pointer}} .dtog.on{{color:var(--fg);background:#161619}} .card:first-child{{border-top:0}}
-.val{{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}}
-.meta,.det,.end{{font-size:12px;color:var(--dim);margin-top:2px}}
-.code{{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mut)}}
-.tt{{color:var(--pa)}}
-.src{{color:var(--dim);text-decoration:none}} .src:hover{{color:var(--fg)}}
-.tag{{font-size:11px;font-weight:500;white-space:nowrap}}
-.tag.new{{color:#86efac;font-size:12px;font-weight:500}}
-details{{display:inline;font-size:12px;color:var(--dim)}} summary{{display:inline;cursor:pointer;list-style:none;margin-left:6px}} summary::-webkit-details-marker{{display:none}} summary::after{{content:"···";letter-spacing:1px}} details[open] p{{display:block}} details p{{margin:6px 0 0;line-height:1.6}}
-.nm{{color:var(--mut)}} a.code{{text-decoration:none}} a.code:hover{{color:var(--fg)}}
-.empty{{color:var(--dim);font-size:13px;margin:0;padding:4px 0}}
-ul.gaps{{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}}
-ul.gaps li{{display:grid;grid-template-columns:110px 160px 1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}}
-ul.gaps .op{{display:flex;align-items:center;gap:8px;color:var(--mut)}} ul.gaps .o,ul.gaps .d{{color:var(--dim)}}
-.note{{color:var(--dim);font-size:12px;margin:10px 0 0}}
-.toast{{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:all .25s;display:flex;align-items:center;gap:14px;background:#18181b;border:1px solid #3f3f46;border-radius:8px;padding:10px 12px 10px 16px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:20}}
-.toast.show{{opacity:1;transform:translate(-50%,0);pointer-events:auto}}
-.toast button{{background:var(--fg);color:#09090b;border:0;border-radius:6px;padding:6px 12px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}}
-footer{{color:var(--dim);font-size:12px;margin-top:56px}}
-@media (max-width:900px){{.strip{{grid-template-columns:repeat(3,1fr)}} .cell:nth-child(4){{border-left:0}} .cell:nth-child(n+4){{border-top:1px solid var(--line)}}}}
-@media (max-width:700px){{
-  .wrap{{padding:24px 16px 56px}}
-  .strip{{grid-template-columns:1fr 1fr}} .cell{{border-left:0;border-top:1px solid var(--line)}}
-  .cell:nth-child(-n+2){{border-top:0}} .cell:nth-child(even){{border-left:1px solid var(--line)}}
-  .big{{font-size:22px}}
-  .bar .chip,.bar .sep.op{{display:none}}
-  .chip,.seg,.tab{{min-height:40px}}
-  .tabs{{display:flex;overflow-x:auto;gap:4px;margin:0 0 12px}} .tab{{flex:none}}
-  .grid{{display:block}} body.m .grid .col:not(.act){{display:none}} body.m .col h3{{display:none}}
-  ul.gaps li{{grid-template-columns:1fr auto}} ul.gaps .o{{grid-column:1/-1}}
-}}
-</style></head><body><div class="wrap">
-<div class="brand"><img src="logo-passapp.png" alt="PassApp" width="40" height="40"><div><h1>Ride-hailing promotions</h1>
-<p class="upd">Updated {TODAY.day} {TODAY.strftime('%b %Y')} · posts collected to {fmt_date(latest_post)}</p></div></div>
-
-<h2>Biggest tuk-tuk saving in a month from a promotion</h2>
-<div class="strip" style="grid-template-columns:repeat({len(strip_cells)},minmax(0,260px))">{"".join(strip_cells)}</div>
-<p class="snote">{esc(strip_note)}</p>
-
-<button class="dtog" id="dtog" style="margin-top:40px">Show post dates</button>
-<div class="hrow" style="margin-top:14px"><h2>Running now · {len(live)}</h2>
-<div class="bar"><button class="seg on" data-tier="all">All</button><button class="seg" data-tier="tuk-tuk">Tuk-tuk</button><button class="seg" data-tier="car">Car</button><button class="seg" data-tier="bike">Bike</button></div></div>
-<div class="tabs">{tabs}</div>
-<div class="grid">{columns(live)}</div>
-
-<h2>Ended, not replaced</h2>
-<ul class="gaps">{gap_rows}</ul>
-
-<footer>Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since 1 Nov, when collection of the artwork began. Codes with no printed end date stay listed 30 days after their last post.</footer>
-</div>
-<div id="upd" class="toast"><span>New update available</span><button onclick="location.href=location.pathname+'?v='+latest">Refresh</button></div>
-<script>
-const st={{ops:new Set({json.dumps(ops)}),tier:'all',tab:{json.dumps(ops[0])}}};
-const mq=matchMedia('(max-width:700px)');
-function apply(){{
-  const m=mq.matches; document.body.classList.toggle('m',m);
-  document.querySelectorAll('.col').forEach(col=>{{
-    col.classList.toggle('act',col.dataset.op===st.tab);
-    col.style.display=(!m&&!st.ops.has(col.dataset.op))?'none':'';}});
-  document.querySelectorAll('.card').forEach(el=>{{
-    const t=el.dataset.tier.split(' ');
-    el.style.display=(st.tier==='all'||t.includes(st.tier)||t.includes('all'))?'':'none';}});
-  document.querySelectorAll('ul.gaps li[data-op]').forEach(el=>{{
-    el.style.display=(m||st.ops.has(el.dataset.op))?'':'none';}});
-}}
-document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{{
-  document.querySelectorAll('.seg').forEach(x=>x.classList.remove('on')); b.classList.add('on'); st.tier=b.dataset.tier; apply();}});
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{{
-  st.tab=b.dataset.op; document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.op===st.tab)); apply();}});
-document.getElementById('dtog').onclick=e=>{{const on=document.body.classList.toggle('dates');
-  e.target.classList.toggle('on',on); e.target.textContent=on?'Hide post dates':'Show post dates';}};
-mq.addEventListener('change',apply); apply();
-const BUILD={json.dumps(BUILD)}; let latest=BUILD;
-async function checkUpdate(){{
-  try{{const r=await fetch('version.json?t='+Date.now(),{{cache:'no-store'}});
-    const v=await r.json(); if(v.build&&v.build!==BUILD){{latest=v.build;document.getElementById('upd').classList.add('show');}}}}catch(e){{}}
-}}
-setInterval(checkUpdate,5*60*1000);
-document.addEventListener('visibilitychange',()=>{{if(!document.hidden)checkUpdate();}});
-</script>
-</body></html>"""
-
-(OUT / "index.html").write_text(page, encoding="utf-8")
-(OUT / ".nojekyll").write_text("")
+data = {
+    "build": BUILD,
+    "updated": f"{TODAY.day} {TODAY.strftime('%b %Y')}",
+    "latestPost": fmt_date(latest_post),
+    "running": len(live),
+    "strip": {"cells": strip_cells, "note": strip_note},
+    "operators": operators,
+    "gaps": [{"op": p["operator"], "logo": LOGO.get(p["operator"]), "color": COLOR[p["operator"]],
+              "name": label(p), "ended": fmt_date(p["end_date"])} for p in gaps],
+    "footer": ("Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since "
+               "1 Nov, when collection of the artwork began. Codes with no printed end date stay listed "
+               "30 days after their last post."),
+}
+OUT.mkdir(exist_ok=True)
+for d in (OUT, ROOT / "web" / "public"):          # docs/ is live; web/public/ is for `npm run dev`
+    (d / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 (OUT / "version.json").write_text(json.dumps({"build": BUILD}))
-print(f"wrote docs/index.html  live {len(live)} ({assumed} no end date)  ended {len(ended)} ({len(gaps)} no replacement)")
+(OUT / ".nojekyll").write_text("")
+print(f"wrote docs/data.json  live {len(live)}  gaps {len(gaps)}  build {BUILD}")

@@ -7,3 +7,8 @@
 !build_dashboard.py
 !build_promotions.py
 !export_excel.py
+# React app (Vite + shadcn/ui): source in, packages and dev copy of data out
+!web/
+!web/**
+web/node_modules/
+web/public/data.json
