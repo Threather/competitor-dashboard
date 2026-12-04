@@ -3,433 +3,434 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Ride-hailing promotions</title>
 <style>
-:root{--bg:#09090b;--card:#111114;--line:#27272a;--mut:#a1a1aa;--dim:#71717a;--fg:#fafafa}
+:root{--bg:#09090b;--card:#111114;--line:#27272a;--mut:#b4b4bc;--dim:#8b8b94;--fg:#fafafa;--pa:#E0910F}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:1500px;margin:0 auto;padding:28px 24px 60px}
 header h1{font-size:22px;font-weight:600;margin:0}
 header p{color:var(--mut);margin:4px 0 0}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 8px;padding:12px;border:1px solid var(--line);border-radius:8px}
-.bar .lbl{color:var(--dim);font-size:12px;margin:0 4px 0 8px}
-.chip,.seg{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.chip.on,.seg.on{color:var(--fg);border-color:#52525b;background:#18181b}
+h2{font-size:16px;font-weight:600;margin:34px 0 4px}
+.lead{color:var(--mut);margin:0 0 14px;max-width:900px}
 i{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
-h2{font-size:16px;font-weight:600;margin:32px 0 4px}
-.lead{color:var(--mut);margin:0 0 14px}
+.sub{color:var(--dim);font-weight:400;font-size:12px}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.cell{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card)}
+.cell[data-op="PassApp"]{border-color:#5c3d08}
+.ch{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px;flex-wrap:wrap}
+.sr{display:flex;flex-direction:column;padding:6px 0;border-top:1px solid var(--line)}
+.sr:first-of-type{border-top:0}
+.sl{color:var(--dim);font-size:12px}
+.big{font-size:20px;font-weight:600;line-height:1.3}
+.how{color:var(--mut);font-size:12px}
+.none{color:var(--mut);font-size:13px;padding:2px 0}
+/* filters */
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(9,9,11,.94);backdrop-filter:blur(6px)}
+.bar .lbl{color:var(--dim);font-size:12px;margin:0 2px 0 8px}
+.chip,.seg,.tab{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:0 12px;min-height:36px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip.on,.seg.on,.tab.on{color:var(--fg);border-color:#52525b;background:#1c1c20}
+.tabs{display:none}
+.shown{color:var(--dim);font-size:12px;margin-left:auto}
+/* columns + cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;align-items:start}
 .col h3{font-size:14px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .col h3 .n{color:var(--dim);font-weight:400}
-.col h3 .sub{color:var(--dim);font-weight:400;font-size:12px;width:100%}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:12px}
-.card.soon{border-color:#713f12}
-.art img{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;background:#18181b}
-.art.none{aspect-ratio:3/1;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:12px;background:#18181b}
-.body{padding:12px 14px 14px}
-.code{font-size:15px;font-weight:600;margin-bottom:8px}
-.code.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:0}
+.col h3 .sub{width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px;margin-bottom:12px}
+.val{font-size:16px;font-weight:600;line-height:1.35}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 8px}
+.code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;color:var(--mut);margin-right:2px}
+.tier{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.tier.tt{color:#fde7c0;background:#3a2606;border-color:#5c3d08}
 dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:13px}
 dt{color:var(--dim)} dd{margin:0;color:#e4e4e7}
-details{margin-top:8px;font-size:13px} summary{color:var(--mut);cursor:pointer}
+details{margin-top:8px;font-size:13px} summary{color:var(--mut);cursor:pointer;min-height:28px}
 .partners{color:var(--mut);margin:6px 0 0}
-.end{margin-top:10px;font-size:12px;color:var(--mut)}
-.soon .end{color:#fbbf24}
-.src{display:inline-block;margin-top:6px;font-size:12px;color:var(--dim);text-decoration:none}
+.foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.end{font-size:12px;color:var(--mut);margin-right:auto}
+.b{font-size:11px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--mut)}
+.b.new{color:#bbf7d0;border-color:#14532d;background:#0b2615}
+.b.est{color:var(--dim);border-style:dashed}
+.b.soon{color:#fde68a;border-color:#713f12;background:#2a1a05}
+.b.gap{color:#fecaca;border-color:#7f1d1d;background:#2a0b0b}
+.b.replaced{color:var(--mut)}
+.b.oneoff{color:var(--dim)}
+.src{display:inline-flex;align-items:center;min-height:32px;margin-top:4px;font-size:12px;color:var(--dim);text-decoration:none}
 .src:hover{color:var(--fg)}
 .empty{color:var(--dim);font-size:13px;border:1px dashed var(--line);border-radius:8px;padding:14px;margin:0}
+.ended .card .val,.ended .card .meta,.ended .card dl,.ended .card .end{opacity:.6}
 ul.feed{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px}
 ul.feed li{display:grid;grid-template-columns:64px 100px 80px 1fr;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:13px}
 ul.feed li:first-child{border-top:0}
 ul.feed .d,ul.feed .k{color:var(--dim)} ul.feed .op{display:flex;align-items:center;gap:6px}
-.ended .card{opacity:.6}
 footer{color:var(--dim);font-size:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
-@media (max-width:700px){ul.feed li{grid-template-columns:56px 1fr;} ul.feed .k{display:none} ul.feed .t{grid-column:1/-1}}
+/* phones: one operator at a time */
+@media (max-width:700px){
+  .wrap{padding:18px 14px 50px}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:4px}
+  .strip .cell{min-width:78%;scroll-snap-align:start}
+  .bar{gap:6px} .bar .chip,.bar .lbl.op{display:none}
+  .chip,.seg,.tab{min-height:40px}
+  .tabs{display:flex;overflow-x:auto;gap:6px;margin:0 0 12px;padding-bottom:2px}
+  .tab{flex:none} .tab .n{color:var(--dim)}
+  .grid{display:block}
+  body.m .grid .col:not(.act){display:none}
+  ul.feed li{grid-template-columns:56px 1fr} ul.feed .k{display:none} ul.feed .t{grid-column:1/-1}
+}
 </style></head><body><div class="wrap">
 <header><h1>Ride-hailing promotions</h1>
 <p>Updated 4 December 2026 · latest post collected 2 Dec · Facebook pages of 6 operators, terms as printed on each post</p></header>
 
-<div class="bar"><span class="lbl">Operator</span><button class="chip on" data-op="PassApp"><i style="background:#E0910F"></i>PassApp</button><button class="chip on" data-op="Grab"><i style="background:#3FB950"></i>Grab</button><button class="chip on" data-op="TADA"><i style="background:#F2C230"></i>TADA</button><button class="chip on" data-op="WOWNOW"><i style="background:#D94F4F"></i>WOWNOW</button><button class="chip on" data-op="Moove"><i style="background:#5B8DEF"></i>Moove</button><button class="chip on" data-op="Limi"><i style="background:#A78BFA"></i>Limi</button>
+<h2>Tuk-tuk riders: the biggest discount each operator offers</h2>
+<p class="lead">The single largest tuk-tuk code running today, worth the cap times the uses allowed, as printed. Codes do not stack, so this is the most one code gives a rider. Partner-location and sponsor-funded codes are left out. "Not published" means the operator printed no cap or no use count.</p>
+<div class="strip"><div class="cell" data-op="PassApp"><div class="ch"><i style="background:#E0910F"></i>PassApp</div><div class="sr"><span class="sl">Every rider</span><span class="big">4,000 riel</span><span class="how">2,000 × 2 = 4,000 riel a week · WEEKDAY · +1 more</span></div><div class="sr"><span class="sl">New riders</span><span class="none">No tuk-tuk code running</span></div></div><div class="cell" data-op="Grab"><div class="ch"><i style="background:#3FB950"></i>Grab</div><div class="sr"><span class="sl">Every rider</span><span class="big">30,000 riel</span><span class="how">3,000 × 10 = 30,000 riel a month · GRABXMAS</span></div><div class="sr"><span class="sl">New riders</span><span class="big">14,000 riel</span><span class="how">7,000 × 2 = 14,000 riel in total · GRABFIRST</span></div></div><div class="cell" data-op="TADA"><div class="ch"><i style="background:#F2C230"></i>TADA</div><div class="sr"><span class="sl">Every rider</span><span class="none">No tuk-tuk code running</span></div><div class="sr"><span class="sl">New riders</span><span class="none">No tuk-tuk code running</span></div></div><div class="cell" data-op="WOWNOW"><div class="ch"><i style="background:#D94F4F"></i>WOWNOW</div><div class="sr"><span class="sl">Every rider</span><span class="none">No tuk-tuk code running</span></div><div class="sr"><span class="sl">New riders</span><span class="none">No tuk-tuk code running</span></div></div><div class="cell" data-op="Moove"><div class="ch"><i style="background:#5B8DEF"></i>Moove</div><div class="sr"><span class="sl">Every rider</span><span class="big">Not published</span><span class="how">Terms not published · $0.99 monthly coupon pack · +1 more</span></div><div class="sr"><span class="sl">New riders</span><span class="none">No tuk-tuk code running</span></div></div><div class="cell" data-op="Limi"><div class="ch"><i style="background:#A78BFA"></i>Limi<span class=sub>Sihanoukville only</span></div><div class="sr"><span class="sl">Every rider</span><span class="none">No tuk-tuk code running</span></div><div class="sr"><span class="sl">New riders</span><span class="big">Not published</span><span class="how">32,000 riel off · New-user coupon bundle</span></div></div></div>
+
+<div class="bar"><span class="lbl op">Operator</span><button class="chip on" data-op="PassApp"><i style="background:#E0910F"></i>PassApp</button><button class="chip on" data-op="Grab"><i style="background:#3FB950"></i>Grab</button><button class="chip on" data-op="TADA"><i style="background:#F2C230"></i>TADA</button><button class="chip on" data-op="WOWNOW"><i style="background:#D94F4F"></i>WOWNOW</button><button class="chip on" data-op="Moove"><i style="background:#5B8DEF"></i>Moove</button><button class="chip on" data-op="Limi"><i style="background:#A78BFA"></i>Limi</button>
 <span class="lbl">Tier</span><button class="seg on" data-tier="all">All</button><button class="seg" data-tier="tuk-tuk">Tuk-tuk</button><button class="seg" data-tier="car">Car</button><button class="seg" data-tier="bike">Bike</button>
-<span class="lbl">Riders</span><button class="seg on" data-aud="all">All</button><button class="seg" data-aud="new">New riders only</button></div>
+<span class="lbl">Who</span><button class="seg on" data-aud="all">Everyone</button><button class="seg" data-aud="new">New riders</button>
+<span class="shown" id="shown"></span></div>
 
 <h2>Running now</h2>
-<p class="lead">19 promotions still valid today. PassApp 6, Grab 4, TADA 6, WOWNOW 0, Moove 2, Limi 1.
-Where an operator printed no end date (14 of 19), it stays listed for 30 days after it was last posted.</p>
+<p class="lead">19 promotions: <b>5 confirmed</b> with a printed end date, and <b>14 assumed live</b> because the operator printed no end date. Those stay listed for 30 days after they were last posted.</p>
+<div class="tabs"><button class="tab on" data-op="PassApp"><i style="background:#E0910F"></i>PassApp<span class="n">6</span></button><button class="tab" data-op="Grab"><i style="background:#3FB950"></i>Grab<span class="n">4</span></button><button class="tab" data-op="TADA"><i style="background:#F2C230"></i>TADA<span class="n">6</span></button><button class="tab" data-op="WOWNOW"><i style="background:#D94F4F"></i>WOWNOW<span class="n">0</span></button><button class="tab" data-op="Moove"><i style="background:#5B8DEF"></i>Moove<span class="n">2</span></button><button class="tab" data-op="Limi"><i style="background:#A78BFA"></i>Limi<span class="n">1</span></button></div>
 <div class="grid live"><section class="col" data-op="PassApp"><h3><i style="background:#E0910F"></i>PassApp
 <span class="n">6</span></h3><article class="card" data-op="PassApp" data-tier="all" data-aud="all">
-  <div class="body">
-    <div class="code mono">RIDEWIN</div>
-    <dl><dt>Tier</dt><dd>all ride</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ends 31 Dec</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0WDcsoQmwDQ4XnFQxw93peo6yE2JdX8CbkMHs9bQzCy41M65ymi2DnFDSyXbxya7Pl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">Prize draw</div>
+  <div class="meta"><span class="code">RIDEWIN</span><span class="tier">all tiers</span></div>
+  <dl><dt>Who</dt><dd>all riders</dd></dl>
+  <div class="foot"><span class="end">Ends 31 Dec</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0WDcsoQmwDQ4XnFQxw93peo6yE2JdX8CbkMHs9bQzCy41M65ymi2DnFDSyXbxya7Pl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="PassApp" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">WEEKDAY</div>
-    <dl><dt>Offer</dt><dd>60% off, up to 2,000 riel</dd><dt>Uses</dt><dd>2 per week</dd><dt>Days</dt><dd>Mon-Thu 6am-10pm</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">No end date published · last posted 11 Nov</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0uZ4ULJqzLVP4hEJKKdENQ1AF4ayePa4pnGuFKeHNKnXXwazhhPy8KW7Zr3KxtWA3l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">60% off · up to 2,000 riel</div>
+  <div class="meta"><span class="code">WEEKDAY</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2 per week</dd><dt>Days</dt><dd>Mon-Thu</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>2,000 × 2 = 4,000 riel a week</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 11 Nov</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0uZ4ULJqzLVP4hEJKKdENQ1AF4ayePa4pnGuFKeHNKnXXwazhhPy8KW7Zr3KxtWA3l" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="PassApp" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">EMART24</div>
-    <dl><dt>Offer</dt><dd>50% off, up to 2,000 riel</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd><dt>Paid by</dt><dd>emart24</dd></dl>
-    <div class="end">No end date published · last posted 11 Nov</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid02HdsnRxjiRCTby5q6XrRQFNtxC3ByRr7Ttv5GymUFECtvdnzGwVF8Ky9HzT4M8SwFl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">50% off · up to 2,000 riel</div>
+  <div class="meta"><span class="code">EMART24</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Paid by</dt><dd>emart24</dd><dt>Worth</dt><dd>2,000 × 2 = 4,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 11 Nov</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid02HdsnRxjiRCTby5q6XrRQFNtxC3ByRr7Ttv5GymUFECtvdnzGwVF8Ky9HzT4M8SwFl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="PassApp" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">WEEKEND</div>
-    <dl><dt>Offer</dt><dd>60% off, up to 2,000 riel</dd><dt>Uses</dt><dd>2</dd><dt>Days</dt><dd>Sat-Sun</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">No end date published · last posted 13 Nov</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid02WAzmi685fKPFA49FGfDnz2wownsXfbWF4u3B7FRZ1kZxnwacoU2ZbJcnFySABHFhl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">60% off · up to 2,000 riel</div>
+  <div class="meta"><span class="code">WEEKEND</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Days</dt><dd>Sat-Sun</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>2,000 × 2 = 4,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 13 Nov</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid02WAzmi685fKPFA49FGfDnz2wownsXfbWF4u3B7FRZ1kZxnwacoU2ZbJcnFySABHFhl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="PassApp" data-tier="car" data-aud="all">
-  <div class="body">
-    <div class="code mono">SAFERIDE</div>
-    <dl><dt>Offer</dt><dd>50% off, up to 3,000 riel</dd><dt>Uses</dt><dd>2</dd><dt>Days</dt><dd>Fri-Sun 5pm-6am</dd><dt>Tier</dt><dd>car (PassApp Comfort)</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">No end date published · last posted 14 Nov</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0H6kboRY7GGgseBsQwdf6dkGQfzpqqSsNqrhm9e5NiwhohQa3TCNk1N1qwaVUgNBnl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">50% off · up to 3,000 riel</div>
+  <div class="meta"><span class="code">SAFERIDE</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Days</dt><dd>Fri-Sun 5pm-6am</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>3,000 × 2 = 6,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 14 Nov</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0H6kboRY7GGgseBsQwdf6dkGQfzpqqSsNqrhm9e5NiwhohQa3TCNk1N1qwaVUgNBnl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="PassApp" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code">Partner-destination coupons</div>
-    <dl><dt>Offer</dt><dd>50% off, up to 3,000 riel</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd><dt>Paid by</dt><dd>Destination partners</dd></dl><details><summary>37 partner locations</summary><p class='partners'>7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Block 21 by VNL, Borey Garnet, Borey Heng Heang City, Concord Party KTV, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Hanuman Fitness, JD Polman Hotel &amp; Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel &amp; Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai &amp; Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School</p></details>
-    <div class="end">No end date published · last posted 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0AcR3XVzwnFf1dHNcHEiaGcAo7VAo4o4Q7rQE5GVtnf5TVxkyfTGWvgyodc5i8fnfl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">50% off · up to 3,000 riel</div>
+  <div class="meta"><span class="code">Partner-destination coupons</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Paid by</dt><dd>Destination partners</dd><dt>Worth</dt><dd>3,000 × 2 = 6,000 riel in total</dd></dl><details><summary>37 partner locations</summary><p class='partners'>7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Block 21 by VNL, Borey Garnet, Borey Heng Heang City, Concord Party KTV, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Hanuman Fitness, JD Polman Hotel &amp; Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel &amp; Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai &amp; Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School</p></details>
+  <div class="foot"><span class="end">No end date published · last posted 30 Nov</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0AcR3XVzwnFf1dHNcHEiaGcAo7VAo4o4Q7rQE5GVtnf5TVxkyfTGWvgyodc5i8fnfl" target="_blank" rel="noopener">Source post ↗</a>
 </article></section><section class="col" data-op="Grab"><h3><i style="background:#3FB950"></i>Grab
 <span class="n">4</span></h3><article class="card" data-op="Grab" data-tier="tuk-tuk bike" data-aud="all">
-  <div class="body">
-    <div class="code mono">GRABXMAS</div>
-    <dl><dt>Offer</dt><dd>60% off, up to 3,000 riel</dd><dt>Uses</dt><dd>10 per month</dd><dt>Days</dt><dd>Mon-Thu</dd><dt>Tier</dt><dd>tuk-tuk, bike</dd><dt>Who</dt><dd>existing riders</dd></dl>
-    <div class="end">Ends 31 Dec</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02qpc5adhciXFWvcM3VkDWVBiPQLsT87G3A5TeNiAMDfydXwV16uLVu7vmQXqWYdTXl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">60% off · up to 3,000 riel</div>
+  <div class="meta"><span class="code">GRABXMAS</span><span class="tier tt">tuk-tuk</span><span class="tier">bike</span></div>
+  <dl><dt>Uses</dt><dd>10 per month</dd><dt>Days</dt><dd>Mon-Thu</dd><dt>Who</dt><dd>existing riders</dd><dt>Worth</dt><dd>3,000 × 10 = 30,000 riel a month</dd></dl>
+  <div class="foot"><span class="end">Ends 31 Dec</span><span class="b new">New</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02qpc5adhciXFWvcM3VkDWVBiPQLsT87G3A5TeNiAMDfydXwV16uLVu7vmQXqWYdTXl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="Grab" data-tier="tuk-tuk car bike" data-aud="new">
-  <div class="body">
-    <div class="code mono">GRABFIRST</div>
-    <dl><dt>Offer</dt><dd>70% off, up to 7,000 riel</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>tuk-tuk, bike, car</dd><dt>Who</dt><dd>new riders</dd></dl>
-    <div class="end">Ends 31 Dec</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02qpc5adhciXFWvcM3VkDWVBiPQLsT87G3A5TeNiAMDfydXwV16uLVu7vmQXqWYdTXl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">70% off · up to 7,000 riel</div>
+  <div class="meta"><span class="code">GRABFIRST</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span><span class="tier">bike</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>new riders</dd><dt>Worth</dt><dd>7,000 × 2 = 14,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ends 31 Dec</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02qpc5adhciXFWvcM3VkDWVBiPQLsT87G3A5TeNiAMDfydXwV16uLVu7vmQXqWYdTXl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="Grab" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">ORIENTAL</div>
-    <dl><dt>Offer</dt><dd>8,000 riel off</dd><dt>Tier</dt><dd>car, tuk-tuk (and food)</dd><dt>Who</dt><dd>Oriental Bank Mastercard holders</dd><dt>Paid by</dt><dd>Oriental Bank / Mastercard</dd></dl>
-    <div class="end">Ends 10 Feb 2027</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid021pBciwhXL1GxU951hEqYS9CtqprFYfQ4tjSTd1LWppTeoSxasMUaWnWs5DSC4oLxl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">8,000 riel off</div>
+  <div class="meta"><span class="code">ORIENTAL</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Who</dt><dd>Oriental Bank Mastercard holders</dd><dt>Paid by</dt><dd>Oriental Bank / Mastercard</dd></dl>
+  <div class="foot"><span class="end">Ends 10 Feb 2027</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid021pBciwhXL1GxU951hEqYS9CtqprFYfQ4tjSTd1LWppTeoSxasMUaWnWs5DSC4oLxl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="Grab" data-tier="tuk-tuk car bike" data-aud="all">
-  <div class="body">
-    <div class="code mono">LUCKY</div>
-    <dl><dt>Tier</dt><dd>tuk-tuk, bike, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">No end date published · last posted 18 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid037PLPYBRP6kuPSsd5sngYAQ3boLCVfa6ZXYv4Vm7o7dF1SkFYboYNgckpF1Fdw6EYl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">Prize draw</div>
+  <div class="meta"><span class="code">LUCKY</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span><span class="tier">bike</span></div>
+  <dl><dt>Who</dt><dd>all riders</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 18 Nov</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid037PLPYBRP6kuPSsd5sngYAQ3boLCVfa6ZXYv4Vm7o7dF1SkFYboYNgckpF1Fdw6EYl" target="_blank" rel="noopener">Source post ↗</a>
 </article></section><section class="col" data-op="TADA"><h3><i style="background:#F2C230"></i>TADA
 <span class="n">6</span></h3><article class="card" data-op="TADA" data-tier="bike" data-aud="all">
-  <div class="body">
-    <div class="code mono">BIKEDEC</div>
-    <dl><dt>Offer</dt><dd>30% off, up to 1,000 riel</dd><dt>Uses</dt><dd>10, max 4 a day</dd><dt>Tier</dt><dd>bike</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ends 31 Dec</div>
-    <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid0wnhCbLzfzXQTr3se8i15frzeQPvvCHDERraKmuDjdXV86RGVeeiGiMydMurUK8nLl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">30% off · up to 1,000 riel</div>
+  <div class="meta"><span class="code">BIKEDEC</span><span class="tier">bike</span></div>
+  <dl><dt>Uses</dt><dd>10, max 4 a day</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>1,000 × 10 = 10,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ends 31 Dec</span><span class="b new">New</span></div>
+  <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid0wnhCbLzfzXQTr3se8i15frzeQPvvCHDERraKmuDjdXV86RGVeeiGiMydMurUK8nLl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="TADA" data-tier="bike" data-aud="all">
-  <div class="body">
-    <div class="code mono">HELLOBIKE</div>
-    <dl><dt>Offer</dt><dd>80% off, up to 3,000 riel</dd><dt>Uses</dt><dd>3 a week</dd><dt>Days</dt><dd>Fri-Sun</dd><dt>Tier</dt><dd>bike</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">No end date published · last posted 5 Nov</div>
-    <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02wNZDDdP1sVzmi9vf1Ho6bSnQjfsXozBUvLhfCPhu7qUWYZ6jg7KmdL1bj9xatY46l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">80% off · up to 3,000 riel</div>
+  <div class="meta"><span class="code">HELLOBIKE</span><span class="tier">bike</span></div>
+  <dl><dt>Uses</dt><dd>3 a week</dd><dt>Days</dt><dd>Fri-Sun</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>3,000 × 3 = 9,000 riel a week</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 5 Nov</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02wNZDDdP1sVzmi9vf1Ho6bSnQjfsXozBUvLhfCPhu7qUWYZ6jg7KmdL1bj9xatY46l" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="TADA" data-tier="car" data-aud="all">
-  <div class="body">
-    <div class="code mono">DDDANCHOR</div>
-    <dl><dt>Offer</dt><dd>3,000 riel off</dd><dt>Uses</dt><dd>2</dd><dt>Days</dt><dd>Fri</dd><dt>Tier</dt><dd>car</dd><dt>Who</dt><dd>all riders</dd><dt>Paid by</dt><dd>Heineken (Anchor)</dd></dl>
-    <div class="end">No end date published · last posted 13 Nov</div>
-    <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid0QwW9oLFezijX1g1UM29cqDpk9nMAqCEQcRF9hb75zV9cuDnTqg7BUCbeh6qMP3U7l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">3,000 riel off</div>
+  <div class="meta"><span class="code">DDDANCHOR</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Days</dt><dd>Fri</dd><dt>Who</dt><dd>all riders</dd><dt>Paid by</dt><dd>Heineken (Anchor)</dd><dt>Worth</dt><dd>3,000 × 2 = 6,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 13 Nov</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid0QwW9oLFezijX1g1UM29cqDpk9nMAqCEQcRF9hb75zV9cuDnTqg7BUCbeh6qMP3U7l" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="TADA" data-tier="car" data-aud="all">
-  <div class="body">
-    <div class="code mono">TADACAR80</div>
-    <dl><dt>Offer</dt><dd>80% off, up to 3,000 riel</dd><dt>Uses</dt><dd>5</dd><dt>Tier</dt><dd>car</dd><dt>Who</dt><dd>existing riders</dd></dl>
-    <div class="end">No end date published · last posted 16 Nov</div>
-    <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02JDWiLPCJMZTHxTRDBhBvY3eoNrjbGwD9cWrULFG3NkP8dsLM7sADm1fXswbsF1ffl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">80% off · up to 3,000 riel</div>
+  <div class="meta"><span class="code">TADACAR80</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>5</dd><dt>Who</dt><dd>existing riders</dd><dt>Worth</dt><dd>3,000 × 5 = 15,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 16 Nov</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02JDWiLPCJMZTHxTRDBhBvY3eoNrjbGwD9cWrULFG3NkP8dsLM7sADm1fXswbsF1ffl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="TADA" data-tier="all" data-aud="all">
-  <div class="body">
-    <div class="code">Heineken survey ride coupon</div>
-    <dl><dt>Offer</dt><dd>10,000 riel off</dd><dt>Paid by</dt><dd>Heineken</dd></dl>
-    <div class="end">No end date published · last posted 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02aNY5fk6oSf2tM43ZPyuJVNuYa2B6krGiyvaD5FS8bvFYwzvwRZMCchSUxH4Aunyyl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">10,000 riel off</div>
+  <div class="meta"><span class="code">Heineken survey ride coupon</span><span class="tier">all tiers</span></div>
+  <dl><dt>Paid by</dt><dd>Heineken</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 30 Nov</span><span class="b new">New</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02aNY5fk6oSf2tM43ZPyuJVNuYa2B6krGiyvaD5FS8bvFYwzvwRZMCchSUxH4Aunyyl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="TADA" data-tier="all" data-aud="all">
-  <div class="body">
-    <div class="code mono">TADAWIN2</div>
-    <dl><dt>Tier</dt><dd>all ride</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">No end date published · last posted 2 Dec</div>
-    <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid0cTm63vkoNKN2V4masD8KW1WdmPkikBzFse9J5866Wz8zY3A7nL2uQyXm2S7vSwT6l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">Prize draw</div>
+  <div class="meta"><span class="code">TADAWIN2</span><span class="tier">all tiers</span></div>
+  <dl><dt>Who</dt><dd>all riders</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 2 Dec</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid0cTm63vkoNKN2V4masD8KW1WdmPkikBzFse9J5866Wz8zY3A7nL2uQyXm2S7vSwT6l" target="_blank" rel="noopener">Source post ↗</a>
 </article></section><section class="col" data-op="WOWNOW"><h3><i style="background:#D94F4F"></i>WOWNOW
 <span class="n">0</span></h3><p class="empty">Nothing running</p></section><section class="col" data-op="Moove"><h3><i style="background:#5B8DEF"></i>Moove
 <span class="n">2</span></h3><article class="card" data-op="Moove" data-tier="all" data-aud="all">
-  <div class="body">
-    <div class="code">$0.99 monthly coupon pack</div>
-    <dl><dt>Tier</dt><dd>all ride</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">No end date published · last posted 12 Nov</div>
-    <a class="src" href="https://www.facebook.com/MoveTaxiCambodia/posts/pfbid0zr3sQ1QTyyrAgbgLu9omYDgk1nyrKBFCCV1yxFwbyD6XbuDaj4tNdmJq2YG216HRl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">Terms not published</div>
+  <div class="meta"><span class="code">$0.99 monthly coupon pack</span><span class="tier">all tiers</span></div>
+  <dl><dt>Who</dt><dd>all riders</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 12 Nov</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/MoveTaxiCambodia/posts/pfbid0zr3sQ1QTyyrAgbgLu9omYDgk1nyrKBFCCV1yxFwbyD6XbuDaj4tNdmJq2YG216HRl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="Moove" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code">Telegram sign-up discount</div>
-    <dl><dt>Offer</dt><dd>10% off</dd><dt>Uses</dt><dd>unlimited</dd><dt>Tier</dt><dd>tuk-tuk (10%), car (20%)</dd><dt>Who</dt><dd>riders who register on Telegram</dd></dl>
-    <div class="end">No end date published · last posted 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/MoveTaxiCambodia/posts/pfbid0cAixLK1xYRmnQqiZU3uJAEWRz3EjhT8jZdLdNvFrGU821DFjxnJbqdDysDCDNYXGl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">10% off · cap not published</div>
+  <div class="meta"><span class="code">Telegram sign-up discount</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>unlimited</dd><dt>Who</dt><dd>riders who register on Telegram</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 30 Nov</span><span class="b new">New</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/MoveTaxiCambodia/posts/pfbid0cAixLK1xYRmnQqiZU3uJAEWRz3EjhT8jZdLdNvFrGU821DFjxnJbqdDysDCDNYXGl" target="_blank" rel="noopener">Source post ↗</a>
 </article></section><section class="col" data-op="Limi"><h3><i style="background:#A78BFA"></i>Limi
 <span class="n">1</span><span class="sub">Sihanoukville only</span></h3><article class="card" data-op="Limi" data-tier="all" data-aud="new">
-  <div class="body">
-    <div class="code">New-user coupon bundle</div>
-    <dl><dt>Offer</dt><dd>80,000 riel off</dd><dt>Tier</dt><dd>all ride</dd><dt>Who</dt><dd>new riders</dd></dl>
-    <div class="end">No end date published · last posted 27 Nov</div>
-    <a class="src" href="https://www.facebook.com/limicambodia/posts/pfbid0ggPcfS5mEY4CLZCMCVRVgjnffTYjmqFPxchtZ57mRPXCoHEZKTCXCgXa2NqwUnPMl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">32,000 riel off</div>
+  <div class="meta"><span class="code">New-user coupon bundle</span><span class="tier">all tiers</span></div>
+  <dl><dt>Who</dt><dd>new riders</dd></dl>
+  <div class="foot"><span class="end">No end date published · last posted 27 Nov</span><span class="b est">Assumed live</span></div>
+  <a class="src" href="https://www.facebook.com/limicambodia/posts/pfbid0ggPcfS5mEY4CLZCMCVRVgjnffTYjmqFPxchtZ57mRPXCoHEZKTCXCgXa2NqwUnPMl" target="_blank" rel="noopener">Source post ↗</a>
 </article></section></div>
 
 <h2>New in the last 7 days</h2>
 <p class="lead">Promotions first posted since 27 Nov, plus service launches and driver-side moves.</p>
-<ul class="feed"><li data-op="TADA"><span class="d">1 Dec</span>
-<span class="op"><i style="background:#F2C230"></i>TADA</span>
-<span class="k">Promotion</span><span class="t">BIKEDEC — 30% off, up to 1,000 riel</span></li><li data-op="Grab"><span class="d">1 Dec</span>
+<ul class="feed"><li data-op="Grab"><span class="d">1 Dec</span>
 <span class="op"><i style="background:#3FB950"></i>Grab</span>
-<span class="k">Promotion</span><span class="t">GRABXMAS — 60% off, up to 3,000 riel</span></li><li data-op="Moove"><span class="d">30 Nov</span>
+<span class="k">Promotion</span><span class="t">GRABXMAS — 60% off · up to 3,000 riel</span></li><li data-op="TADA"><span class="d">1 Dec</span>
+<span class="op"><i style="background:#F2C230"></i>TADA</span>
+<span class="k">Promotion</span><span class="t">BIKEDEC — 30% off · up to 1,000 riel</span></li><li data-op="TADA"><span class="d">30 Nov</span>
+<span class="op"><i style="background:#F2C230"></i>TADA</span>
+<span class="k">Promotion</span><span class="t">PAYDAY — 70% off · up to 2,500 riel</span></li><li data-op="TADA"><span class="d">30 Nov</span>
+<span class="op"><i style="background:#F2C230"></i>TADA</span>
+<span class="k">Promotion</span><span class="t">Heineken survey ride coupon — 10,000 riel off</span></li><li data-op="Moove"><span class="d">30 Nov</span>
 <span class="op"><i style="background:#5B8DEF"></i>Moove</span>
-<span class="k">Promotion</span><span class="t">Telegram sign-up discount — 10% off</span></li><li data-op="TADA"><span class="d">30 Nov</span>
-<span class="op"><i style="background:#F2C230"></i>TADA</span>
-<span class="k">Promotion</span><span class="t">PAYDAY — 70% off, up to 2,500 riel</span></li><li data-op="TADA"><span class="d">30 Nov</span>
-<span class="op"><i style="background:#F2C230"></i>TADA</span>
-<span class="k">Promotion</span><span class="t">Heineken survey ride coupon — 10,000 riel off</span></li></ul>
+<span class="k">Promotion</span><span class="t">Telegram sign-up discount — 10% off · cap not published</span></li></ul>
 
 <h2>Ended in the last 30 days</h2>
-<p class="lead">Check whether each one was replaced. A code that ends with no successor is a gap.</p>
+<p class="lead">28 ended. 6 have no successor: no code of the same operator and tier has started since. One-off event codes (a week or shorter) are marked as such.</p>
+<div class="tabs"><button class="tab on" data-op="PassApp"><i style="background:#E0910F"></i>PassApp<span class="n">6</span></button><button class="tab" data-op="Grab"><i style="background:#3FB950"></i>Grab<span class="n">4</span></button><button class="tab" data-op="TADA"><i style="background:#F2C230"></i>TADA<span class="n">6</span></button><button class="tab" data-op="WOWNOW"><i style="background:#D94F4F"></i>WOWNOW<span class="n">0</span></button><button class="tab" data-op="Moove"><i style="background:#5B8DEF"></i>Moove<span class="n">2</span></button><button class="tab" data-op="Limi"><i style="background:#A78BFA"></i>Limi<span class="n">1</span></button></div>
 <div class="grid ended"><section class="col" data-op="PassApp"><h3><i style="background:#E0910F"></i>PassApp
-<span class="n">6</span></h3><article class="card" data-op="PassApp" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">BLACKFRIDAY</div>
-    <dl><dt>Offer</dt><dd>70% off, up to 3,000 riel</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0YtNREbEaiRSKSNrak4F9ufeVFVb7DMCeuna6bjqz4YVWHEbxDTZ52LS3T5KmCDnAl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
-</article><article class="card" data-op="PassApp" data-tier="tuk-tuk" data-aud="all">
-  <div class="body">
-    <div class="code mono">GO2BUS</div>
-    <dl><dt>Offer</dt><dd>80% off, up to 2,000 riel</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>tuk-tuk</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 26 Nov</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0eJtsiGsWR7WiCZumNXbUn1G2qRJHTenrHLz7Ski6n6Zwv1jHV2MBmWTHtPoPePt6l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+<span class="n">6</span></h3><article class="card" data-op="PassApp" data-tier="tuk-tuk" data-aud="all">
+  <div class="val">80% off · up to 2,000 riel</div>
+  <div class="meta"><span class="code">GO2BUS</span><span class="tier tt">tuk-tuk</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>2,000 × 2 = 4,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 26 Nov</span><span class="b replaced">Replaced by WEEKEND</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0eJtsiGsWR7WiCZumNXbUn1G2qRJHTenrHLz7Ski6n6Zwv1jHV2MBmWTHtPoPePt6l" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="PassApp" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">OMTUK</div>
-    <dl><dt>Offer</dt><dd>50% off, up to 2,000 riel</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 25 Nov</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0EojZYaGcWQtQmQRu9AYygoiT2aZU7mDNiuSP2nb2UcYgnNMNrhGePpk4QwhmZvZ6l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">5,000 riel off</div>
+  <div class="meta"><span class="code">KHEXPO</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>5,000 × 2 = 10,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 8 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid02zGdYnmZGUJsiN2EcGRQX5N7PXcxRDg7w9AeyM3s1NN3XV3mxTqAiLJjhDQRDv35il" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="PassApp" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">FRANCOPHONIE</div>
-    <dl><dt>Offer</dt><dd>50% off, up to 5,000 riel</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 16 Nov</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid021oCcH7uYyJSTs9DQcCDFFvYMJzKpztPCYgAiKmWyS5wGKoEuN69T45DWK118GmLFl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">1,111 riel off</div>
+  <div class="meta"><span class="code">PASS1111</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>1,111 × 2 = 2,222 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 11 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid02LPDMwettuc6rZwBPBF7C3jXJip1Y5e5VMCPZQKMSbcJWY2SDA827d3xkKxQQefbWl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="PassApp" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">PASS1111</div>
-    <dl><dt>Offer</dt><dd>1,111 riel off</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 11 Nov</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid02LPDMwettuc6rZwBPBF7C3jXJip1Y5e5VMCPZQKMSbcJWY2SDA827d3xkKxQQefbWl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">50% off · up to 5,000 riel</div>
+  <div class="meta"><span class="code">FRANCOPHONIE</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>5,000 × 2 = 10,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 16 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid021oCcH7uYyJSTs9DQcCDFFvYMJzKpztPCYgAiKmWyS5wGKoEuN69T45DWK118GmLFl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="PassApp" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">KHEXPO</div>
-    <dl><dt>Offer</dt><dd>5,000 riel off</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 8 Nov</div>
-    <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid02zGdYnmZGUJsiN2EcGRQX5N7PXcxRDg7w9AeyM3s1NN3XV3mxTqAiLJjhDQRDv35il" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">50% off · up to 2,000 riel</div>
+  <div class="meta"><span class="code">OMTUK</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>2,000 × 2 = 4,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 25 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0EojZYaGcWQtQmQRu9AYygoiT2aZU7mDNiuSP2nb2UcYgnNMNrhGePpk4QwhmZvZ6l" target="_blank" rel="noopener">Source post ↗</a>
+</article><article class="card" data-op="PassApp" data-tier="tuk-tuk car" data-aud="all">
+  <div class="val">70% off · up to 3,000 riel</div>
+  <div class="meta"><span class="code">BLACKFRIDAY</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Who</dt><dd>all riders</dd></dl>
+  <div class="foot"><span class="end">Ended 30 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/passappkh/posts/pfbid0YtNREbEaiRSKSNrak4F9ufeVFVb7DMCeuna6bjqz4YVWHEbxDTZ52LS3T5KmCDnAl" target="_blank" rel="noopener">Source post ↗</a>
 </article></section><section class="col" data-op="Grab"><h3><i style="background:#3FB950"></i>Grab
-<span class="n">11</span></h3><article class="card" data-op="Grab" data-tier="tuk-tuk bike" data-aud="all">
-  <div class="body">
-    <div class="code mono">NOVEMBER</div>
-    <dl><dt>Offer</dt><dd>60% off, up to 3,000 riel</dd><dt>Uses</dt><dd>10 per month</dd><dt>Days</dt><dd>Mon-Thu</dd><dt>Tier</dt><dd>tuk-tuk, bike</dd><dt>Who</dt><dd>existing riders</dd></dl>
-    <div class="end">Ended 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02VPnSfRJV9zTSSZX6b2kkAy4TCuMXFZcZYNiy9499Bg7Ag6epUeYbx4a2HZcWkJAbl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+<span class="n">11</span></h3><article class="card" data-op="Grab" data-tier="car" data-aud="all">
+  <div class="val">50% off · up to 20,000 riel</div>
+  <div class="meta"><span class="code">WELCOMEKH</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>20,000 × 2 = 40,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 20 Nov</span><span class="b gap">No successor</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02LXjRoTmKKVDcgMp5q3Ps9JmwTELkr15TgLdXabmoebeNUrzqDQBeFXVnp6mJposKl" target="_blank" rel="noopener">Source post ↗</a>
+</article><article class="card" data-op="Grab" data-tier="car" data-aud="all">
+  <div class="val">30% off · up to 3,000 riel</div>
+  <div class="meta"><span class="code">ECOFRIENDLY</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>4</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>3,000 × 4 = 12,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 30 Nov</span><span class="b gap">No successor</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02d3wbxuSzg8vokfTw3xq4ZaWQ284Y9az8hbDFXvtBoW5hs1RhHVdMXhnbEuPzyTcbl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="Grab" data-tier="tuk-tuk bike" data-aud="all">
-  <div class="body">
-    <div class="code mono">DAYOFF</div>
-    <dl><dt>Offer</dt><dd>3,000 riel off</dd><dt>Uses</dt><dd>6</dd><dt>Days</dt><dd>Sat-Sun</dd><dt>Tier</dt><dd>tuk-tuk, bike</dd><dt>Who</dt><dd>existing riders</dd></dl>
-    <div class="end">Ended 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid0YXHvMUa5YJbpQ1EtoxPMmREK4ueaeYD1PWgLWjThwMe5QnDkDAnkRG9MrCSEm6Y2l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">60% off · up to 3,000 riel</div>
+  <div class="meta"><span class="code">NOVEMBER</span><span class="tier tt">tuk-tuk</span><span class="tier">bike</span></div>
+  <dl><dt>Uses</dt><dd>10 per month</dd><dt>Days</dt><dd>Mon-Thu</dd><dt>Who</dt><dd>existing riders</dd><dt>Worth</dt><dd>3,000 × 10 = 30,000 riel a month</dd></dl>
+  <div class="foot"><span class="end">Ended 30 Nov</span><span class="b replaced">Replaced by GRABXMAS</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02VPnSfRJV9zTSSZX6b2kkAy4TCuMXFZcZYNiy9499Bg7Ag6epUeYbx4a2HZcWkJAbl" target="_blank" rel="noopener">Source post ↗</a>
+</article><article class="card" data-op="Grab" data-tier="tuk-tuk bike" data-aud="all">
+  <div class="val">3,000 riel off</div>
+  <div class="meta"><span class="code">DAYOFF</span><span class="tier tt">tuk-tuk</span><span class="tier">bike</span></div>
+  <dl><dt>Uses</dt><dd>6</dd><dt>Days</dt><dd>Sat-Sun</dd><dt>Who</dt><dd>existing riders</dd><dt>Worth</dt><dd>3,000 × 6 = 18,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 30 Nov</span><span class="b replaced">Replaced by GRABXMAS</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid0YXHvMUa5YJbpQ1EtoxPMmREK4ueaeYD1PWgLWjThwMe5QnDkDAnkRG9MrCSEm6Y2l" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="Grab" data-tier="bike" data-aud="all">
-  <div class="body">
-    <div class="code mono">GRABBIKE</div>
-    <dl><dt>Offer</dt><dd>70% off, up to 3,000 riel</dd><dt>Uses</dt><dd>5</dd><dt>Tier</dt><dd>bike</dd><dt>Who</dt><dd>existing riders</dd></dl>
-    <div class="end">Ended 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid0kvYtwUtsczYN4ySkk6wzVdMUT9zxucPvrsSdDMogtpbCcu2HdTwEHJkog4xvMdPol" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
-</article><article class="card" data-op="Grab" data-tier="car" data-aud="all">
-  <div class="body">
-    <div class="code mono">ECOFRIENDLY</div>
-    <dl><dt>Offer</dt><dd>30% off, up to 3,000 riel</dd><dt>Uses</dt><dd>4</dd><dt>Tier</dt><dd>car (GrabCar Eco-Friendly)</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02d3wbxuSzg8vokfTw3xq4ZaWQ284Y9az8hbDFXvtBoW5hs1RhHVdMXhnbEuPzyTcbl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">70% off · up to 3,000 riel</div>
+  <div class="meta"><span class="code">GRABBIKE</span><span class="tier">bike</span></div>
+  <dl><dt>Uses</dt><dd>5</dd><dt>Who</dt><dd>existing riders</dd><dt>Worth</dt><dd>3,000 × 5 = 15,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 30 Nov</span><span class="b replaced">Replaced by GRABXMAS</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid0kvYtwUtsczYN4ySkk6wzVdMUT9zxucPvrsSdDMogtpbCcu2HdTwEHJkog4xvMdPol" target="_blank" rel="noopener">Source post ↗</a>
+</article><article class="card" data-op="Grab" data-tier="tuk-tuk car" data-aud="all">
+  <div class="val">50% off · up to 5,000 riel</div>
+  <div class="meta"><span class="code">DONATION</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>5,000 × 2 = 10,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 7 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl" target="_blank" rel="noopener">Source post ↗</a>
+</article><article class="card" data-op="Grab" data-tier="all" data-aud="all">
+  <div class="val">50% off · cap not published</div>
+  <div class="meta"><span class="code">IFLF2026</span><span class="tier">all tiers</span></div>
+  <dl><dt>Uses</dt><dd>4</dd><dt>Who</dt><dd>all riders</dd></dl>
+  <div class="foot"><span class="end">Ended 8 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid0drMfh2UGpg7MBYXvLBRc9gVnmEwCLkdpcbesxz1v9vD5DW9Pg7txFeqrdR3zPPs2l" target="_blank" rel="noopener">Source post ↗</a>
+</article><article class="card" data-op="Grab" data-tier="tuk-tuk car" data-aud="all">
+  <div class="val">50% off · up to 6,000 riel</div>
+  <div class="meta"><span class="code">FRANCOPHONIE</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>4</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>6,000 × 4 = 24,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 17 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid034fxrMNVFAJQevQNiS4sGF3r54bgRVDsGGC4zkvrLCHUXS8ewGXNCYYPGje4dsiicl" target="_blank" rel="noopener">Source post ↗</a>
+</article><article class="card" data-op="Grab" data-tier="tuk-tuk car" data-aud="all">
+  <div class="val">4,000 riel off</div>
+  <div class="meta"><span class="code">CJCC2026</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>4,000 × 2 = 8,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 18 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02o8m9SxR2FjYjgbjtMNhV5cK6RGy2BygUThEyiyyW2W6RH8aakzCeApJdKYBsGekJl" target="_blank" rel="noopener">Source post ↗</a>
+</article><article class="card" data-op="Grab" data-tier="tuk-tuk car" data-aud="all">
+  <div class="val">4,000 riel off</div>
+  <div class="meta"><span class="code">KPSFMIN</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>4,000 × 2 = 8,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 20 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02D8kk9PAagcwPkdxp1pqfutNX3Hsa5RL3nKCNQb1ZvWNdWWnaa7zjbDq7VPCqs9U2l" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="Grab" data-tier="tuk-tuk" data-aud="all">
-  <div class="body">
-    <div class="code mono">OMTUK26</div>
-    <dl><dt>Offer</dt><dd>50% off, up to 4,000 riel</dd><dt>Uses</dt><dd>3</dd><dt>Tier</dt><dd>tuk-tuk</dd><dt>Who</dt><dd>existing riders</dd></dl>
-    <div class="end">Ended 27 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02PSMPR9SEtDvp6hyanCUbJMNhGbdMpmq66eJRmizrqHMTnLQMfxQe4dQQBaBq6Atpl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
-</article><article class="card" data-op="Grab" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">KPSFMIN</div>
-    <dl><dt>Offer</dt><dd>4,000 riel off</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 20 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02D8kk9PAagcwPkdxp1pqfutNX3Hsa5RL3nKCNQb1ZvWNdWWnaa7zjbDq7VPCqs9U2l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
-</article><article class="card" data-op="Grab" data-tier="car" data-aud="all">
-  <div class="body">
-    <div class="code mono">WELCOMEKH</div>
-    <dl><dt>Offer</dt><dd>50% off, up to 20,000 riel</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 20 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02LXjRoTmKKVDcgMp5q3Ps9JmwTELkr15TgLdXabmoebeNUrzqDQBeFXVnp6mJposKl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
-</article><article class="card" data-op="Grab" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">CJCC2026</div>
-    <dl><dt>Offer</dt><dd>4,000 riel off</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 18 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02o8m9SxR2FjYjgbjtMNhV5cK6RGy2BygUThEyiyyW2W6RH8aakzCeApJdKYBsGekJl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
-</article><article class="card" data-op="Grab" data-tier="tuk-tuk car" data-aud="all">
-  <div class="body">
-    <div class="code mono">FRANCOPHONIE</div>
-    <dl><dt>Offer</dt><dd>50% off, up to 6,000 riel</dd><dt>Uses</dt><dd>4</dd><dt>Tier</dt><dd>tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 17 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid034fxrMNVFAJQevQNiS4sGF3r54bgRVDsGGC4zkvrLCHUXS8ewGXNCYYPGje4dsiicl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
-</article><article class="card" data-op="Grab" data-tier="all" data-aud="all">
-  <div class="body">
-    <div class="code mono">IFLF2026</div>
-    <dl><dt>Offer</dt><dd>50% off</dd><dt>Uses</dt><dd>4</dd><dt>Tier</dt><dd>all ride</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 8 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid0drMfh2UGpg7MBYXvLBRc9gVnmEwCLkdpcbesxz1v9vD5DW9Pg7txFeqrdR3zPPs2l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
-</article><article class="card" data-op="Grab" data-tier="all" data-aud="all">
-  <div class="body">
-    <div class="code mono">DONATION</div>
-    <dl><dt>Offer</dt><dd>50% off, up to 5,000 riel</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>all ride</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 7 Nov</div>
-    <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">50% off · up to 4,000 riel</div>
+  <div class="meta"><span class="code">OMTUK26</span><span class="tier tt">tuk-tuk</span></div>
+  <dl><dt>Uses</dt><dd>3</dd><dt>Who</dt><dd>existing riders</dd><dt>Worth</dt><dd>4,000 × 3 = 12,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 27 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/GrabKH/posts/pfbid02PSMPR9SEtDvp6hyanCUbJMNhGbdMpmq66eJRmizrqHMTnLQMfxQe4dQQBaBq6Atpl" target="_blank" rel="noopener">Source post ↗</a>
 </article></section><section class="col" data-op="TADA"><h3><i style="background:#F2C230"></i>TADA
 <span class="n">5</span></h3><article class="card" data-op="TADA" data-tier="bike" data-aud="all">
-  <div class="body">
-    <div class="code mono">HAPPYRIDE</div>
-    <dl><dt>Offer</dt><dd>30% off, up to 1,000 riel</dd><dt>Uses</dt><dd>10, max 4 a day</dd><dt>Tier</dt><dd>bike</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid0Zt2sMbjatpKCHuSzq2zUgo8xzZo4cZNqLFyutnjaoWryAErfu5nDDyVT3po1LDh4l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
-</article><article class="card" data-op="TADA" data-tier="all" data-aud="all">
-  <div class="body">
-    <div class="code mono">PAYDAY</div>
-    <dl><dt>Offer</dt><dd>70% off, up to 2,500 riel</dd><dt>Uses</dt><dd>2</dd><dt>Tier</dt><dd>all ride</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02XTG7kquEJxUoQPmw2ZKtW8jCQoBBpr7HuBaUYEnzyP1Vyvor8adu3QMGzKsfmcPLl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
-</article><article class="card" data-op="TADA" data-tier="all" data-aud="all">
-  <div class="body">
-    <div class="code">Free TADA cap, Siem Reap</div>
-    <dl><dt>Tier</dt><dd>all ride</dd><dt>Who</dt><dd>Siem Reap riders</dd></dl>
-    <div class="end">Ended 25 Nov</div>
-    <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02gqEbmPgFAHXJNUa5DUJY6YUxW9H6Pdbi5x6GDNDrEQGJcNVTkbZ1duLuttJVwWq5l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">30% off · up to 1,000 riel</div>
+  <div class="meta"><span class="code">HAPPYRIDE</span><span class="tier">bike</span></div>
+  <dl><dt>Uses</dt><dd>10, max 4 a day</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>1,000 × 10 = 10,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 30 Nov</span><span class="b replaced">Replaced by BIKEDEC</span></div>
+  <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid0Zt2sMbjatpKCHuSzq2zUgo8xzZo4cZNqLFyutnjaoWryAErfu5nDDyVT3po1LDh4l" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="TADA" data-tier="tuk-tuk car bike" data-aud="all">
-  <div class="body">
-    <div class="code mono">OMTOUK</div>
-    <dl><dt>Offer</dt><dd>70% off, up to 2,500 riel</dd><dt>Uses</dt><dd>5</dd><dt>Tier</dt><dd>bike, tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 25 Nov</div>
-    <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid037QRkoScEDxSQ6NUQ7rPP9P42mFp1vWqXSncyXVkhCLMX8SNHGfk7nL8usQmdEP6Al" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">50% off · up to 2,000 riel</div>
+  <div class="meta"><span class="code">FRIYAY50</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span><span class="tier">bike</span></div>
+  <dl><dt>Uses</dt><dd>4</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>2,000 × 4 = 8,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 20 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02jm4Ju1ZzTQb5qggTj5qGohhpaDRNBsyKR4Cp6rkYDPren9jpgeE6Xj6HtdeKef8yl" target="_blank" rel="noopener">Source post ↗</a>
+</article><article class="card" data-op="TADA" data-tier="all" data-aud="all">
+  <div class="val">Terms not published</div>
+  <div class="meta"><span class="code">Free TADA cap, Siem Reap</span><span class="tier">all tiers</span></div>
+  <dl><dt>Who</dt><dd>Siem Reap riders</dd></dl>
+  <div class="foot"><span class="end">Ended 25 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02gqEbmPgFAHXJNUa5DUJY6YUxW9H6Pdbi5x6GDNDrEQGJcNVTkbZ1duLuttJVwWq5l" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="TADA" data-tier="tuk-tuk car bike" data-aud="all">
-  <div class="body">
-    <div class="code mono">FRIYAY50</div>
-    <dl><dt>Offer</dt><dd>50% off, up to 2,000 riel</dd><dt>Uses</dt><dd>4</dd><dt>Tier</dt><dd>bike, tuk-tuk, car</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 20 Nov</div>
-    <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02jm4Ju1ZzTQb5qggTj5qGohhpaDRNBsyKR4Cp6rkYDPren9jpgeE6Xj6HtdeKef8yl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">70% off · up to 2,500 riel</div>
+  <div class="meta"><span class="code">OMTOUK</span><span class="tier tt">tuk-tuk</span><span class="tier">car</span><span class="tier">bike</span></div>
+  <dl><dt>Uses</dt><dd>5</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>2,500 × 5 = 12,500 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 25 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid037QRkoScEDxSQ6NUQ7rPP9P42mFp1vWqXSncyXVkhCLMX8SNHGfk7nL8usQmdEP6Al" target="_blank" rel="noopener">Source post ↗</a>
+</article><article class="card" data-op="TADA" data-tier="all" data-aud="all">
+  <div class="val">70% off · up to 2,500 riel</div>
+  <div class="meta"><span class="code">PAYDAY</span><span class="tier">all tiers</span></div>
+  <dl><dt>Uses</dt><dd>2</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>2,500 × 2 = 5,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 30 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/TADAKHM/posts/pfbid02XTG7kquEJxUoQPmw2ZKtW8jCQoBBpr7HuBaUYEnzyP1Vyvor8adu3QMGzKsfmcPLl" target="_blank" rel="noopener">Source post ↗</a>
 </article></section><section class="col" data-op="WOWNOW"><h3><i style="background:#D94F4F"></i>WOWNOW
 <span class="n">3</span></h3><article class="card" data-op="WOWNOW" data-tier="tuk-tuk" data-aud="all">
-  <div class="body">
-    <div class="code mono">WOWDAY11</div>
-    <dl><dt>Offer</dt><dd>60% off, up to 2,500 riel</dd><dt>Days</dt><dd>11am-7pm daily</dd><dt>Tier</dt><dd>tuk-tuk</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/wownowtaxiapp/posts/pfbid0f4aXQ78Fvkjwad598JLoVbAKdSs4A4vnNnQkLub6Drz1CALThmLAENNmm8yFZUo2l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">60% off · up to 2,500 riel</div>
+  <div class="meta"><span class="code">WOWDAY11</span><span class="tier tt">tuk-tuk</span></div>
+  <dl><dt>Days</dt><dd>11am-7pm daily</dd><dt>Who</dt><dd>all riders</dd></dl>
+  <div class="foot"><span class="end">Ended 30 Nov</span><span class="b gap">No successor</span></div>
+  <a class="src" href="https://www.facebook.com/wownowtaxiapp/posts/pfbid0f4aXQ78Fvkjwad598JLoVbAKdSs4A4vnNnQkLub6Drz1CALThmLAENNmm8yFZUo2l" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="WOWNOW" data-tier="tuk-tuk" data-aud="new">
-  <div class="body">
-    <div class="code">New-rider tuk-tuk pack</div>
-    <dl><dt>Offer</dt><dd>18,000 riel off</dd><dt>Uses</dt><dd>6 coupons</dd><dt>Tier</dt><dd>tuk-tuk</dd><dt>Who</dt><dd>new riders</dd></dl>
-    <div class="end">Ended 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/wownowtaxiapp/posts/pfbid02fLQwsWJWwvFHJu5xog7Vcdu45XDsKDeMqnxBaTUhQa9Gd3hbzZjAkCTggqWKjgLdl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">18,000 riel off</div>
+  <div class="meta"><span class="code">New-rider tuk-tuk pack</span><span class="tier tt">tuk-tuk</span></div>
+  <dl><dt>Uses</dt><dd>6 coupons</dd><dt>Who</dt><dd>new riders</dd><dt>Worth</dt><dd>18,000 × 6 = 108,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 30 Nov</span><span class="b gap">No successor</span></div>
+  <a class="src" href="https://www.facebook.com/wownowtaxiapp/posts/pfbid02fLQwsWJWwvFHJu5xog7Vcdu45XDsKDeMqnxBaTUhQa9Gd3hbzZjAkCTggqWKjgLdl" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="WOWNOW" data-tier="tuk-tuk" data-aud="all">
-  <div class="body">
-    <div class="code mono">WOW11</div>
-    <dl><dt>Offer</dt><dd>50% off, up to 2,000 riel</dd><dt>Uses</dt><dd>5</dd><dt>Tier</dt><dd>tuk-tuk</dd><dt>Who</dt><dd>all riders</dd></dl>
-    <div class="end">Ended 30 Nov</div>
-    <a class="src" href="https://www.facebook.com/wownowtaxiapp/posts/pfbid036SHxc32yCj7U8X3iRTGwN1L3pLidujwXKys7S4zte4QZBLwqu94eqCsEcXXNH2Rol" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">50% off · up to 2,000 riel</div>
+  <div class="meta"><span class="code">WOW11</span><span class="tier tt">tuk-tuk</span></div>
+  <dl><dt>Uses</dt><dd>5</dd><dt>Who</dt><dd>all riders</dd><dt>Worth</dt><dd>2,000 × 5 = 10,000 riel in total</dd></dl>
+  <div class="foot"><span class="end">Ended 30 Nov</span><span class="b gap">No successor</span></div>
+  <a class="src" href="https://www.facebook.com/wownowtaxiapp/posts/pfbid036SHxc32yCj7U8X3iRTGwN1L3pLidujwXKys7S4zte4QZBLwqu94eqCsEcXXNH2Rol" target="_blank" rel="noopener">Source post ↗</a>
 </article></section><section class="col" data-op="Moove"><h3><i style="background:#5B8DEF"></i>Moove
 <span class="n">1</span></h3><article class="card" data-op="Moove" data-tier="all" data-aud="all">
-  <div class="body">
-    <div class="code mono">XANADU</div>
-    <dl><dt>Tier</dt><dd>all ride</dd><dt>Who</dt><dd>all riders</dd><dt>Paid by</dt><dd>Xanadu International Resort</dd></dl>
-    <div class="end">Ended 24 Nov</div>
-    <a class="src" href="https://www.facebook.com/MoveTaxiCambodia/posts/pfbid02tJ79iU9Gv9Xxk7um5GurJ4nPirCJKwn8k4EDf35TAUWF7GcQEFsJPE8TmyRKqwqNl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">Prize draw</div>
+  <div class="meta"><span class="code">XANADU</span><span class="tier">all tiers</span></div>
+  <dl><dt>Who</dt><dd>all riders</dd><dt>Paid by</dt><dd>Xanadu International Resort</dd></dl>
+  <div class="foot"><span class="end">Ended 24 Nov</span><span class="b gap">No successor</span></div>
+  <a class="src" href="https://www.facebook.com/MoveTaxiCambodia/posts/pfbid02tJ79iU9Gv9Xxk7um5GurJ4nPirCJKwn8k4EDf35TAUWF7GcQEFsJPE8TmyRKqwqNl" target="_blank" rel="noopener">Source post ↗</a>
 </article></section><section class="col" data-op="Limi"><h3><i style="background:#A78BFA"></i>Limi
 <span class="n">2</span><span class="sub">Sihanoukville only</span></h3><article class="card" data-op="Limi" data-tier="all" data-aud="all">
-  <div class="body">
-    <div class="code">Free Starbucks voucher ride</div>
-    <dl><dt>Paid by</dt><dd>Starbucks</dd></dl>
-    <div class="end">Ended 10 Nov</div>
-    <a class="src" href="https://www.facebook.com/limicambodia/posts/pfbid0NBHsnnRBEmxjzsytv6o9Y72uwjx4xNnWeJ7Vs5grmfx4gKfba42ZMtm6kMZxPnQdl" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">Terms not published</div>
+  <div class="meta"><span class="code">Free rides to UMALL prize booth</span><span class="tier">all tiers</span></div>
+  
+  <div class="foot"><span class="end">Ended 7 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/limicambodia/posts/pfbid02Mj5dtA2CqMEB4eNPAZxSXTt5ZA3ZWgj81S5ix79mR4yXf1ChG29qD4hQ16MHPPV9l" target="_blank" rel="noopener">Source post ↗</a>
 </article><article class="card" data-op="Limi" data-tier="all" data-aud="all">
-  <div class="body">
-    <div class="code">Free rides to UMALL prize booth</div>
-    <dl></dl>
-    <div class="end">Ended 7 Nov</div>
-    <a class="src" href="https://www.facebook.com/limicambodia/posts/pfbid02Mj5dtA2CqMEB4eNPAZxSXTt5ZA3ZWgj81S5ix79mR4yXf1ChG29qD4hQ16MHPPV9l" target="_blank" rel="noopener">Source post ↗</a>
-  </div>
+  <div class="val">Terms not published</div>
+  <div class="meta"><span class="code">Free Starbucks voucher ride</span><span class="tier">all tiers</span></div>
+  <dl><dt>Paid by</dt><dd>Starbucks</dd></dl>
+  <div class="foot"><span class="end">Ended 10 Nov</span><span class="b oneoff">One-off event code</span></div>
+  <a class="src" href="https://www.facebook.com/limicambodia/posts/pfbid0NBHsnnRBEmxjzsytv6o9Y72uwjx4xNnWeJ7Vs5grmfx4gKfba42ZMtm6kMZxPnQdl" target="_blank" rel="noopener">Source post ↗</a>
 </article></section></div>
 
-<footer>Source: public Facebook posts. Discounts, caps and dates are as printed on each post's artwork; "no end date published" means the operator did not state one. Organic posts only — paid ads, Telegram and in-app offers are not covered.</footer>
+<footer>Source: public Facebook posts. Discounts, caps and dates are as printed on each post's artwork. Organic posts only — paid ads, Telegram and in-app offers are not covered.</footer>
 </div>
 <script>
-const st={ops:new Set(["PassApp", "Grab", "TADA", "WOWNOW", "Moove", "Limi"]),tier:'all',aud:'all'};
+const st={ops:new Set(["PassApp", "Grab", "TADA", "WOWNOW", "Moove", "Limi"]),tier:'all',aud:'all',tab:"PassApp"};
+const mq=matchMedia('(max-width:700px)');
 function apply(){
-  document.querySelectorAll('[data-op]').forEach(el=>{
-    if(el.classList.contains('chip'))return;
-    let show=st.ops.has(el.dataset.op);
-    if(show&&el.classList.contains('card')){
-      const t=el.dataset.tier.split(' ');
-      if(st.tier!=='all'&&!t.includes(st.tier)&&!t.includes('all'))show=false;
-      if(st.aud==='new'&&el.dataset.aud!=='new')show=false;
-    }
-    el.style.display=show?'':'none';
+  const mobile=mq.matches; document.body.classList.toggle('m',mobile);
+  let shown=0;
+  document.querySelectorAll('.col').forEach(col=>{
+    col.classList.toggle('act',col.dataset.op===st.tab);
+    col.style.display=(!mobile&&!st.ops.has(col.dataset.op))?'none':'';
   });
+  document.querySelectorAll('.card').forEach(el=>{
+    const t=el.dataset.tier.split(' ');
+    let show=mobile||st.ops.has(el.dataset.op);
+    if(st.tier!=='all'&&!t.includes(st.tier)&&!t.includes('all'))show=false;
+    if(st.aud==='new'&&el.dataset.aud!=='new')show=false;
+    el.style.display=show?'':'none';
+    if(show&&el.closest('.live')&&(!mobile||el.dataset.op===st.tab))shown++;
+  });
+  document.querySelectorAll('.strip .cell,ul.feed li[data-op]').forEach(el=>{
+    el.style.display=(mobile||st.ops.has(el.dataset.op))?'':'none';});
+  document.getElementById('shown').textContent=shown+' running shown';
 }
 document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
   const o=b.dataset.op; st.ops.has(o)?st.ops.delete(o):st.ops.add(o); b.classList.toggle('on'); apply();});
@@ -437,5 +438,9 @@ document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{
   const k=b.dataset.tier?'tier':'aud';
   document.querySelectorAll(`.seg[data-${k}]`).forEach(x=>x.classList.remove('on'));
   b.classList.add('on'); st[k]=b.dataset[k]; apply();});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+  st.tab=b.dataset.op;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.op===st.tab)); apply();});
+mq.addEventListener('change',apply); apply();
 </script>
 </body></html>
