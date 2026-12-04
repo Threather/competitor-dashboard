@@ -1,6 +1,6 @@
 {
- "build": "20261204141508",
- "updated": "4 Dec 2026, 2:15 pm",
+ "build": "20261204145146",
+ "updated": "4 Dec 2026, 2:51 pm",
  "latestPost": "4 Dec",
  "running": 24,
  "strip": {
@@ -49,7 +49,10 @@
      "startISO": "2026-11-25",
      "endISO": "2026-11-30",
      "ended": true,
-     "endedOn": "30 Nov"
+     "endedOn": "30 Nov",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     },
     {
      "offer": "50% off · max 2,000",
@@ -74,7 +77,10 @@
      "startISO": "2026-11-21",
      "endISO": "2026-11-25",
      "ended": true,
-     "endedOn": "25 Nov"
+     "endedOn": "25 Nov",
+     "month": 4000,
+     "monthHow": "2,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "50% off · max 3,000",
@@ -100,7 +106,10 @@
      "startISO": "2026-11-14",
      "endISO": "2026-12-14",
      "ended": false,
-     "endedOn": "14 Dec"
+     "endedOn": "14 Dec",
+     "month": 6000,
+     "monthHow": "3,000 × 2 uses",
+     "stripOk": true
     },
     {
      "offer": "50% off · max 5,000",
@@ -125,7 +134,10 @@
      "startISO": "2026-11-13",
      "endISO": "2026-11-16",
      "ended": true,
-     "endedOn": "16 Nov"
+     "endedOn": "16 Nov",
+     "month": 10000,
+     "monthHow": "5,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "60% off · max 2,000",
@@ -152,7 +164,10 @@
      "startISO": "2026-11-13",
      "endISO": "2026-12-13",
      "ended": false,
-     "endedOn": "13 Dec"
+     "endedOn": "13 Dec",
+     "month": 4000,
+     "monthHow": "2,000 × 2 uses",
+     "stripOk": true
     },
     {
      "offer": "1,111 riel off",
@@ -177,7 +192,10 @@
      "startISO": "2026-11-11",
      "endISO": "2026-11-11",
      "ended": true,
-     "endedOn": "11 Nov"
+     "endedOn": "11 Nov",
+     "month": 2222,
+     "monthHow": "1,111 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "50% off · max 2,000",
@@ -203,7 +221,10 @@
      "startISO": "2026-11-11",
      "endISO": "2026-12-11",
      "ended": false,
-     "endedOn": "11 Dec"
+     "endedOn": "11 Dec",
+     "month": 4000,
+     "monthHow": "2,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "80% off · max 2,000",
@@ -227,7 +248,10 @@
      "startISO": "2026-11-06",
      "endISO": "2026-11-26",
      "ended": true,
-     "endedOn": "26 Nov"
+     "endedOn": "26 Nov",
+     "month": 4000,
+     "monthHow": "2,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "50% off · max 3,000",
@@ -254,7 +278,10 @@
      "startISO": "2026-11-05",
      "endISO": "2026-12-30",
      "ended": false,
-     "endedOn": "30 Dec"
+     "endedOn": "30 Dec",
+     "month": 6000,
+     "monthHow": "3,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "5,000 riel off",
@@ -279,7 +306,10 @@
      "startISO": "2026-11-04",
      "endISO": "2026-11-08",
      "ended": true,
-     "endedOn": "8 Nov"
+     "endedOn": "8 Nov",
+     "month": 10000,
+     "monthHow": "5,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "60% off · max 2,000",
@@ -306,7 +336,10 @@
      "startISO": "2026-11-02",
      "endISO": "2026-12-11",
      "ended": false,
-     "endedOn": "11 Dec"
+     "endedOn": "11 Dec",
+     "month": 16000,
+     "monthHow": "2,000 × 2 a week × 4 weeks",
+     "stripOk": true
     },
     {
      "offer": "Prize draw",
@@ -329,7 +362,10 @@
      "startISO": "2026-08-01",
      "endISO": "2026-12-31",
      "ended": false,
-     "endedOn": "31 Dec"
+     "endedOn": "31 Dec",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     }
    ]
   },
@@ -362,7 +398,10 @@
      "startISO": "2026-12-04",
      "endISO": "2026-12-05",
      "ended": false,
-     "endedOn": "5 Dec"
+     "endedOn": "5 Dec",
+     "month": 16000,
+     "monthHow": "4,000 × 4 uses",
+     "stripOk": false
     },
     {
      "offer": "60% off · max 4,000",
@@ -387,7 +426,10 @@
      "startISO": "2026-12-04",
      "endISO": "2026-12-06",
      "ended": false,
-     "endedOn": "6 Dec"
+     "endedOn": "6 Dec",
+     "month": 16000,
+     "monthHow": "4,000 × 4 uses",
+     "stripOk": false
     },
     {
      "offer": "60% off · max 3,000",
@@ -413,7 +455,10 @@
      "startISO": "2026-12-01",
      "endISO": "2026-12-31",
      "ended": false,
-     "endedOn": "31 Dec"
+     "endedOn": "31 Dec",
+     "month": 30000,
+     "monthHow": "3,000 × 10 uses",
+     "stripOk": true
     },
     {
      "offer": "50% off · max 4,000",
@@ -437,7 +482,10 @@
      "startISO": "2026-11-23",
      "endISO": "2026-11-27",
      "ended": true,
-     "endedOn": "27 Nov"
+     "endedOn": "27 Nov",
+     "month": 12000,
+     "monthHow": "4,000 × 3 uses",
+     "stripOk": false
     },
     {
      "offer": "4,000 riel off",
@@ -462,7 +510,10 @@
      "startISO": "2026-11-21",
      "endISO": "2026-11-20",
      "ended": true,
-     "endedOn": "20 Nov"
+     "endedOn": "20 Nov",
+     "month": 8000,
+     "monthHow": "4,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "Prize draw",
@@ -488,7 +539,10 @@
      "startISO": "2026-11-18",
      "endISO": "2026-12-18",
      "ended": false,
-     "endedOn": "18 Dec"
+     "endedOn": "18 Dec",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     },
     {
      "offer": "4,000 riel off",
@@ -513,7 +567,10 @@
      "startISO": "2026-11-17",
      "endISO": "2026-11-18",
      "ended": true,
-     "endedOn": "18 Nov"
+     "endedOn": "18 Nov",
+     "month": 8000,
+     "monthHow": "4,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "3,000 riel off",
@@ -539,7 +596,10 @@
      "startISO": "2026-11-14",
      "endISO": "2026-11-30",
      "ended": true,
-     "endedOn": "30 Nov"
+     "endedOn": "30 Nov",
+     "month": 18000,
+     "monthHow": "3,000 × 6 uses",
+     "stripOk": true
     },
     {
      "offer": "50% off · max 6,000",
@@ -564,7 +624,10 @@
      "startISO": "2026-11-13",
      "endISO": "2026-11-17",
      "ended": true,
-     "endedOn": "17 Nov"
+     "endedOn": "17 Nov",
+     "month": 24000,
+     "monthHow": "6,000 × 4 uses",
+     "stripOk": false
     },
     {
      "offer": "50% off · max 20,000",
@@ -588,7 +651,10 @@
      "startISO": "2026-11-12",
      "endISO": "2026-11-20",
      "ended": true,
-     "endedOn": "20 Nov"
+     "endedOn": "20 Nov",
+     "month": 40000,
+     "monthHow": "20,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "8,000 riel off",
@@ -612,7 +678,10 @@
      "startISO": "2026-11-10",
      "endISO": "2027-02-10",
      "ended": false,
-     "endedOn": "10 Feb 2027"
+     "endedOn": "10 Feb 2027",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     },
     {
      "offer": "50% off · max 5,000",
@@ -636,7 +705,10 @@
      "startISO": "2026-11-07",
      "endISO": "2026-11-07",
      "ended": true,
-     "endedOn": "7 Nov"
+     "endedOn": "7 Nov",
+     "month": 10000,
+     "monthHow": "5,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "30% off · max 3,000",
@@ -660,7 +732,10 @@
      "startISO": "2026-11-06",
      "endISO": "2026-11-30",
      "ended": true,
-     "endedOn": "30 Nov"
+     "endedOn": "30 Nov",
+     "month": 12000,
+     "monthHow": "3,000 × 4 uses",
+     "stripOk": true
     },
     {
      "offer": "50% off",
@@ -684,7 +759,10 @@
      "startISO": "2026-11-06",
      "endISO": "2026-11-08",
      "ended": true,
-     "endedOn": "8 Nov"
+     "endedOn": "8 Nov",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     },
     {
      "offer": "60% off · max 3,000",
@@ -710,7 +788,10 @@
      "startISO": "2026-11-03",
      "endISO": "2026-11-30",
      "ended": true,
-     "endedOn": "30 Nov"
+     "endedOn": "30 Nov",
+     "month": 30000,
+     "monthHow": "3,000 × 10 uses",
+     "stripOk": true
     },
     {
      "offer": "70% off · max 7,000",
@@ -736,7 +817,10 @@
      "startISO": "2026-11-03",
      "endISO": "2026-12-31",
      "ended": false,
-     "endedOn": "31 Dec"
+     "endedOn": "31 Dec",
+     "month": 14000,
+     "monthHow": "7,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "70% off · max 3,000",
@@ -760,7 +844,10 @@
      "startISO": "2026-11-01",
      "endISO": "2026-12-31",
      "ended": false,
-     "endedOn": "31 Dec"
+     "endedOn": "31 Dec",
+     "month": 15000,
+     "monthHow": "3,000 × 5 uses",
+     "stripOk": true
     }
    ]
   },
@@ -794,7 +881,10 @@
      "startISO": "2026-12-04",
      "endISO": "2026-12-04",
      "ended": false,
-     "endedOn": "4 Dec"
+     "endedOn": "4 Dec",
+     "month": 3000,
+     "monthHow": "1,500 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "70% off · max 2,000",
@@ -820,7 +910,10 @@
      "startISO": "2026-12-03",
      "endISO": "2026-12-08",
      "ended": false,
-     "endedOn": "8 Dec"
+     "endedOn": "8 Dec",
+     "month": 10000,
+     "monthHow": "2,000 × 5 uses",
+     "stripOk": false
     },
     {
      "offer": "30% off · max 1,000",
@@ -844,7 +937,10 @@
      "startISO": "2026-12-01",
      "endISO": "2026-12-31",
      "ended": false,
-     "endedOn": "31 Dec"
+     "endedOn": "31 Dec",
+     "month": 10000,
+     "monthHow": "1,000 × 10 uses",
+     "stripOk": true
     },
     {
      "offer": "70% off · max 2,500",
@@ -868,7 +964,10 @@
      "startISO": "2026-11-30",
      "endISO": "2026-11-30",
      "ended": true,
-     "endedOn": "30 Nov"
+     "endedOn": "30 Nov",
+     "month": 5000,
+     "monthHow": "2,500 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "10,000 riel off",
@@ -891,7 +990,10 @@
      "startISO": "2026-11-30",
      "endISO": "2026-12-30",
      "ended": false,
-     "endedOn": "30 Dec"
+     "endedOn": "30 Dec",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     },
     {
      "offer": "70% off · max 2,500",
@@ -917,7 +1019,10 @@
      "startISO": "2026-11-23",
      "endISO": "2026-11-25",
      "ended": true,
-     "endedOn": "25 Nov"
+     "endedOn": "25 Nov",
+     "month": 12500,
+     "monthHow": "2,500 × 5 uses",
+     "stripOk": false
     },
     {
      "offer": "Terms not published",
@@ -940,7 +1045,10 @@
      "startISO": "2026-11-22",
      "endISO": "2026-11-25",
      "ended": true,
-     "endedOn": "25 Nov"
+     "endedOn": "25 Nov",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     },
     {
      "offer": "50% off · max 2,000",
@@ -966,7 +1074,10 @@
      "startISO": "2026-11-20",
      "endISO": "2026-11-20",
      "ended": true,
-     "endedOn": "20 Nov"
+     "endedOn": "20 Nov",
+     "month": 8000,
+     "monthHow": "2,000 × 4 uses",
+     "stripOk": false
     },
     {
      "offer": "80% off · max 3,000",
@@ -991,7 +1102,10 @@
      "startISO": "2026-11-16",
      "endISO": "2026-12-16",
      "ended": false,
-     "endedOn": "16 Dec"
+     "endedOn": "16 Dec",
+     "month": 15000,
+     "monthHow": "3,000 × 5 uses",
+     "stripOk": false
     },
     {
      "offer": "3,000 riel off",
@@ -1017,7 +1131,10 @@
      "startISO": "2026-11-13",
      "endISO": "2026-12-13",
      "ended": false,
-     "endedOn": "13 Dec"
+     "endedOn": "13 Dec",
+     "month": 6000,
+     "monthHow": "3,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "Prize draw",
@@ -1041,7 +1158,10 @@
      "startISO": "2026-11-07",
      "endISO": "2027-01-02",
      "ended": false,
-     "endedOn": "2 Jan 2027"
+     "endedOn": "2 Jan 2027",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     },
     {
      "offer": "80% off · max 3,000",
@@ -1067,7 +1187,10 @@
      "startISO": "2026-11-05",
      "endISO": "2026-12-05",
      "ended": false,
-     "endedOn": "5 Dec"
+     "endedOn": "5 Dec",
+     "month": 36000,
+     "monthHow": "3,000 × 3 a week × 4 weeks",
+     "stripOk": false
     },
     {
      "offer": "30% off · max 1,000",
@@ -1091,7 +1214,10 @@
      "startISO": "2026-11-01",
      "endISO": "2026-11-30",
      "ended": true,
-     "endedOn": "30 Nov"
+     "endedOn": "30 Nov",
+     "month": 10000,
+     "monthHow": "1,000 × 10 uses",
+     "stripOk": true
     }
    ]
   },
@@ -1123,7 +1249,10 @@
      "startISO": "2026-11-04",
      "endISO": "2026-11-30",
      "ended": true,
-     "endedOn": "30 Nov"
+     "endedOn": "30 Nov",
+     "month": null,
+     "monthHow": null,
+     "stripOk": true
     },
     {
      "offer": "50% off · max 2,000",
@@ -1147,7 +1276,10 @@
      "startISO": "2026-11-03",
      "endISO": "2026-11-30",
      "ended": true,
-     "endedOn": "30 Nov"
+     "endedOn": "30 Nov",
+     "month": 10000,
+     "monthHow": "2,000 × 5 uses",
+     "stripOk": true
     },
     {
      "offer": "18,000 riel off",
@@ -1171,7 +1303,10 @@
      "startISO": "2026-11-01",
      "endISO": "2026-11-30",
      "ended": true,
-     "endedOn": "30 Nov"
+     "endedOn": "30 Nov",
+     "month": 108000,
+     "monthHow": "18,000 × 6 uses",
+     "stripOk": false
     }
    ]
   },
@@ -1205,7 +1340,10 @@
      "startISO": "2026-11-30",
      "endISO": "2027-01-03",
      "ended": false,
-     "endedOn": "3 Jan 2027"
+     "endedOn": "3 Jan 2027",
+     "month": null,
+     "monthHow": null,
+     "stripOk": true
     },
     {
      "offer": "$0.99 a month for 20 coupons",
@@ -1229,7 +1367,10 @@
      "startISO": "2026-11-12",
      "endISO": "2026-12-12",
      "ended": false,
-     "endedOn": "12 Dec"
+     "endedOn": "12 Dec",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     },
     {
      "offer": "Prize draw",
@@ -1252,7 +1393,10 @@
      "startISO": "2026-11-01",
      "endISO": "2026-11-24",
      "ended": true,
-     "endedOn": "24 Nov"
+     "endedOn": "24 Nov",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     }
    ]
   },
@@ -1281,7 +1425,10 @@
      "startISO": "2026-11-04",
      "endISO": "2026-11-07",
      "ended": true,
-     "endedOn": "7 Nov"
+     "endedOn": "7 Nov",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     },
     {
      "offer": "Terms not published",
@@ -1302,7 +1449,10 @@
      "startISO": "2026-11-04",
      "endISO": "2026-11-10",
      "ended": true,
-     "endedOn": "10 Nov"
+     "endedOn": "10 Nov",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     },
     {
      "offer": "32,000 riel off",
@@ -1326,7 +1476,10 @@
      "startISO": "2026-11-03",
      "endISO": "2026-12-27",
      "ended": false,
-     "endedOn": "27 Dec"
+     "endedOn": "27 Dec",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     }
    ]
   }

@@ -4,6 +4,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import type { DashboardData, DateRange } from "@/types"
 import { DateFilter, overlaps } from "./DateFilter"
 import { OperatorLists, type TierFilter } from "./OperatorLists"
+import { SavingStrip } from "./SavingStrip"
 
 // Running now + Old promotions, sharing one date filter, tier filter and details toggle.
 export function RunningNow({ data }: { data: DashboardData }) {
@@ -30,12 +31,19 @@ export function RunningNow({ data }: { data: DashboardData }) {
     <section className="mt-11">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <DateFilter range={range} onChange={setRange} today={data.today} historyFrom={data.historyFrom} />
-        <Button variant="outline" size="sm" className="text-xs" onClick={() => setShowDetails(!showDetails)}>
-          {showDetails ? "Hide details" : "Show details"}
-        </Button>
+        <ToggleGroup type="single" value={tier} onValueChange={(v) => v && setTier(v as TierFilter)} size="sm">
+          <ToggleGroupItem value="all">All</ToggleGroupItem>
+          <ToggleGroupItem value="tuk-tuk">Tuk-tuk</ToggleGroupItem>
+          <ToggleGroupItem value="car">Car</ToggleGroupItem>
+          <ToggleGroupItem value="bike">Bike</ToggleGroupItem>
+        </ToggleGroup>
       </div>
 
-      <div className="mt-5 mb-3 flex flex-wrap items-end justify-between gap-3">
+      <div className="mt-8">
+        <SavingStrip operators={data.operators} tier={tier} range={range} />
+      </div>
+
+      <div className="mt-11 mb-3 flex flex-wrap items-end justify-between gap-3">
         <h2 className="text-[13px] font-medium text-muted-foreground">
           {range ? (
             <>
@@ -46,12 +54,9 @@ export function RunningNow({ data }: { data: DashboardData }) {
             <>Running now · {running}</>
           )}
         </h2>
-        <ToggleGroup type="single" value={tier} onValueChange={(v) => v && setTier(v as TierFilter)} size="sm">
-          <ToggleGroupItem value="all">All</ToggleGroupItem>
-          <ToggleGroupItem value="tuk-tuk">Tuk-tuk</ToggleGroupItem>
-          <ToggleGroupItem value="car">Car</ToggleGroupItem>
-          <ToggleGroupItem value="bike">Bike</ToggleGroupItem>
-        </ToggleGroup>
+        <Button variant="outline" size="sm" className="text-xs" onClick={() => setShowDetails(!showDetails)}>
+          {showDetails ? "Hide details" : "Show details"}
+        </Button>
       </div>
       <OperatorLists
         operators={data.operators}

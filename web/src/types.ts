@@ -20,6 +20,9 @@ export interface Promo {
   endISO: string
   ended: boolean
   endedOn: string
+  month: number | null
+  monthHow: string | null
+  stripOk: boolean
 }
 
 export interface Operator {

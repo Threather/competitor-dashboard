@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
 import { RunningNow } from "@/components/RunningNow"
-import { SavingStrip } from "@/components/SavingStrip"
 import { UpdateNotice } from "@/components/UpdateNotice"
 import type { DashboardData } from "@/types"
 
@@ -30,9 +29,6 @@ export default function App() {
         </div>
       </header>
 
-      <div className="mt-11">
-        <SavingStrip data={data} />
-      </div>
       <RunningNow data={data} />
 
       <footer className="mt-14 text-xs text-muted-foreground">{data.footer}</footer>

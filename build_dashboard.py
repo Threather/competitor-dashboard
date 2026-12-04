@@ -211,6 +211,15 @@ def promo(p):
         "endISO": p["end_date"],
         "ended": p["end_date"] < TODAY.isoformat(),
         "endedOn": fmt_date(p["end_date"]),
+        # for the saving strip: most one rider can save in a month, and whether it counts
+        "month": (monthly(p) or (None, None))[0],
+        "monthHow": (monthly(p) or (None, None))[1],
+        "stripOk": (p["promo_key"] not in DRAWS and p["promo_key"] not in PAID
+                    and not (p["funded_by"] or p["partners"]) and audience(p["audience"]) == "all"
+                    and not is_event(p)
+                    # destination- or province-limited codes aren't comparable with ones that work
+                    # anywhere; a province list that includes Phnom Penh still counts
+                    and (p["scope"] == "anywhere" or (p["scope"] == "province" and "Phnom Penh" in (p["place"] or "")))),
     }
 
 
