@@ -33,7 +33,6 @@ export function SavingStrip({ data }: { data: DashboardData }) {
           )
         })}
       </div>
-      {data.strip.note && <p className="mt-2.5 text-xs text-muted-foreground">{data.strip.note}</p>}
     </section>
   )
 }
