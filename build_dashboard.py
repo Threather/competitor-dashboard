@@ -220,7 +220,7 @@ gaps = sorted([p for p, k, _ in res if k == "gap"], key=lambda p: (ORDER.index(p
 
 data = {
     "build": BUILD,
-    "updated": f"{TODAY.day} {TODAY.strftime('%b %Y')}",
+    "updated": (lambda n: f"{n.day} {n.strftime('%b %Y')}, {n.strftime('%I:%M %p').lstrip('0').lower()}")(datetime.now()),
     "latestPost": fmt_date(latest_post),
     "running": len(live),
     "strip": {"cells": strip_cells, "note": strip_note},
