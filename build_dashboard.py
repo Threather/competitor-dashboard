@@ -79,18 +79,18 @@ def uses_n(u):
 
 def period(u):
     u = (u or "").lower()
-    return "a week" if "week" in u else "a month" if "month" in u else ""
+    return "/wk" if "week" in u else "/mo" if "month" in u else ""
 
 
 def rider_value(p):
     """(total riel, short sum) or None when the cap or use count is not published."""
     if p["discount_riel"] and not p["discount_pct"] and not p["uses"]:
-        return p["discount_riel"], "one-off credit"          # lump sum, e.g. a sign-up bundle
+        return p["discount_riel"], "one-off"          # lump sum, e.g. a sign-up bundle
     per = p["cap_riel"] or (p["discount_riel"] if not p["discount_pct"] else None)
     n = uses_n(p["uses"])
     if not per or not n:
         return None
-    return per * n, f"{num(per)} × {n}" + (f" {period(p['uses'])}" if period(p["uses"]) else "")
+    return per * n, f"{num(per)} × {n}{period(p['uses'])}"
 
 
 def post_link(p):
@@ -145,15 +145,9 @@ def strip_cell(o):
         v = rider_value(p)
         big = f'{num(v[0])}<small> riel</small>' if v else '<span class="np">Not published</span>'
         how = f"{label(p)} · {v[1] if v else offer_line(p)}"
-        if len(main) > 1:
-            how += f" · also {', '.join(label(q) for q in main[1:])}"
     else:
-        big, how = '<span class="np">None</span>', "No tuk-tuk code running"
+        big, how = '<span class="np">—</span>', ""
     newline = ""
-    if best["new"]:
-        p = best["new"][0]
-        v = rider_value(p)
-        newline = f'<div class="nr">New riders: {f"{num(v[0])} riel" if v else offer_line(p)} · {esc(label(p))}</div>'
     sub = f' <span class="sub">{NOTE[o]}</span>' if o in NOTE else ""
     return (f'<div class="cell" data-op="{o}"><div class="ch"><i style="background:{COLOR[o]}"></i>{o}{sub}</div>'
             f'<div class="big">{big}</div><div class="how">{esc(how)}</div>{newline}</div>')
@@ -161,32 +155,28 @@ def strip_cell(o):
 
 # ---------- cards ----------
 def card(p):
-    end = date.fromisoformat(p["end_date"])
-    left = (end - TODAY).days
-    if p["end_estimated"]:
-        end_txt = f"No end date · last posted {fmt_date(p['last_seen'])}"
-    else:
-        end_txt = f"Ends {fmt_date(p['end_date'])}"
-    tag = ""
-    if p["first_seen"] >= new_cut:
-        tag = '<span class="tag new">New</span>'
-    elif not p["end_estimated"] and left <= SOON_DAYS:
-        tag = f'<span class="tag soon">{left}d left</span>'
+    tag = '<span class="tag new">New</span>' if p["first_seen"] >= new_cut else ""
     tt = tiers(p["tier"])
-    tier_txt = " · ".join(f'<span class="{"tt" if t == "tuk-tuk" else ""}">{"all tiers" if t == "all" else t}</span>' for t in tt)
-    detail = " · ".join(esc(x) for x in (p["uses"] and f"{p['uses']} uses".replace("uses uses", "uses"),
-                                          p["days"], p["audience"]) if x)
-    extra = ""
-    if p["partners"]:
-        names = p["partners"].split("; ")
-        extra = f"<details><summary>{len(names)} partner locations</summary><p>{esc(', '.join(names))}</p></details>"
+    tier_txt = " · ".join(f'<span class="{"tt" if t == "tuk-tuk" else ""}">{"all" if t == "all" else t}</span>' for t in tt)
     link = post_link(p)
-    src = f' <a class="src" href="{esc(link)}" target="_blank" rel="noopener" title="Source post">↗</a>' if link else ""
+    is_code = p["title"] == p["promo_key"] and p["promo_key"] not in PAID
+    name = esc(label(p)) if p["promo_key"] not in PAID else ""
+    if name and not is_code:
+        name = f'<span class="nm">{name}</span>'
+    elif name and link:
+        name = f'<a class="code" href="{esc(link)}" target="_blank" rel="noopener">{name}</a>'
+    elif name:
+        name = f'<span class="code">{name}</span>'
+    end = f'Ends {fmt_date(p["end_date"])}' if not p["end_estimated"] else ""
+    more = [x for x in (p["uses"] and f"Uses: {p['uses']}", p["days"] and f"Days: {p['days']}",
+                        p["audience"] and f"For: {p['audience']}",
+                        p["end_estimated"] and f"No end date printed · last posted {fmt_date(p['last_seen'])}") if x]
+    if p["partners"]:
+        more.append("Partners: " + p["partners"].replace("; ", ", "))
+    det = f'<details><summary></summary><p>{"<br>".join(esc(m) for m in more)}</p></details>' if more else ""
     return f"""<article class="card" data-op="{p['operator']}" data-tier="{' '.join(tt)}">
 <div class="val">{esc(offer_line(p))}{tag}</div>
-<div class="meta"><span class="code">{esc(label(p))}</span>{src} · {tier_txt}</div>
-{f'<div class="det">{detail}</div>' if detail else ''}{extra}
-<div class="end">{esc(end_txt)}</div></article>"""
+<div class="meta">{name}{' · ' if name else ''}{tier_txt}{f' · {end}' if end else ''}{det}</div></article>"""
 
 
 def columns(items):
@@ -205,7 +195,7 @@ res = [(p, *successor(p)) for p in ended]
 gaps = sorted([p for p, k, _ in res if k == "gap"], key=lambda p: (ORDER.index(p["operator"]), p["end_date"]))
 others = len(ended) - len(gaps)
 gap_rows = "".join(f'<li data-op="{p["operator"]}"><span class="op"><i style="background:{COLOR[p["operator"]]}"></i>{p["operator"]}</span>'
-                   f'<span class="code">{esc(label(p))}</span><span class="o">{esc(offer_line(p))}</span>'
+                   f'<span class="code">{esc(label(p))}</span><span class="o"></span>'
                    f'<span class="d">Ended {fmt_date(p["end_date"])}</span></li>' for p in gaps) \
     or '<li class="empty">Every code that ended has been replaced.</li>'
 
@@ -254,7 +244,8 @@ i{{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}}
 .src{{color:var(--dim);text-decoration:none}} .src:hover{{color:var(--fg)}}
 .tag{{font-size:11px;font-weight:500;white-space:nowrap}}
 .tag.new{{color:#86efac}} .tag.soon{{color:#fcd34d}}
-details{{font-size:12px;color:var(--dim);margin-top:4px}} summary{{cursor:pointer}} details p{{margin:4px 0 0}}
+details{{display:inline;font-size:12px;color:var(--dim)}} summary{{display:inline;cursor:pointer;list-style:none;margin-left:6px}} summary::-webkit-details-marker{{display:none}} summary::after{{content:"···";letter-spacing:1px}} details[open] p{{display:block}} details p{{margin:6px 0 0;line-height:1.6}}
+.nm{{color:var(--mut)}} a.code{{text-decoration:none}} a.code:hover{{color:var(--fg)}}
 .empty{{color:var(--dim);font-size:13px;margin:0;padding:4px 0}}
 ul.gaps{{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}}
 ul.gaps li{{display:grid;grid-template-columns:110px 160px 1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}}
@@ -277,20 +268,19 @@ footer{{color:var(--dim);font-size:12px;margin-top:56px}}
 <h1>Ride-hailing promotions</h1>
 <p class="upd">Updated {TODAY.day} {TODAY.strftime('%b %Y')} · posts collected to {fmt_date(latest_post)}</p>
 
-<h2>Tuk-tuk · the most one code gives a rider (cap × uses, as printed)</h2>
+<h2>Tuk-tuk · most one code gives a rider</h2>
 <div class="strip">{strip}</div>
 
-<h2>Running now · {len(live)} promotions · {assumed} have no printed end date and stay listed 30 days after their last post</h2>
+<h2>Running now · {len(live)}</h2>
 <div class="bar">{chips}<span class="sep op"></span>
 <button class="seg on" data-tier="all">All tiers</button><button class="seg" data-tier="tuk-tuk">Tuk-tuk</button><button class="seg" data-tier="car">Car</button><button class="seg" data-tier="bike">Bike</button></div>
 <div class="tabs">{tabs}</div>
 <div class="grid">{columns(live)}</div>
 
-<h2>Ended in the last 30 days with no replacement</h2>
+<h2>Ended, not replaced</h2>
 <ul class="gaps">{gap_rows}</ul>
-<p class="note">{others} other codes ended and were replaced, or were one-off event codes.</p>
 
-<footer>Source: public Facebook posts; terms as printed on each post's artwork. Organic posts only — not paid ads, Telegram or in-app offers.</footer>
+<footer>Facebook posts, terms as printed. Value = cap × uses. Codes with no printed end date stay listed 30 days after their last post.</footer>
 </div>
 <script>
 const st={{ops:new Set({json.dumps(ops)}),tier:'all',tab:{json.dumps(ops[0])}}};

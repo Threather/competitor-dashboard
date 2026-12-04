@@ -35,14 +35,14 @@ KEYLESS = [  # (operator, regex on notes/funded_by/image_text, key)
     ("WOWNOW", r"new-rider pack", "WOWNOW-NEWRIDER"),
 ]
 TITLES = {
-    "PASSAPP-PARTNERS": "Partner-destination coupons",
-    "LIMI-NEWUSER": "New-user coupon bundle",
+    "PASSAPP-PARTNERS": "Partner locations",
+    "LIMI-NEWUSER": "New-user bundle",
     "LIMI-UMALL": "Free rides to UMALL prize booth",
     "LIMI-STARBUCKS": "Free Starbucks voucher ride",
     "MOVE-PACK": "$0.99 monthly coupon pack",
-    "MOVE-TELEGRAM": "Telegram sign-up discount",
+    "MOVE-TELEGRAM": "Telegram sign-up",
     "TADA-CAPS": "Free TADA cap, Siem Reap",
-    "TADA-SURVEY": "Heineken survey ride coupon",
+    "TADA-SURVEY": "Heineken survey",
     "WOWNOW-NEWRIDER": "New-rider tuk-tuk pack",
 }
 EXTRA_CODES = {  # code seen only in notes -> its terms
