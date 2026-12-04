@@ -186,7 +186,12 @@ strip_note = " · ".join(x for x in (
 
 # ---------- cards ----------
 def card(p):
-    tag = '<span class="tag new">New</span>' if p["first_seen"] >= new_cut else ""
+    new = '<b class="new">New</b> ' if p["first_seen"] >= new_cut else ""
+    if p["start_date"] and p["start_date"] < p["first_seen"]:
+        when = f"Since {fmt_date(p['start_date'])}"          # printed start, before our first post
+    else:
+        when = f"Posted {fmt_date(p['first_seen'])}"
+    tag = f'<span class="tag">{new}{when}</span>'
     tt = tiers(p["tier"])
     tier_txt = " · ".join(f'<span class="{"tt" if t == "tuk-tuk" else ""}">{"all" if t == "all" else t}</span>' for t in tt)
     link = post_link(p)
@@ -279,7 +284,7 @@ i{{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}}
 .tt{{color:var(--pa)}}
 .src{{color:var(--dim);text-decoration:none}} .src:hover{{color:var(--fg)}}
 .tag{{font-size:11px;font-weight:500;white-space:nowrap}}
-.tag.new{{color:#86efac}} .tag.soon{{color:#fcd34d}}
+.tag{{color:var(--dim);font-weight:400;font-size:12px}} .tag .new{{color:#86efac;font-weight:500}}
 details{{display:inline;font-size:12px;color:var(--dim)}} summary{{display:inline;cursor:pointer;list-style:none;margin-left:6px}} summary::-webkit-details-marker{{display:none}} summary::after{{content:"···";letter-spacing:1px}} details[open] p{{display:block}} details p{{margin:6px 0 0;line-height:1.6}}
 .nm{{color:var(--mut)}} a.code{{text-decoration:none}} a.code:hover{{color:var(--fg)}}
 .empty{{color:var(--dim);font-size:13px;margin:0;padding:4px 0}}
@@ -316,7 +321,7 @@ footer{{color:var(--dim);font-size:12px;margin-top:56px}}
 <h2>Ended, not replaced</h2>
 <ul class="gaps">{gap_rows}</ul>
 
-<footer>Facebook posts, terms as printed. Value = cap × uses. Codes with no printed end date stay listed 30 days after their last post.</footer>
+<footer>Facebook posts, terms as printed. Value = cap × uses. "Posted" is the first post since 1 Nov, when collection of the artwork began. Codes with no printed end date stay listed 30 days after their last post.</footer>
 </div>
 <script>
 const st={{ops:new Set({json.dumps(ops)}),tier:'all',tab:{json.dumps(ops[0])}}};
