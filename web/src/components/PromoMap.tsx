@@ -18,7 +18,8 @@ export function PromoMap({ data }: { data: DashboardData }) {
   const today = new Date().getDay()
   const [tier, setTier] = useState<"3W" | "4W">("3W")
   const [dest, setDest] = useState(ANY)
-  const [km, setKm] = useState(5)
+  const [kmMin, kmMax] = m.fares.km
+  const [km, setKm] = useState(Math.min(5, kmMax))
   const [day, setDay] = useState(today)
   const [isNew, setIsNew] = useState(false)
   const box = useRef<HTMLDivElement>(null)
@@ -98,7 +99,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
               </select>
             </Row>
             <Row label="Distance">
-              <input type="range" min={1} max={20} step={0.5} value={km} onChange={(e) => setKm(+e.target.value)} className="flex-1 accent-[#E0910F]" />
+              <input type="range" min={kmMin} max={kmMax} step={0.5} value={km} onChange={(e) => setKm(+e.target.value)} className="flex-1 accent-[#E0910F]" />
               <span className="w-14 text-right tabular-nums">{km} km</span>
             </Row>
             <Row label="Day">
@@ -140,7 +141,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
           </div>
 
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Price = base + riel per km × distance, fitted to the cheapest quote each app showed at each distance in Phnom Penh
+            Price = base + riel per km × distance, fitted to the cheapest quote each app showed on routes of {kmMin}–{kmMax} km in Phnom Penh
             (before discount, no fees):{" "}
             {Object.entries(m.fares[tier]).map(([o, f]) => `${o} ${n(f.base)} + ${n(f.perKm)}/km (${f.src})`).join(" · ")}.
             {!m.fares[tier].Grab && " Grab car prices have not been collected."}

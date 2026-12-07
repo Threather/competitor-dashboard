@@ -68,7 +68,7 @@ export interface MapRule {
 }
 
 export interface MapData {
-  fares: Record<"3W" | "4W", Record<string, { base: number; perKm: number; src: string }>>
+  fares: Record<"3W" | "4W", Record<string, { base: number; perKm: number; src: string }>> & { km: [number, number] }
   rules: MapRule[]
   places: { name: string; ll: [number, number]; kind: string | null; province: boolean; ops: string[]; lines: string[] }[]
   provinces: { name: string; ll: [number, number]; promos: { op: string; text: string }[] }[]

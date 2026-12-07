@@ -50,7 +50,8 @@ def fares():
     d.columns = [str(c).strip() for c in d.columns]
     d["Report Date"] = pd.to_datetime(d["Report Date"], errors="coerce")
     d = d[(d["Location"] == "PP") & (d["Report Date"] > d["Report Date"].max() - pd.Timedelta(days=WINDOW_DAYS))]
-    out = {"3W": {}, "4W": {}}
+    # the slider may only cover distances we measured -- beyond them the line is a guess
+    out = {"3W": {}, "4W": {}, "km": [float(d["Distance (KM)"].min()), float(d["Distance (KM)"].max())]}
     for tier, pa_service in (("3W", "Rickshaw"), ("4W", "Standard")):
         s = d[d["Service type Passapp"] == pa_service]
         for op, col in (("PassApp", "PA Fare"), ("Grab", "Grab Fare"), ("TADA", "Tada Fare")):

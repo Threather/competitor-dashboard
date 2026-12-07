@@ -1,6 +1,6 @@
 {
- "build": "20261207170500",
- "updated": "7 Dec 2026, 5:05 pm",
+ "build": "20261207170808",
+ "updated": "7 Dec 2026, 5:08 pm",
  "latestPost": "7 Dec",
  "running": 22,
  "strip": {
@@ -1552,7 +1552,11 @@
      "perKm": 2167,
      "src": "30 Nov–7 Dec"
     }
-   }
+   },
+   "km": [
+    0.5,
+    10.0
+   ]
   },
   "rules": [
    {
