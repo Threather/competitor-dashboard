@@ -1,6 +1,6 @@
 {
- "build": "20261207164714",
- "updated": "7 Dec 2026, 4:47 pm",
+ "build": "20261207170500",
+ "updated": "7 Dec 2026, 5:05 pm",
  "latestPost": "7 Dec",
  "running": 22,
  "strip": {
@@ -1521,31 +1521,36 @@
   "fares": {
    "3W": {
     "PassApp": {
-     "base": 2724,
-     "perKm": 989,
-     "src": "1–30 Sep"
+     "base": 2275,
+     "perKm": 1077,
+     "src": "30 Nov–7 Dec"
     },
     "Grab": {
-     "base": 2391,
-     "perKm": 1096,
-     "src": "1–30 Sep"
+     "base": 2245,
+     "perKm": 1072,
+     "src": "30 Nov–7 Dec"
     },
     "TADA": {
-     "base": 2340,
-     "perKm": 919,
-     "src": "1–30 Sep"
+     "base": 2103,
+     "perKm": 1088,
+     "src": "30 Nov–7 Dec"
     }
    },
    "4W": {
     "PassApp": {
-     "base": 2955,
-     "perKm": 2202,
-     "src": "1–7 Dec, Standard"
+     "base": 3416,
+     "perKm": 2121,
+     "src": "30 Nov–7 Dec"
+    },
+    "Grab": {
+     "base": 3066,
+     "perKm": 2201,
+     "src": "30 Nov–7 Dec"
     },
     "TADA": {
-     "base": 3718,
-     "perKm": 2238,
-     "src": "1–7 Dec, Car"
+     "base": 3334,
+     "perKm": 2167,
+     "src": "30 Nov–7 Dec"
     }
    }
   },

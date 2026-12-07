@@ -2,18 +2,22 @@
 
 Python decides every rule here; the app only does price - discount for the distance picked.
 
-Prices: least-squares fit on the MINIMUM quoted fare at each distance (strips surge, leaves the
-floor price), Phnom Penh routes only, before discount, no fees.
-  3W  competitor_fare_collection_v2.xlsx, latest calendar month in it (all three operators)
-  4W  fare_combined.xlsx, city rows (PassApp Standard, TADA Car). Grab car is not collected.
+Prices: least-squares fit on the MINIMUM quoted fare at each distance, Phnom Penh routes only,
+before discount, no fees. Source: All City Pricing Study.xlsx, sheet All Province, last WINDOW_DAYS
+days. 3W = PassApp Rickshaw / Grab Tuk Tuk / TADA Tuk Tuk; 4W = PassApp Standard / Grab Standard
+Car 4 seater / TADA Car.
 """
 import re
 import numpy as np
 import pandas as pd
 
+import shutil, subprocess, tempfile
+from pathlib import Path
 WF = r"C:\Users\user\OneDrive - PASSAPP TECHNOLOGIES CO LTD\My Files\Working file"
 V2 = WF + r"\Fare Fee Tracking\New search\competitor_fare_collection_v2.xlsx"
 COMBINED = r"C:\Kevin\Connection_working file\fare_combined.xlsx"
+STUDY = WF + r"\All City Pricing Study.xlsx"   # Product Ops > Fare_Study_List, saved locally
+WINDOW_DAYS = 8                    # the last week of collection
 PRICED = ["PassApp", "Grab", "TADA"]
 
 # Pins. Coordinates from OpenStreetMap; add partner places here as they are located.
@@ -35,28 +39,25 @@ def _fit(df, dcol, fcol):
 
 
 def fares():
-    v = pd.read_excel(V2, sheet_name="Fare Observations", header=4)
-    v.columns = [str(c).split("\n")[0].strip() for c in v.columns]
-    v["Date"] = pd.to_datetime(v["Date"], errors="coerce")
-    v["Quoted Fare"] = pd.to_numeric(v["Quoted Fare"], errors="coerce")   # #N/A cells -> NaN
-    v = v.dropna(subset=["Date", "Quoted Fare", "App Distance"])
-    v["App"] = v["App"].str.upper()
-    last = v["Date"].max()
-    month = v[v["Date"] >= last.replace(day=1)]
-    span = f"{month['Date'].min().day}–{last.day} {last:%b}"
+    """Latest week of the pricing study (All Province sheet), Phnom Penh only."""
+    tmp = Path(tempfile.gettempdir()) / "all_city_pricing_copy.xlsx"
+    try:
+        shutil.copyfile(STUDY, tmp)
+    except PermissionError:                # Excel holds it open; Windows' own copy still works
+        subprocess.run(["powershell", "-NoProfile", "-Command",
+                        f"Copy-Item -LiteralPath '{STUDY}' -Destination '{tmp}' -Force"], check=True)
+    d = pd.read_excel(tmp, sheet_name="All Province")
+    d.columns = [str(c).strip() for c in d.columns]
+    d["Report Date"] = pd.to_datetime(d["Report Date"], errors="coerce")
+    d = d[(d["Location"] == "PP") & (d["Report Date"] > d["Report Date"].max() - pd.Timedelta(days=WINDOW_DAYS))]
     out = {"3W": {}, "4W": {}}
-    for op in PRICED:
-        s = month[month["App"] == op.upper()]
-        if len(s):
-            out["3W"][op] = _fit(s, "App Distance", "Quoted Fare") | {"src": span}
-    c = pd.read_excel(COMBINED, sheet_name="Combined")
-    c = c[c["Categories"] != "Province"]
-    for op, svc in [("PassApp", "Standard"), ("Grab", "Standard"), ("TADA", "Car")]:
-        s = c[(c["Company"] == op) & (c["Service"] == svc)].dropna(subset=["total_before_discount"])
-        if s["Distance (KM)"].nunique() >= 3:
-            d = pd.to_datetime(s["Date"])
-            out["4W"][op] = _fit(s, "Distance (KM)", "total_before_discount") | {
-                "src": f"{d.min().day}–{d.max().day} {d.max():%b}, {svc}"}
+    for tier, pa_service in (("3W", "Rickshaw"), ("4W", "Standard")):
+        s = d[d["Service type Passapp"] == pa_service]
+        for op, col in (("PassApp", "PA Fare"), ("Grab", "Grab Fare"), ("TADA", "Tada Fare")):
+            t = s.assign(**{col: pd.to_numeric(s[col], errors="coerce")}).dropna(subset=[col])
+            if t["Distance (KM)"].nunique() >= 3:
+                out[tier][op] = _fit(t, "Distance (KM)", col) | {
+                    "src": f"{t['Report Date'].min().day} {t['Report Date'].min():%b}–{t['Report Date'].max().day} {t['Report Date'].max():%b}"}
     return out
 
 
