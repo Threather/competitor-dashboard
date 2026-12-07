@@ -1,8 +1,8 @@
 {
- "build": "20261204145146",
- "updated": "4 Dec 2026, 2:51 pm",
- "latestPost": "4 Dec",
- "running": 24,
+ "build": "20261207144921",
+ "updated": "7 Dec 2026, 2:49 pm",
+ "latestPost": "7 Dec",
+ "running": 22,
  "strip": {
   "cells": [
    {
@@ -27,6 +27,34 @@
    "logo": "logo-passapp.png",
    "note": null,
    "promos": [
+    {
+     "offer": "3,000 riel off",
+     "name": "LOVESR",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid037mqUkHHxk1FuFXjurTVhiN7v6NA7BkGagcDZX48ijqFyxuCC4ik8eSWM7hYjxkL2l",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "7 Dec",
+     "isNew": true,
+     "date": "5 Dec",
+     "since": false,
+     "sortDate": "2026-12-05",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "province",
+     "place": "Siem Reap",
+     "startISO": "2026-12-05",
+     "endISO": "2026-12-07",
+     "ended": false,
+     "endedOn": "7 Dec",
+     "month": 6000,
+     "monthHow": "3,000 × 2 uses",
+     "stripOk": false
+    },
     {
      "offer": "70% off · max 3,000",
      "name": "BLACKFRIDAY",
@@ -257,7 +285,7 @@
      "offer": "50% off · max 3,000",
      "name": "Partner locations",
      "isCode": false,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid0ASG3EMjCxi99ikSrv9YuCUsgofMds1Hg3cvVFw933rbY7Tkxgo3z842srWECYbY1l",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0JSd6f3RKkM5dqqEE3Y2vqmvirQAZ8ebC7ZrHY4UcRYEMpxnkaUhbTKrF9aaUtSy8l",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -270,15 +298,15 @@
      "more": [
       "Uses: 2",
       "For: all riders",
-      "No end date printed · last posted 30 Nov",
-      "Partners: 7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Block 21 by VNL, Borey Garnet, Borey Heng Heang City, Concord Party KTV, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Hanuman Fitness, JD Polman Hotel & Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel & Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai & Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School"
+      "No end date printed · last posted 5 Dec",
+      "Partners: 7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Astro Club, Block 21 by VNL, BongKe Cafe & Pub, Borey Garnet, Borey Heng Heang City, Concord Party KTV, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Hanuman Fitness, JD Polman Hotel & Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel & Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai & Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, Svay Tum, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School"
      ],
      "scope": "destination",
      "place": "Partner places",
      "startISO": "2026-11-05",
-     "endISO": "2026-12-30",
+     "endISO": "2027-01-04",
      "ended": false,
-     "endedOn": "30 Dec",
+     "endedOn": "4 Jan 2027",
      "month": 6000,
      "monthHow": "3,000 × 2 uses",
      "stripOk": false
@@ -327,7 +355,7 @@
      "sortDate": "2026-11-02",
      "more": [
       "Uses: 2 per week",
-      "Days: Mon-Thu",
+      "Days: Mon-Thu 6am-10pm",
       "For: all riders",
       "No end date printed · last posted 11 Nov"
      ],
@@ -345,7 +373,7 @@
      "offer": "Prize draw",
      "name": "RIDEWIN",
      "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid0WDcsoQmwDQ4XnFQxw93peo6yE2JdX8CbkMHs9bQzCy41M65ymi2DnFDSyXbxya7Pl",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid02Pmo7uaB8XjyHYMwFFXXo1NkdgPtEMLYRuxbxzEMyYZSrZc5pLXysaDbggTwzFtdCl",
      "tiers": [
       "all"
      ],
@@ -379,7 +407,7 @@
      "offer": "50% off · max 4,000",
      "name": "MANULIFE",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid02xJQ7YxJWbXQb2278t1eWg81PijZ4VbsQtHoXLFGDETr8Tfi5JcPEyLtt84JRE53tl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0tabvLeQQvm6tpdXXwhGUBvoEmS14aWAqK7Caqahcgpe2axhUAVCqhhvj8Jsnpotjl",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -397,7 +425,7 @@
      "place": "Royal Palace park, Siem Reap",
      "startISO": "2026-12-04",
      "endISO": "2026-12-05",
-     "ended": false,
+     "ended": true,
      "endedOn": "5 Dec",
      "month": 16000,
      "monthHow": "4,000 × 4 uses",
@@ -425,7 +453,7 @@
      "place": "Siem Reap",
      "startISO": "2026-12-04",
      "endISO": "2026-12-06",
-     "ended": false,
+     "ended": true,
      "endedOn": "6 Dec",
      "month": 16000,
      "monthHow": "4,000 × 4 uses",
@@ -576,12 +604,12 @@
      "offer": "3,000 riel off",
      "name": "DAYOFF",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid0YXHvMUa5YJbpQ1EtoxPMmREK4ueaeYD1PWgLWjThwMe5QnDkDAnkRG9MrCSEm6Y2l",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0vKqgmHQPgeTWT2KFa5G2d4FpVxxDPUwGNRd7YGiRmbmeiEqfnd889U1NhjFAE12Kl",
      "tiers": [
       "tuk-tuk",
       "bike"
      ],
-     "ends": "30 Nov",
+     "ends": "27 Dec",
      "isNew": false,
      "date": "14 Nov",
      "since": false,
@@ -594,9 +622,9 @@
      "scope": "anywhere",
      "place": null,
      "startISO": "2026-11-14",
-     "endISO": "2026-11-30",
-     "ended": true,
-     "endedOn": "30 Nov",
+     "endISO": "2026-12-27",
+     "ended": false,
+     "endedOn": "27 Dec",
      "month": 18000,
      "monthHow": "3,000 × 6 uses",
      "stripOk": true
@@ -689,7 +717,8 @@
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl",
      "tiers": [
-      "all"
+      "tuk-tuk",
+      "car"
      ],
      "ends": "7 Nov",
      "isNew": false,
@@ -797,7 +826,7 @@
      "offer": "70% off · max 7,000",
      "name": "GRABFIRST",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid02qeT5HVRsu4XC9t8htS1SNzwmWq2zrTMiVHXBJukChcu7FpbQXGh32B7Bhjrdn1aLl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0vKqgmHQPgeTWT2KFa5G2d4FpVxxDPUwGNRd7YGiRmbmeiEqfnd889U1NhjFAE12Kl",
      "tiers": [
       "tuk-tuk",
       "car",
@@ -826,7 +855,7 @@
      "offer": "70% off · max 3,000",
      "name": "GRABBIKE",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid0xUZEBnkcXRn6VCR8aRgQJxx68wra3y4snMmCLu4pNpWQe3MJ7pKLMgb9e3VSkxjyl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02b7ncjt6Mo96t7uMT1opkaAVqgsgf1xghQJq2g6aL914zyrrLB1dtdgb8X8kWyyJal",
      "tiers": [
       "bike"
      ],
@@ -861,7 +890,7 @@
      "offer": "50% off · max 1,500",
      "name": "KHWEDDING",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0KdRY5nLwG2i72xYgNh1zULC2T75P4N36MZWNrsdeLwt8uMrSfdwY9H7f36NDa9utl",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02PJiEyK12J6V8D5ZUyU5VAwKrB7uwsagHbx2QaTb2cDT2QYbLXV8netZtqZUZYWjUl",
      "tiers": [
       "tuk-tuk",
       "car",
@@ -880,7 +909,7 @@
      "place": null,
      "startISO": "2026-12-04",
      "endISO": "2026-12-04",
-     "ended": false,
+     "ended": true,
      "endedOn": "4 Dec",
      "month": 3000,
      "monthHow": "1,500 × 2 uses",
@@ -890,7 +919,7 @@
      "offer": "70% off · max 2,000",
      "name": "GLOWINGNIGHT",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0kckXHPS1f19BAUDKCrfeWTzCKVTK5XZ74hcdno7UMDgH4VobYdjUFGHN1j9NZh5cl",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02pJ3EAv66grpMqD3q2DWavF1mX4EGD6bJnsDCW8nhBaVETwkbGTZMZSNDwcRSEzc2l",
      "tiers": [
       "tuk-tuk",
       "car",
@@ -898,16 +927,16 @@
      ],
      "ends": "8 Dec",
      "isNew": true,
-     "date": "3 Dec",
+     "date": "4 Dec",
      "since": false,
-     "sortDate": "2026-12-03",
+     "sortDate": "2026-12-04",
      "more": [
       "Uses: 5",
       "For: all riders"
      ],
      "scope": "province",
      "place": "Siem Reap",
-     "startISO": "2026-12-03",
+     "startISO": "2026-12-04",
      "endISO": "2026-12-08",
      "ended": false,
      "endedOn": "8 Dec",
@@ -1083,7 +1112,7 @@
      "offer": "80% off · max 3,000",
      "name": "TADACAR80",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02JDWiLPCJMZTHxTRDBhBvY3eoNrjbGwD9cWrULFG3NkP8dsLM7sADm1fXswbsF1ffl",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02Lrr8i3bnLqrYWTwzRVxWDTzzByGcUjwPAGp4ma86WR49ZxSGQVQ3budAx5tQksjul",
      "tiers": [
       "car"
      ],
@@ -1093,19 +1122,20 @@
      "since": false,
      "sortDate": "2026-11-16",
      "more": [
-      "Uses: 5",
+      "Uses: 5, max 2 a day",
+      "Days: weekend",
       "For: existing riders",
-      "No end date printed · last posted 16 Nov"
+      "No end date printed · last posted 5 Dec"
      ],
-     "scope": "destination",
-     "place": "Airport",
+     "scope": "anywhere",
+     "place": null,
      "startISO": "2026-11-16",
-     "endISO": "2026-12-16",
+     "endISO": "2027-01-04",
      "ended": false,
-     "endedOn": "16 Dec",
+     "endedOn": "4 Jan 2027",
      "month": 15000,
      "monthHow": "3,000 × 5 uses",
-     "stripOk": false
+     "stripOk": true
     },
     {
      "offer": "3,000 riel off",
@@ -1140,7 +1170,7 @@
      "offer": "Prize draw",
      "name": "TADAWIN2",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0pQow4zrzA8nHUbJ4fAzmC4SQAknK5mw33MnXEuCuDQj7sdE5y1fV6Phbpdp2FuYJl",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02t66dxXX5C5k845F9FhXuZs5VaPEJevfdSSE2JrhT1oaP3d968uTvG4MK7wkv1HBjl",
      "tiers": [
       "all"
      ],
@@ -1186,7 +1216,7 @@
      "place": "Siem Reap",
      "startISO": "2026-11-05",
      "endISO": "2026-12-05",
-     "ended": false,
+     "ended": true,
      "endedOn": "5 Dec",
      "month": 36000,
      "monthHow": "3,000 × 3 a week × 4 weeks",
@@ -1351,7 +1381,8 @@
      "isCode": false,
      "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid0zr3sQ1QTyyrAgbgLu9omYDgk1nyrKBFCCV1yxFwbyD6XbuDaj4tNdmJq2YG216HRl",
      "tiers": [
-      "all"
+      "tuk-tuk",
+      "car"
      ],
      "ends": null,
      "isNew": false,
@@ -1484,7 +1515,7 @@
    ]
   }
  ],
- "today": "2026-12-04",
+ "today": "2026-12-07",
  "historyFrom": "2026-11-01",
  "footer": "Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since 1 Nov, when collection of the artwork began. Codes with no printed end date stay listed 30 days after their last post."
 }
