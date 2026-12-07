@@ -1,6 +1,6 @@
 {
- "build": "20261207144921",
- "updated": "7 Dec 2026, 2:49 pm",
+ "build": "20261207164714",
+ "updated": "7 Dec 2026, 4:47 pm",
  "latestPost": "7 Dec",
  "running": 22,
  "strip": {
@@ -1517,5 +1517,325 @@
  ],
  "today": "2026-12-07",
  "historyFrom": "2026-11-01",
+ "map": {
+  "fares": {
+   "3W": {
+    "PassApp": {
+     "base": 2724,
+     "perKm": 989,
+     "src": "1–30 Sep"
+    },
+    "Grab": {
+     "base": 2391,
+     "perKm": 1096,
+     "src": "1–30 Sep"
+    },
+    "TADA": {
+     "base": 2340,
+     "perKm": 919,
+     "src": "1–30 Sep"
+    }
+   },
+   "4W": {
+    "PassApp": {
+     "base": 2955,
+     "perKm": 2202,
+     "src": "1–7 Dec, Standard"
+    },
+    "TADA": {
+     "base": 3718,
+     "perKm": 2238,
+     "src": "1–7 Dec, Car"
+    }
+   }
+  },
+  "rules": [
+   {
+    "op": "PassApp",
+    "code": "Partner locations",
+    "tiers": [
+     "3W",
+     "4W"
+    ],
+    "pct": 50.0,
+    "cap": 3000,
+    "flat": null,
+    "days": null,
+    "newOnly": false,
+    "where": "partner",
+    "uses": "2 uses",
+    "ends": "4 Jan 2027"
+   },
+   {
+    "op": "Grab",
+    "code": "DAYOFF",
+    "tiers": [
+     "3W"
+    ],
+    "pct": null,
+    "cap": null,
+    "flat": 3000,
+    "days": [
+     6,
+     0
+    ],
+    "newOnly": false,
+    "where": null,
+    "uses": "6 uses",
+    "ends": "27 Dec"
+   },
+   {
+    "op": "PassApp",
+    "code": "WEEKDAY",
+    "tiers": [
+     "3W",
+     "4W"
+    ],
+    "pct": 60.0,
+    "cap": 2000,
+    "flat": null,
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "newOnly": false,
+    "where": null,
+    "uses": "2 a week",
+    "ends": "11 Dec"
+   },
+   {
+    "op": "TADA",
+    "code": "TADACAR80",
+    "tiers": [
+     "4W"
+    ],
+    "pct": 80.0,
+    "cap": 3000,
+    "flat": null,
+    "days": [
+     6,
+     0
+    ],
+    "newOnly": false,
+    "where": null,
+    "uses": "5 uses, max 2 a day",
+    "ends": "4 Jan 2027"
+   },
+   {
+    "op": "PassApp",
+    "code": "WEEKEND",
+    "tiers": [
+     "3W",
+     "4W"
+    ],
+    "pct": 60.0,
+    "cap": 2000,
+    "flat": null,
+    "days": [
+     6,
+     0
+    ],
+    "newOnly": false,
+    "where": null,
+    "uses": "2 uses",
+    "ends": "13 Dec"
+   },
+   {
+    "op": "Grab",
+    "code": "GRABXMAS",
+    "tiers": [
+     "3W"
+    ],
+    "pct": 60.0,
+    "cap": 3000,
+    "flat": null,
+    "days": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "newOnly": false,
+    "where": null,
+    "uses": "10 a month",
+    "ends": "31 Dec"
+   },
+   {
+    "op": "TADA",
+    "code": "DDDANCHOR",
+    "tiers": [
+     "4W"
+    ],
+    "pct": null,
+    "cap": null,
+    "flat": 3000,
+    "days": [
+     5
+    ],
+    "newOnly": false,
+    "where": "Koh Norea",
+    "uses": "2 uses",
+    "ends": "13 Dec"
+   },
+   {
+    "op": "Grab",
+    "code": "GRABFIRST",
+    "tiers": [
+     "3W",
+     "4W"
+    ],
+    "pct": 70.0,
+    "cap": 7000,
+    "flat": null,
+    "days": null,
+    "newOnly": true,
+    "where": null,
+    "uses": "2 uses",
+    "ends": "31 Dec"
+   }
+  ],
+  "places": [
+   {
+    "name": "JD Polman Hotel & Residence",
+    "ll": [
+     11.5991,
+     104.8631
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Sokha Beach Sihanouk",
+    "ll": [
+     10.6083,
+     103.5133
+    ],
+    "kind": "partner",
+    "province": true,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Vue Aston",
+    "ll": [
+     11.5463,
+     104.9465
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Koh Norea",
+    "ll": [
+     11.5438,
+     104.9636
+    ],
+    "kind": null,
+    "province": false,
+    "ops": [
+     "TADA"
+    ],
+    "lines": [
+     "TADA DDDANCHOR · 3,000 off"
+    ]
+   }
+  ],
+  "provinces": [
+   {
+    "name": "Sihanoukville",
+    "ll": [
+     10.627,
+     103.522
+    ],
+    "promos": [
+     {
+      "op": "Limi",
+      "text": "LIMI-NEWUSER · 32,000 off"
+     }
+    ]
+   },
+   {
+    "name": "Siem Reap",
+    "ll": [
+     13.3633,
+     103.8564
+    ],
+    "promos": [
+     {
+      "op": "TADA",
+      "text": "BIKEDEC · 30% off, max 1,000"
+     },
+     {
+      "op": "PassApp",
+      "text": "LOVESR · 3,000 off"
+     },
+     {
+      "op": "TADA",
+      "text": "GLOWINGNIGHT · 70% off, max 2,000"
+     }
+    ]
+   }
+  ],
+  "unmapped": [
+   "7 Days Premium Hotel Phnom Penh",
+   "Anina Office and Serviced Apartment",
+   "Astro Club",
+   "Block 21 by VNL",
+   "BongKe Cafe & Pub",
+   "Borey Garnet",
+   "Borey Heng Heang City",
+   "Concord Party KTV",
+   "Era Badminton Club",
+   "Go Gym Cambodia",
+   "Grand Phnom Penh Golf Club",
+   "Grand Residence",
+   "Hanuman Fitness",
+   "Jumpzilla",
+   "Keang You Boutique Hotel",
+   "Khema International Hospital",
+   "Monivong Clover Hotel",
+   "Morodok Khmer Apartment",
+   "My Gym Fitness",
+   "Nimith Hotel & Restaurant",
+   "Norkor Thom Apartment",
+   "One Fitness",
+   "Prasethapheap Hospital",
+   "Relax Gym",
+   "Riverbeach Residential Building",
+   "Rokha Spa",
+   "Royal Phnom Penh Golf Club",
+   "SNV Badminton",
+   "Sai & Su Hotel",
+   "Savage",
+   "Smile Boutique Hotel By EHM",
+   "Svay Tum",
+   "The Giving Tree International School",
+   "The Slay",
+   "Vachana Dental Clinic",
+   "Woodland International Primary Campus",
+   "Woodland International School"
+  ],
+  "unplaced": [
+   "emart24 stores (PassApp EMART24)"
+  ]
+ },
  "footer": "Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since 1 Nov, when collection of the artwork began. Codes with no printed end date stay listed 30 days after their last post."
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { PromoMap } from "@/components/PromoMap"
 import { RunningNow } from "@/components/RunningNow"
 import { UpdateNotice } from "@/components/UpdateNotice"
 import type { DashboardData } from "@/types"
@@ -30,6 +31,7 @@ export default function App() {
       </header>
 
       <RunningNow data={data} />
+      <PromoMap data={data} />
 
       <footer className="mt-14 text-xs text-muted-foreground">{data.footer}</footer>
       <UpdateNotice build={data.build} />

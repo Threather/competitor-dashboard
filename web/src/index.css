@@ -140,3 +140,10 @@
     --accent: #18181b;
 }
 body { font-size: 14px; }
+
+/* map: dark basemap from OSM tiles, pins, popups */
+.map-dark { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.4); }
+.leaflet-container { background: #111; font: inherit; }
+.map-pin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #09090b; box-shadow: 0 0 0 1px #fff4; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #18181b; color: #fafafa; border: 1px solid #27272a; }
+.leaflet-popup-content { margin: 10px 12px; font-size: 13px; line-height: 1.5; }

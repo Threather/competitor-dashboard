@@ -50,6 +50,30 @@ export interface DashboardData {
   today: string
   historyFrom: string
   footer: string
+  map: MapData
+}
+
+export interface MapRule {
+  op: string
+  code: string
+  tiers: ("3W" | "4W")[]
+  pct: number | null
+  cap: number | null
+  flat: number | null
+  days: number[] | null
+  newOnly: boolean
+  where: string | null
+  uses: string
+  ends: string
+}
+
+export interface MapData {
+  fares: Record<"3W" | "4W", Record<string, { base: number; perKm: number; src: string }>>
+  rules: MapRule[]
+  places: { name: string; ll: [number, number]; kind: string | null; province: boolean; ops: string[]; lines: string[] }[]
+  provinces: { name: string; ll: [number, number]; promos: { op: string; text: string }[] }[]
+  unmapped: string[]
+  unplaced: string[]
 }
 
 export interface DateRange {

@@ -1,0 +1,147 @@
+"""Map + "cheapest if I ride now" data for the dashboard. Called by build_dashboard.py.
+
+Python decides every rule here; the app only does price - discount for the distance picked.
+
+Prices: least-squares fit on the MINIMUM quoted fare at each distance (strips surge, leaves the
+floor price), Phnom Penh routes only, before discount, no fees.
+  3W  competitor_fare_collection_v2.xlsx, latest calendar month in it (all three operators)
+  4W  fare_combined.xlsx, city rows (PassApp Standard, TADA Car). Grab car is not collected.
+"""
+import re
+import numpy as np
+import pandas as pd
+
+WF = r"C:\Users\user\OneDrive - PASSAPP TECHNOLOGIES CO LTD\My Files\Working file"
+V2 = WF + r"\Fare Fee Tracking\New search\competitor_fare_collection_v2.xlsx"
+COMBINED = r"C:\Kevin\Connection_working file\fare_combined.xlsx"
+PRICED = ["PassApp", "Grab", "TADA"]
+
+# Pins. Coordinates from OpenStreetMap; add partner places here as they are located.
+PLACES = {
+    "Vue Aston": dict(ll=[11.5463, 104.9465], kind="partner"),
+    "JD Polman Hotel & Residence": dict(ll=[11.5991, 104.8631], kind="partner"),
+    "Sokha Beach Sihanouk": dict(ll=[10.6083, 103.5133], kind="partner", province=True),
+    "Koh Norea": dict(ll=[11.5438, 104.9636]),
+}
+PROVINCES = {"Siem Reap": [13.3633, 103.8564], "Sihanoukville": [10.627, 103.522]}
+DAYS = {"mon": 1, "tue": 2, "wed": 3, "thu": 4, "fri": 5, "sat": 6, "sun": 0}
+
+
+def _fit(df, dcol, fcol):
+    m = df.groupby(dcol)[fcol].min().reset_index()
+    x, y = m[dcol].to_numpy(float), m[fcol].to_numpy(float)
+    b, a = np.polyfit(x, y, 1)
+    return {"base": int(round(a)), "perKm": int(round(b))}
+
+
+def fares():
+    v = pd.read_excel(V2, sheet_name="Fare Observations", header=4)
+    v.columns = [str(c).split("\n")[0].strip() for c in v.columns]
+    v["Date"] = pd.to_datetime(v["Date"], errors="coerce")
+    v["Quoted Fare"] = pd.to_numeric(v["Quoted Fare"], errors="coerce")   # #N/A cells -> NaN
+    v = v.dropna(subset=["Date", "Quoted Fare", "App Distance"])
+    v["App"] = v["App"].str.upper()
+    last = v["Date"].max()
+    month = v[v["Date"] >= last.replace(day=1)]
+    span = f"{month['Date'].min().day}–{last.day} {last:%b}"
+    out = {"3W": {}, "4W": {}}
+    for op in PRICED:
+        s = month[month["App"] == op.upper()]
+        if len(s):
+            out["3W"][op] = _fit(s, "App Distance", "Quoted Fare") | {"src": span}
+    c = pd.read_excel(COMBINED, sheet_name="Combined")
+    c = c[c["Categories"] != "Province"]
+    for op, svc in [("PassApp", "Standard"), ("Grab", "Standard"), ("TADA", "Car")]:
+        s = c[(c["Company"] == op) & (c["Service"] == svc)].dropna(subset=["total_before_discount"])
+        if s["Distance (KM)"].nunique() >= 3:
+            d = pd.to_datetime(s["Date"])
+            out["4W"][op] = _fit(s, "Distance (KM)", "total_before_discount") | {
+                "src": f"{d.min().day}–{d.max().day} {d.max():%b}, {svc}"}
+    return out
+
+
+def _days(txt):
+    t = (txt or "").lower()
+    if "weekend" in t:
+        return [6, 0]
+    m = re.match(r"\s*(mon|tue|wed|thu|fri|sat|sun)[a-z]*\s*-\s*(mon|tue|wed|thu|fri|sat|sun)", t)
+    if m:
+        a, b = DAYS[m[1]], DAYS[m[2]]
+        out, d = [], a
+        while True:
+            out.append(d)
+            if d == b:
+                break
+            d = (d + 1) % 7
+        return out
+    m = re.match(r"\s*(mon|tue|wed|thu|fri|sat|sun)", t)
+    return [DAYS[m[1]]] if m else None
+
+
+def _uses(u):
+    u = (u or "").strip()
+    if not u:
+        return ""
+    u = u.replace(" per ", " a ")
+    return re.sub(r"^(\d+)(?=$|,)", lambda m: m[1] + (" use" if m[1] == "1" else " uses"), u)
+
+
+def _tiers(tier):
+    t = (tier or "").lower()
+    if "(" in t and "%" not in t:          # names one product, e.g. "car (PassApp Comfort)" -- not comparable
+        return []
+    if "all ride" in t:
+        return ["3W", "4W"]
+    return [k for k, w in (("3W", "tuk-tuk"), ("4W", "car")) if w in t]
+
+
+def build(promos, today, draws, paid, fmt_date):
+    """promos: rows of the promotions table (dicts). Returns the 'map' block of data.json."""
+    live = [p for p in promos if p["end_date"] >= today and (p["start_date"] or p["first_seen"]) <= today]
+    rules, pins, circles, unplaced = [], {}, {}, []
+    for p in live:
+        op, key = p["operator"], p["promo_key"]
+        aud = (p["audience"] or "").lower()
+        txt = ("%d%% off, max %s" % (p["discount_pct"], f"{int(p['cap_riel']):,}") if p["discount_pct"] and p["cap_riel"]
+               else f"{int(p['discount_riel']):,} off" if p["discount_riel"] else None)
+        where = None
+        if p["scope"] == "destination":
+            if p["partners"]:
+                where = "partner"
+                for n in p["partners"].split("; "):
+                    if n in PLACES:
+                        pins.setdefault(n, []).append(f"{op} {p['title']} · {txt}")
+            elif (p["place"] or "") in PLACES:
+                where = p["place"]
+                pins.setdefault(where, []).append(f"{op} {key} · {txt}")
+            else:
+                unplaced.append(f"{p['place']} ({op} {key})")
+                continue                       # destination we cannot place
+        elif p["scope"] == "province":
+            for prov in PROVINCES:
+                if prov in (p["place"] or ""):
+                    circles.setdefault(prov, []).append({"op": op, "text": f"{key} · {txt or p['title']}"})
+            continue                           # no province prices, so no calculator rule
+        if op not in PRICED or not txt or key in draws or key in paid:
+            continue
+        if not (aud.startswith("all") or aud.startswith("existing") or ("new" in aud and "existing" not in aud)):
+            continue                           # card holders, Telegram sign-ups...
+        t = _tiers(p["tier"])
+        if not t:
+            continue
+        rules.append({"op": op, "code": key if p["promo_key"] == key and not p["partners"] else p["title"],
+                      "tiers": t, "pct": p["discount_pct"], "cap": p["cap_riel"], "flat": p["discount_riel"],
+                      "days": _days(p["days"]), "newOnly": "new" in aud and "existing" not in aud,
+                      "where": where, "uses": _uses(p["uses"]), "ends": fmt_date(p["end_date"])})
+    places = [{"name": n, "ll": PLACES[n]["ll"], "kind": PLACES[n].get("kind"),
+               "province": PLACES[n].get("province", False),
+               "ops": sorted({s.split(" ")[0] for s in lines}), "lines": lines} for n, lines in pins.items()]
+    partners = next((p["partners"].split("; ") for p in live if p["partners"]), [])
+    return {
+        "fares": fares(),
+        "rules": rules,
+        "places": places,
+        "provinces": [{"name": n, "ll": PROVINCES[n], "promos": v} for n, v in circles.items()],
+        "unmapped": [n for n in partners if n not in PLACES],
+        "unplaced": unplaced,
+    }

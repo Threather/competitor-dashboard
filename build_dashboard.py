@@ -11,6 +11,7 @@ Writes docs/index.html (text only) plus docs/logo.png (PassApp logo, kept in the
 Minimal layout: tuk-tuk strip -> running now (cards) -> ended without a replacement.
 """
 import html, json, re, sqlite3, sys
+import map_data
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -241,6 +242,7 @@ data = {
     "operators": operators,
     "today": TODAY.isoformat(),
     "historyFrom": min(p["first_seen"] for p in promos),
+    "map": map_data.build(promos, TODAY.isoformat(), DRAWS, PAID, fmt_date),
     "footer": ("Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since "
                "1 Nov, when collection of the artwork began. Codes with no printed end date stay listed "
                "30 days after their last post."),
