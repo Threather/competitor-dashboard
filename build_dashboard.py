@@ -28,7 +28,7 @@ COLOR = {"PassApp": "#E0910F", "Grab": "#3FB950", "TADA": "#F2C230", "WOWNOW": "
          "Moove": "#5B8DEF", "Limi": "#A78BFA"}
 NOTE = {"Limi": "Sihanoukville only"}
 LOGO = {"PassApp": "logo-passapp.png", "Grab": "logo-grab.png", "TADA": "logo-tada.png",
-        "WOWNOW": "logo-wownow.png", "Moove": "logo-moove.png"}   # files in docs/
+        "WOWNOW": "logo-wownow.png", "Moove": "logo-moove.png"}   # files in web/public/, copied to docs/ by the build
 
 
 def dot(o):
