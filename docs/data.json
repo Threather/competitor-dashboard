@@ -1,6 +1,6 @@
 {
- "build": "20261208145220",
- "updated": "8 Dec 2026, 2:52 pm",
+ "build": "20261208150311",
+ "updated": "8 Dec 2026, 3:03 pm",
  "latestPost": "8 Dec",
  "running": 22,
  "strip": {
@@ -2416,6 +2416,7 @@
          "full": "Rickshaw",
          "n": 5,
          "kind": "3W",
+         "min": null,
          "base": 2005,
          "perKm": 1102
         },
@@ -2424,6 +2425,7 @@
          "full": "Economy",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 2518,
          "perKm": 2000
         },
@@ -2432,6 +2434,7 @@
          "full": "Standard",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 2755,
          "perKm": 2202
         },
@@ -2440,6 +2443,7 @@
          "full": "Comfort",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 2939,
          "perKm": 2502
         },
@@ -2448,6 +2452,7 @@
          "full": "Premium",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 4141,
          "perKm": 2993
         },
@@ -2456,6 +2461,7 @@
          "full": "Standard XL",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 4061,
          "perKm": 3495
         }
@@ -2466,6 +2472,7 @@
          "full": "Tuk Tuk",
          "n": 5,
          "kind": "3W",
+         "min": null,
          "base": 1093,
          "perKm": 1170
         },
@@ -2474,6 +2481,7 @@
          "full": "Tuk Tuk more space",
          "n": 5,
          "kind": "3W",
+         "min": null,
          "base": 1621,
          "perKm": 1393
         },
@@ -2482,6 +2490,7 @@
          "full": "Eco-friendly",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 3880,
          "perKm": 2079
         },
@@ -2490,6 +2499,7 @@
          "full": "Standard Car 4 seater",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 4113,
          "perKm": 2188
         },
@@ -2498,6 +2508,7 @@
          "full": "SUV",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 4402,
          "perKm": 2782
         },
@@ -2506,6 +2517,7 @@
          "full": "Standard Plus",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 4402,
          "perKm": 2782
         },
@@ -2514,6 +2526,7 @@
          "full": "Standard Car 6 seater",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 5895,
          "perKm": 3178
         },
@@ -2522,6 +2535,7 @@
          "full": "Premium Car 4 Seater",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 6545,
          "perKm": 3505
         },
@@ -2530,6 +2544,7 @@
          "full": "Premium EV ( Electric Vehicle)",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 6545,
          "perKm": 3505
         },
@@ -2538,6 +2553,7 @@
          "full": "Premium Car Executive",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": 37980,
          "perKm": 15909
         }
@@ -2548,6 +2564,7 @@
          "full": "ONiON T1 (E-tuktuk)",
          "n": 5,
          "kind": "3W",
+         "min": null,
          "base": 580,
          "perKm": 1063
         },
@@ -2556,6 +2573,7 @@
          "full": "Tuk Tuk",
          "n": 5,
          "kind": "3W",
+         "min": null,
          "base": 530,
          "perKm": 1162
         },
@@ -2564,6 +2582,7 @@
          "full": "TukTuk Large",
          "n": 5,
          "kind": "3W",
+         "min": null,
          "base": 447,
          "perKm": 1271
         },
@@ -2572,6 +2591,7 @@
          "full": "Remorque",
          "n": 5,
          "kind": "3W",
+         "min": null,
          "base": 1262,
          "perKm": 1381
         },
@@ -2580,6 +2600,7 @@
          "full": "EV Car",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": -2315,
          "perKm": 2281
         },
@@ -2588,6 +2609,7 @@
          "full": "Car",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": -2801,
          "perKm": 2507
         },
@@ -2596,6 +2618,7 @@
          "full": "SUV",
          "n": 5,
          "kind": "4W",
+         "min": null,
          "base": -2885,
          "perKm": 2561
         }
@@ -2606,6 +2629,7 @@
          "full": "Tuktuk",
          "n": 5,
          "kind": "3W",
+         "min": null,
          "base": 2009,
          "perKm": 1096
         }
@@ -4093,146 +4117,164 @@
          "full": "Rickshaw",
          "n": 8,
          "kind": "3W",
-         "base": 2075,
-         "perKm": 1077
+         "min": 3000,
+         "base": 1838,
+         "perKm": 1115
         },
         {
          "service": "Rormork",
          "full": "Rormork",
          "n": 8,
          "kind": "3W",
-         "base": 3199,
-         "perKm": 1484
+         "min": 4100,
+         "base": 3101,
+         "perKm": 1500
         },
         {
          "service": "Economy",
          "full": "Economy",
          "n": 8,
          "kind": "4W",
-         "base": 2745,
-         "perKm": 1755
+         "min": 4100,
+         "base": 2453,
+         "perKm": 1802
         },
         {
          "service": "Standard",
          "full": "Standard",
          "n": 8,
          "kind": "4W",
-         "base": 3216,
-         "perKm": 2121
-        },
-        {
-         "service": "Comfort",
-         "full": "Comfort",
-         "n": 8,
-         "kind": "4W",
-         "base": 3427,
-         "perKm": 2421
+         "min": 5100,
+         "base": 2712,
+         "perKm": 2202
         },
         {
          "service": "XL",
          "full": "Standard XL",
          "n": 8,
          "kind": "4W",
-         "base": 3769,
-         "perKm": 3352
+         "min": 7100,
+         "base": 2755,
+         "perKm": 3515
+        },
+        {
+         "service": "Comfort",
+         "full": "Comfort",
+         "n": 8,
+         "kind": "4W",
+         "min": 5600,
+         "base": 2837,
+         "perKm": 2516
         }
        ],
        "Grab": [
-        {
-         "service": "Tuk Tuk more space",
-         "full": "Tuk Tuk more space",
-         "n": 8,
-         "kind": "3W",
-         "base": 2125,
-         "perKm": 1303
-        },
         {
          "service": "Tuk Tuk",
          "full": "Tuk Tuk",
          "n": 8,
          "kind": "3W",
-         "base": 2156,
-         "perKm": 1076
+         "min": 3000,
+         "base": 1969,
+         "perKm": 1106
+        },
+        {
+         "service": "Tuk Tuk more space",
+         "full": "Tuk Tuk more space",
+         "n": 8,
+         "kind": "3W",
+         "min": 3000,
+         "base": 1988,
+         "perKm": 1325
         },
         {
          "service": "Tuk Tuk pet",
          "full": "Tuk Tuk pet friendly",
          "n": 8,
          "kind": "3W",
-         "base": 6156,
-         "perKm": 1076
+         "min": 7000,
+         "base": 5969,
+         "perKm": 1106
         },
         {
          "service": "SaveLuy Car",
          "full": "SaveLuy Car",
          "n": 8,
          "kind": "4W",
-         "base": 2469,
-         "perKm": 1758
+         "min": 4000,
+         "base": 2070,
+         "perKm": 1823
         },
         {
          "service": "Eco-friendly",
          "full": "Eco-friendly",
          "n": 8,
          "kind": "4W",
-         "base": 2928,
-         "perKm": 2094
+         "min": 4800,
+         "base": 2422,
+         "perKm": 2176
         },
         {
          "service": "Standard 4-seat",
          "full": "Standard Car 4 seater",
          "n": 8,
          "kind": "4W",
-         "base": 3089,
-         "perKm": 2207
+         "min": 5000,
+         "base": 2594,
+         "perKm": 2287
         },
         {
          "service": "SUV",
          "full": "SUV",
          "n": 8,
          "kind": "4W",
-         "base": 3448,
-         "perKm": 2692
+         "min": 5300,
+         "base": 3138,
+         "perKm": 2742
         },
         {
          "service": "Standard Plus",
          "full": "Standard Plus",
          "n": 8,
          "kind": "4W",
-         "base": 3448,
-         "perKm": 2692
+         "min": 5300,
+         "base": 3138,
+         "perKm": 2742
         },
         {
          "service": "Standard 6-seat",
          "full": "Standard Car 6 seater",
          "n": 8,
          "kind": "4W",
-         "base": 4593,
-         "perKm": 3192
+         "min": 7400,
+         "base": 3851,
+         "perKm": 3311
         },
         {
          "service": "Premium 4-seat",
          "full": "Premium Car 4 Seater",
          "n": 8,
          "kind": "4W",
-         "base": 4924,
-         "perKm": 3715
+         "min": 8000,
+         "base": 4178,
+         "perKm": 3836
         },
         {
          "service": "Premium EV",
          "full": "Premium EV ( Electric Vehicle)",
          "n": 8,
          "kind": "4W",
-         "base": 4924,
-         "perKm": 3715
+         "min": 8000,
+         "base": 4178,
+         "perKm": 3836
         },
         {
          "service": "Premium Executive",
          "full": "Premium Car Executive",
          "n": 8,
          "kind": "4W",
-         "base": 24912,
-         "perKm": 13828
+         "min": 34800,
+         "base": 23090,
+         "perKm": 14123
         }
        ],
        "TADA": [
@@ -4241,56 +4283,63 @@
          "full": "Tuk Tuk",
          "n": 8,
          "kind": "3W",
-         "base": 1903,
-         "perKm": 1088
-        },
-        {
-         "service": "TukTuk Large",
-         "full": "TukTuk Large",
-         "n": 8,
-         "kind": "3W",
-         "base": 1943,
-         "perKm": 1198
+         "min": 2800,
+         "base": 1687,
+         "perKm": 1123
         },
         {
          "service": "ONiON e-tuktuk",
          "full": "ONiON T1 (E-tuktuk)",
          "n": 8,
          "kind": "3W",
-         "base": 1983,
-         "perKm": 986
+         "min": 2800,
+         "base": 1784,
+         "perKm": 1018
+        },
+        {
+         "service": "TukTuk Large",
+         "full": "TukTuk Large",
+         "n": 8,
+         "kind": "3W",
+         "min": 2800,
+         "base": 1785,
+         "perKm": 1223
         },
         {
          "service": "Remorque",
          "full": "Remorque",
          "n": 8,
          "kind": "3W",
-         "base": 2822,
-         "perKm": 1321
-        },
-        {
-         "service": "EV Car",
-         "full": "EV Car",
-         "n": 8,
-         "kind": "4W",
-         "base": 3035,
-         "perKm": 1980
+         "min": 3500,
+         "base": 2812,
+         "perKm": 1323
         },
         {
          "service": "Car",
          "full": "Car",
          "n": 8,
          "kind": "4W",
-         "base": 3134,
-         "perKm": 2167
+         "min": 4800,
+         "base": 2777,
+         "perKm": 2225
         },
         {
          "service": "SUV",
          "full": "SUV",
          "n": 8,
          "kind": "4W",
-         "base": 3323,
-         "perKm": 2187
+         "min": 5300,
+         "base": 2782,
+         "perKm": 2275
+        },
+        {
+         "service": "EV Car",
+         "full": "EV Car",
+         "n": 8,
+         "kind": "4W",
+         "min": 4400,
+         "base": 2806,
+         "perKm": 2017
         }
        ],
        "WOWNOW": [
@@ -4299,8 +4348,9 @@
          "full": "Tuktuk",
          "n": 8,
          "kind": "3W",
-         "base": 2043,
-         "perKm": 1061
+         "min": 3000,
+         "base": 1782,
+         "perKm": 1103
         }
        ],
        "Limi": []
@@ -4550,36 +4600,40 @@
       "lists": {
        "PassApp": [
         {
-         "service": "Rormork",
-         "full": "Rormork",
-         "n": 4,
-         "kind": "3W",
-         "base": 2138,
-         "perKm": 1439
-        },
-        {
          "service": "Rickshaw",
          "full": "Rickshaw",
          "n": 4,
          "kind": "3W",
-         "base": 2259,
-         "perKm": 1110
+         "min": 2800,
+         "base": 2300,
+         "perKm": 1100
+        },
+        {
+         "service": "Rormork",
+         "full": "Rormork",
+         "n": 4,
+         "kind": "3W",
+         "min": 2800,
+         "base": 2300,
+         "perKm": 1400
         },
         {
          "service": "Standard",
          "full": "Standard",
          "n": 4,
          "kind": "4W",
-         "base": 3332,
-         "perKm": 2276
+         "min": 4800,
+         "base": 2400,
+         "perKm": 2500
         },
         {
          "service": "XL",
          "full": "Standard XL",
          "n": 4,
          "kind": "4W",
-         "base": 5531,
-         "perKm": 3215
+         "min": 7600,
+         "base": 4229,
+         "perKm": 3529
         }
        ],
        "Grab": [
@@ -4588,32 +4642,36 @@
          "full": "Tuk Tuk",
          "n": 4,
          "kind": "3W",
-         "base": 2392,
-         "perKm": 1116
+         "min": 3000,
+         "base": 2250,
+         "perKm": 1150
         },
         {
          "service": "Tuk Tuk more space",
          "full": "Tuk Tuk more space",
          "n": 4,
          "kind": "3W",
-         "base": 2798,
-         "perKm": 1279
-        },
-        {
-         "service": "Standard 6-seat",
-         "full": "Standard Car 6 seater",
-         "n": 4,
-         "kind": "4W",
-         "base": 3259,
-         "perKm": 4979
+         "min": 3500,
+         "base": 2621,
+         "perKm": 1321
         },
         {
          "service": "Standard 4-seat",
          "full": "Standard Car 4 seater",
          "n": 4,
          "kind": "4W",
-         "base": 3545,
-         "perKm": 2863
+         "min": 5000,
+         "base": 3479,
+         "perKm": 2879
+        },
+        {
+         "service": "Standard 6-seat",
+         "full": "Standard Car 6 seater",
+         "n": 4,
+         "kind": "4W",
+         "min": 5000,
+         "base": 5371,
+         "perKm": 4471
         }
        ],
        "TADA": [],
@@ -4947,40 +5005,45 @@
          "full": "Rickshaw",
          "n": 4,
          "kind": "3W",
-         "base": 2253,
-         "perKm": 1147
-        },
-        {
-         "service": "Standard",
-         "full": "Standard",
-         "n": 4,
-         "kind": "4W",
-         "base": 3565,
-         "perKm": 1943
+         "min": 2800,
+         "base": 2329,
+         "perKm": 1129
         },
         {
          "service": "Comfort",
          "full": "Comfort",
          "n": 4,
          "kind": "4W",
-         "base": 3662,
-         "perKm": 2631
+         "min": 5300,
+         "base": 2750,
+         "perKm": 2850
+        },
+        {
+         "service": "Standard",
+         "full": "Standard",
+         "n": 4,
+         "kind": "4W",
+         "min": 4800,
+         "base": 2821,
+         "perKm": 2121
         },
         {
          "service": "SUV",
          "full": "SUV",
          "n": 4,
          "kind": "4W",
-         "base": 4173,
-         "perKm": 2296
+         "min": 5800,
+         "base": 2821,
+         "perKm": 2621
         },
         {
          "service": "XL",
          "full": "Standard XL",
          "n": 4,
          "kind": "4W",
-         "base": 5301,
-         "perKm": 3261
+         "min": 7600,
+         "base": 3414,
+         "perKm": 3714
         }
        ],
        "Grab": [
@@ -4989,32 +5052,36 @@
          "full": "Tuk Tuk",
          "n": 4,
          "kind": "3W",
-         "base": 2301,
-         "perKm": 1130
+         "min": 3000,
+         "base": 1921,
+         "perKm": 1221
         },
         {
          "service": "Tuk Tuk more space",
          "full": "Tuk Tuk more space",
          "n": 4,
          "kind": "3W",
-         "base": 2683,
-         "perKm": 1302
+         "min": 3500,
+         "base": 2214,
+         "perKm": 1414
         },
         {
          "service": "Standard 4-seat",
          "full": "Standard Car 4 seater",
          "n": 4,
          "kind": "4W",
-         "base": 3062,
-         "perKm": 1631
+         "min": 4000,
+         "base": 2714,
+         "perKm": 1714
         },
         {
          "service": "Premium 4-seat",
          "full": "Premium Car 4 Seater",
          "n": 4,
          "kind": "4W",
-         "base": 5056,
-         "perKm": 2598
+         "min": 6600,
+         "base": 4364,
+         "perKm": 2764
         }
        ],
        "TADA": [],
@@ -5025,16 +5092,18 @@
          "full": "Tuktuk",
          "n": 4,
          "kind": "3W",
-         "base": 2278,
-         "perKm": 999
+         "min": 2800,
+         "base": 2214,
+         "perKm": 1014
         },
         {
          "service": "Standard",
          "full": "Standard",
          "n": 4,
          "kind": "4W",
-         "base": 3404,
-         "perKm": 2112
+         "min": 4800,
+         "base": 2443,
+         "perKm": 2343
         }
        ]
       }
@@ -5274,40 +5343,45 @@
          "full": "Rickshaw",
          "n": 4,
          "kind": "3W",
-         "base": 2294,
-         "perKm": 1037
+         "min": 2800,
+         "base": 2329,
+         "perKm": 1029
         },
         {
          "service": "Rormork",
          "full": "Rormork",
          "n": 4,
          "kind": "3W",
-         "base": 3009,
-         "perKm": 1545
-        },
-        {
-         "service": "Standard",
-         "full": "Standard",
-         "n": 4,
-         "kind": "4W",
-         "base": 3617,
-         "perKm": 1898
-        },
-        {
-         "service": "Comfort",
-         "full": "Comfort",
-         "n": 4,
-         "kind": "4W",
-         "base": 3713,
-         "perKm": 2587
+         "min": 3800,
+         "base": 2957,
+         "perKm": 1557
         },
         {
          "service": "SUV",
          "full": "SUV",
          "n": 4,
          "kind": "4W",
-         "base": 4199,
-         "perKm": 2270
+         "min": 5800,
+         "base": 2886,
+         "perKm": 2586
+        },
+        {
+         "service": "Comfort",
+         "full": "Comfort",
+         "n": 4,
+         "kind": "4W",
+         "min": 5300,
+         "base": 2886,
+         "perKm": 2786
+        },
+        {
+         "service": "Standard",
+         "full": "Standard",
+         "n": 4,
+         "kind": "4W",
+         "min": 4800,
+         "base": 2957,
+         "perKm": 2057
         }
        ],
        "Grab": [
@@ -5316,24 +5390,27 @@
          "full": "Tuk Tuk",
          "n": 4,
          "kind": "3W",
-         "base": 2339,
-         "perKm": 1030
+         "min": 3000,
+         "base": 1929,
+         "perKm": 1129
         },
         {
          "service": "Tuk Tuk more space",
          "full": "Tuk Tuk more space",
          "n": 4,
          "kind": "3W",
-         "base": 2772,
-         "perKm": 1166
+         "min": 3500,
+         "base": 2364,
+         "perKm": 1264
         },
         {
          "service": "Standard 4-seat",
          "full": "Standard Car 4 seater",
          "n": 3,
          "kind": "4W",
-         "base": 3719,
-         "perKm": 1730
+         "min": 4800,
+         "base": 2800,
+         "perKm": 2000
         }
        ],
        "TADA": [],
@@ -5471,16 +5548,18 @@
          "full": "Rickshaw",
          "n": 4,
          "kind": "3W",
-         "base": 2291,
-         "perKm": 1055
+         "min": 2800,
+         "base": 2343,
+         "perKm": 1043
         },
         {
          "service": "Rormork",
          "full": "Rormork",
          "n": 4,
          "kind": "3W",
-         "base": 3059,
-         "perKm": 1379
+         "min": 3800,
+         "base": 2914,
+         "perKm": 1414
         }
        ],
        "Grab": [
@@ -5489,16 +5568,18 @@
          "full": "Tuk Tuk",
          "n": 4,
          "kind": "3W",
-         "base": 2314,
-         "perKm": 1047
+         "min": 3000,
+         "base": 1857,
+         "perKm": 1157
         },
         {
          "service": "Tuk Tuk more space",
          "full": "Tuk Tuk more space",
          "n": 4,
          "kind": "3W",
-         "base": 2704,
-         "perKm": 1184
+         "min": 3480,
+         "base": 2185,
+         "perKm": 1309
         }
        ],
        "TADA": [],
@@ -5632,20 +5713,22 @@
       "lists": {
        "PassApp": [
         {
-         "service": "Rickshaw",
-         "full": "Rickshaw",
-         "n": 4,
-         "kind": "3W",
-         "base": 2210,
-         "perKm": 1005
-        },
-        {
          "service": "Rormork",
          "full": "Rormork",
          "n": 4,
          "kind": "3W",
-         "base": 2860,
-         "perKm": 1240
+         "min": 3800,
+         "base": 1957,
+         "perKm": 1457
+        },
+        {
+         "service": "Rickshaw",
+         "full": "Rickshaw",
+         "n": 4,
+         "kind": "3W",
+         "min": 2800,
+         "base": 1964,
+         "perKm": 1064
         }
        ],
        "Grab": [
@@ -5654,16 +5737,18 @@
          "full": "Tuk Tuk",
          "n": 4,
          "kind": "3W",
-         "base": 3355,
-         "perKm": 937
+         "min": 4000,
+         "base": 2857,
+         "perKm": 1057
         },
         {
          "service": "Tuk Tuk more space",
          "full": "Tuk Tuk more space",
          "n": 4,
          "kind": "3W",
-         "base": 3969,
-         "perKm": 1054
+         "min": 4700,
+         "base": 3393,
+         "perKm": 1193
         }
        ],
        "TADA": [],
@@ -5773,8 +5858,9 @@
          "full": "Rickshaw",
          "n": 4,
          "kind": "3W",
-         "base": 3118,
-         "perKm": 1889
+         "min": 4500,
+         "base": 1886,
+         "perKm": 2186
         }
        ],
        "Grab": [
@@ -5783,16 +5869,18 @@
          "full": "Tuk Tuk",
          "n": 4,
          "kind": "3W",
-         "base": 3482,
-         "perKm": 3511
+         "min": 6000,
+         "base": 1329,
+         "perKm": 4029
         },
         {
          "service": "Tuk Tuk more space",
          "full": "Tuk Tuk more space",
          "n": 4,
          "kind": "3W",
-         "base": 4062,
-         "perKm": 4031
+         "min": 7000,
+         "base": 1457,
+         "perKm": 4657
         }
        ],
        "TADA": [],

@@ -127,8 +127,8 @@ FROM_COMBINED = {"PassApp": "PassApp", "TADA": "TADA"}
 ORDER = {"PassApp": ["Rickshaw", "Rormork", "Economy", "Standard", "Comfort", "Standard XL", "SUV", "Premium"],
          "TADA": ["Tuk Tuk", "TukTuk Large", "ONiON T1 (E-tuktuk)", "Remorque", "Car", "EV Car", "SUV"]}
 BIKES = {"TADA Bike", "Standard Bike"}
-# Kevin, 8 Dec: assume every quote includes a 200 riel platform fee. Fare = Base + Per km x km + fee,
-# so the base shown on the Fare tab is the fitted 0-km price minus this. The calculator still uses
+# Kevin, 8 Dec: fare = max(minimum fare, base + per km x km) + platform fee, fee assumed 200 riel for
+# every operator. Minimum = the under-1 km quote minus the fee; base = the line's 0-km price minus the fee. The calculator still uses
 # the full fitted price (fee included), so its totals do not change.
 PLATFORM_FEE = 200
 SHORT = {"Standard Car 4 seater": "Standard 4-seat", "Standard Car 6 seater": "Standard 6-seat",
@@ -190,10 +190,14 @@ def fare_rates():
             items = []
             for sv in sorted(u["service"].unique(), key=lambda x: order.index(x) if x in order else 99):
                 t = u[u["service"] == sv]
-                if t["km"].nunique() >= 2:
-                    ft = _fit(t, "km", "fare")
+                # Kevin's model: fare = max(minimum, base + per km x km) + platform fee.
+                # Routes under 1 km sit on the minimum, so the line is fitted on 1 km and longer only.
+                short, long = t[t["km"] < 1], t[t["km"] >= 1]
+                if long["km"].nunique() >= 2:
+                    ft = _fit(long, "km", "fare")
                     items.append({"service": SHORT.get(sv, sv), "full": sv, "n": int(len(t)),
                                   "kind": "3W" if sv in THREE_W else "4W",
+                                  "min": int(short["fare"].min()) - PLATFORM_FEE if len(short) else None,
                                   "base": ft["base"] - PLATFORM_FEE, "perKm": ft["perKm"]})
             # tuk-tuks first, then cars; cheapest first inside each (by base, or per km where no base)
             short_ok = g["km"].min() <= 1

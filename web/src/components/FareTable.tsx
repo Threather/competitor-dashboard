@@ -29,8 +29,8 @@ export function FareTable({ data }: { data: DashboardData }) {
         )}
       </div>
       <p className="mt-4 text-[13px] text-muted-foreground">
-        Base fare and riel per km, {f.date} · {block.routes} routes, {block.km[0]}–{block.km[1]} km · before discount · base excludes an assumed {f.fee} riel platform fee
-        {!block.baseOk && " · per km only, no short routes to measure a base fare"}
+        Minimum fare, base fare and riel per km, {f.date} · {block.routes} routes, {block.km[0]}–{block.km[1]} km · before discount · all exclude an assumed {f.fee} riel platform fee
+        {!block.baseOk && " · per km only, no routes under 1 km to measure minimum or base"}
       </p>
       {block && <Block b={block} cols={f.operators} ops={ops} />}
       {block && <Method key={block.code} b={block} date={f.date} fee={f.fee} all={f.sections.flatMap((x) => x.blocks)} />}
@@ -46,7 +46,7 @@ function Block({ b, cols, ops }: {
   return (
     <div className="mt-5">
       <div className="overflow-x-auto">
-        <div className="inline-grid divide-x border-y" style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(230px, 280px))` }}>
+        <div className="inline-grid divide-x border-y" style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(310px, 340px))` }}>
           {shown.map((o) => (
             <div key={o} className="px-4 pt-3 pb-4">
               <div className="mb-2 flex items-center gap-2 text-sm font-medium">
@@ -69,17 +69,19 @@ function List({ items, baseOk }: { items: FareCell[]; baseOk: boolean }) {
       <thead>
         <tr className="text-[11px] text-muted-foreground">
           <th className="pb-1 text-left font-normal" />
-          {baseOk && <th className="pb-1 text-right font-normal">Base</th>}
+          {baseOk && <th className="pb-1 text-right font-normal">Min</th>}
+          {baseOk && <th className="pb-1 pl-3 text-right font-normal">Base</th>}
           <th className="pb-1 pl-3 text-right font-normal">/km</th>
         </tr>
       </thead>
       {groups.map((g) => (
         <tbody key={g.k}>
-          <tr><td colSpan={3} className="pt-2 pb-0.5 text-[11px] text-muted-foreground">{g.k === "3W" ? "Tuk-tuk" : "Car"}</td></tr>
+          <tr><td colSpan={4} className="pt-2 pb-0.5 text-[11px] text-muted-foreground">{g.k === "3W" ? "Tuk-tuk" : "Car"}</td></tr>
           {g.rows.map((c) => (
             <tr key={c.full}>
               <td className="py-1 pr-2 whitespace-nowrap" title={c.full}>{c.service}</td>
-              {baseOk && <td className="py-1 text-right tabular-nums">{n(c.base)}</td>}
+              {baseOk && <td className="py-1 text-right tabular-nums">{c.min != null ? n(c.min) : "–"}</td>}
+              {baseOk && <td className="py-1 pl-3 text-right tabular-nums">{n(c.base)}</td>}
               <td className="py-1 pl-3 text-right tabular-nums text-muted-foreground">{n(c.perKm)}</td>
             </tr>
           ))}
@@ -116,7 +118,9 @@ function Method({ b, date, fee, all }: { b: FareBlock; date: string; fee: number
   const pairs = useMemo(() => Object.entries(b.lists).flatMap(([o, items]) => items.map((i) => `${o}|${i.service}`)), [b])
   const [pick, setPick] = useState(pairs[0] ?? "")
   const [op, service] = pick.split("|")
-  const r = fit(b.quotes.filter((q) => q.op === op && q.service === service))
+  const mine = b.quotes.filter((q) => q.op === op && q.service === service)
+  const r = fit(mine.filter((q) => q.km >= 1))
+  const under = mine.filter((q) => q.km < 1).sort((x, y) => x.fare - y.fare)[0]
   const d = (x: number, p = 0) => x.toLocaleString("en-US", { maximumFractionDigits: p, minimumFractionDigits: p })
   const head = ["Date", "Location", "Route", "km", "Operator", "Vehicle", "Quoted fare (riel)"]
   const rows = (bs: FareBlock[]) => bs.flatMap((x) => x.quotes.map((q) => [date, x.name, q.route, q.km, q.op, q.service, q.fare]))
@@ -124,17 +128,19 @@ function Method({ b, date, fee, all }: { b: FareBlock; date: string; fee: number
 
   return (
     <div className="mt-12 max-w-3xl text-sm">
-      <h3 className="text-sm font-medium">How base fare and per km are worked out</h3>
+      <h3 className="text-sm font-medium">How minimum fare, base fare and per km are worked out</h3>
       <p className="mt-2 text-muted-foreground leading-relaxed">
-        For each vehicle we take the fares quoted on today's routes, before discount. Where two routes are the same
-        distance, the cheaper quote is used. We then draw the straight line that sits closest to those points
-        (least squares). How much the line rises for each km is the <b className="font-medium text-foreground">rate per km</b>.
-        Where it starts at 0 km is the base fare plus the platform fee. We don't know each app's fee, so we assume
-        {" "}{fee} riel for every operator and take it off to get the <b className="font-medium text-foreground">base fare</b>.
+        Each app charges the larger of a <b className="font-medium text-foreground">minimum fare</b> and
+        {" "}<b className="font-medium text-foreground">base fare + rate per km × distance</b>, plus a platform fee. We don't
+        know each app's fee, so we assume {fee} riel for every operator. Trips under 1 km only ever pay the minimum,
+        so the minimum is today's under-1 km quote less the fee. For base and per km we take the quotes on routes of
+        1 km and more (the cheaper one where two routes are the same distance) and draw the straight line closest to
+        them (least squares): its slope is the rate per km, and where it starts at 0 km, less the fee, is the base.
       </p>
       <div className="mt-3 rounded-lg border px-4 py-3 font-mono text-[13px] leading-7">
-        Fare = Base + Per km × Distance + Platform fee ({fee}, assumed)<br />
-        Per km = Σ (km − average km) × (fare − average fare) ÷ Σ (km − average km)²<br />
+        Fare = larger of (Minimum, Base + Per km × Distance) + Platform fee ({fee}, assumed)<br />
+        Minimum = quote under 1 km − {fee}<br />
+        Per km = Σ (km − average km) × (fare − average fare) ÷ Σ (km − average km)²   (routes ≥ 1 km)<br />
         Base = average fare − Per km × average km − {fee}
       </div>
 
@@ -177,6 +183,7 @@ function Method({ b, date, fee, all }: { b: FareBlock; date: string; fee: number
             </tbody>
           </table>
           <p className="mt-3 leading-7">
+            {under && <>Minimum = {d(under.fare)} (quote at {under.km} km) − {fee} = <b className="font-medium">{d(under.fare - fee)}</b> riel<br /></>}
             Per km = {d(r.sxy, 1)} ÷ {d(r.sxx, 2)} = <b className="font-medium">{d(r.perKm)}</b> riel<br />
             Base = {d(r.my, 1)} − {d(r.perKm, 2)} × {d(r.mx, 2)} − {fee} = <b className="font-medium">{d(r.base - fee)}</b> riel
             {!b.baseOk && <span className="text-muted-foreground"> (not shown above: these routes start at {b.km[0]} km)</span>}
@@ -190,7 +197,7 @@ function Method({ b, date, fee, all }: { b: FareBlock; date: string; fee: number
         <button onClick={() => download(file("all"), csv([head, ...rows(all)]))}
           className="h-8 rounded-md border px-3 text-[13px] hover:bg-muted">Download all locations (CSV)</button>
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">Every quote collected {date}, one row each. In Excel, =SLOPE(fares, km) gives the per km and =INTERCEPT(fares, km) the base.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Every quote collected {date}, one row each. In Excel, on the routes of 1 km and more, =SLOPE(fares, km) gives the per km and =INTERCEPT(fares, km) − {fee} the base.</p>
     </div>
   )
 }

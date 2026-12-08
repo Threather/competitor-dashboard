@@ -58,6 +58,7 @@ export interface FareCell {
   service: string
   full: string
   kind: "3W" | "4W"
+  min: number | null
   n: number
   base: number
   perKm: number
