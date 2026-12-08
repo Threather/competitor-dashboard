@@ -31,40 +31,56 @@ LINKS = Path(__file__).parent / "partner_places_to_locate.xlsx"   # Kevin pastes
 CACHE = Path(__file__).parent / "data" / "place_coords.json"       # link -> [lat, lng], resolved once
 
 
-def _coords(link):
-    """Google Maps link -> [lat, lng]. Short links (maps.app.goo.gl) are followed once, then cached."""
-    import json, urllib.request
+def _resolve(link):
+    """Google Maps link -> {"ll": [lat, lng], "name": Google's place name}. Followed once, then cached."""
+    import json, urllib.parse, urllib.request
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
-    if link in cache:
+    if isinstance(cache.get(link), dict):
         return cache[link]
-    url = link
-    if "goo.gl" in link or "g.co" in link:
-        try:
-            url = urllib.request.urlopen(urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).geturl()
-        except Exception:
-            return None
+    try:
+        url = urllib.request.urlopen(urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).geturl()
+    except Exception:
+        url = link
     m = (re.search(r"!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)", url) or re.search(r"@(-?\d+\.\d+),(-?\d+\.\d+)", url)
          or re.search(r"[?&](?:q|query|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)", url))
     if not m:
         return None
-    cache[link] = [round(float(m[1]), 6), round(float(m[2]), 6)]
-    CACHE.write_text(json.dumps(cache, indent=1), encoding="utf-8")
+    n = re.search(r"/place/([^/]+)", url)
+    cache[link] = {"ll": [round(float(m[1]), 6), round(float(m[2]), 6)],
+                   "name": urllib.parse.unquote_plus(n[1]) if n else None}
+    CACHE.write_text(json.dumps(cache, indent=1, ensure_ascii=False), encoding="utf-8")
     return cache[link]
 
 
 def _load_links():
-    """Add every row of partner_places_to_locate.xlsx that has a link to PLACES."""
+    """Add every row of partner_places_to_locate.xlsx that has a link to PLACES.
+    Rows with no name (the emart24 stores Kevin added under the emart24 row) take Google's name
+    and the group of the last named row above them."""
     if not LINKS.exists():
         return
     import openpyxl
-    for row in openpyxl.load_workbook(LINKS, read_only=True).active.iter_rows(min_row=2, values_only=True):
-        name, promo, link = row[1], row[2] or "", row[3]
-        if name and link and str(link).startswith("http"):
-            ll = _coords(str(link).strip())
-            if ll:
-                PLACES[name] = dict(ll=ll, kind="partner")
+    tmp = Path(tempfile.gettempdir()) / "partner_places_copy.xlsx"
+    try:
+        shutil.copyfile(LINKS, tmp)
+    except PermissionError:                # open in Excel
+        subprocess.run(["powershell", "-NoProfile", "-Command",
+                        f"Copy-Item -LiteralPath '{LINKS}' -Destination '{tmp}' -Force"], check=True)
+    group = "partner"
+    for row in openpyxl.load_workbook(tmp, read_only=True).active.iter_rows(min_row=2, values_only=True):
+        name, promo, link = (list(row) + [None] * 4)[1:4]
+        if name:
+            group = "emart24" if "emart" in f"{name} {promo}".lower() else "partner"
+        if not (link and str(link).strip().startswith("http")):
+            continue
+        r = _resolve(str(link).strip())
+        if not r:
+            continue
+        label = r["name"] if (group == "emart24" or not name) else name
+        lat = r["ll"][0]
+        PLACES[label] = dict(ll=r["ll"], kind=group, province=lat < 11.3 or lat > 11.8)
 
 
+GROUPS = {"emart24 stores": "emart24"}   # SCOPE place -> every pin of that kind
 PROVINCES = {"Siem Reap": [13.3633, 103.8564], "Sihanoukville": [10.627, 103.522]}
 DAYS = {"mon": 1, "tue": 2, "wed": 3, "thu": 4, "fri": 5, "sat": 6, "sun": 0}
 
@@ -148,10 +164,15 @@ def build(promos, today, draws, paid, fmt_date):
         where = None
         if p["scope"] == "destination":
             if p["partners"]:
-                where = "partner"
+                where = "kind:partner"
                 for n in p["partners"].split("; "):
                     if n in PLACES:
                         pins.setdefault(n, []).append(f"{op} {p['title']} · {txt}")
+            elif (p["place"] or "") in GROUPS:
+                where = "kind:" + GROUPS[p["place"]]
+                for n, v in PLACES.items():
+                    if v.get("kind") == GROUPS[p["place"]]:
+                        pins.setdefault(n, []).append(f"{op} {key} · {txt}")
             elif (p["place"] or "") in PLACES:
                 where = p["place"]
                 pins.setdefault(where, []).append(f"{op} {key} · {txt}")

@@ -1,6 +1,6 @@
 {
- "build": "20261208100608",
- "updated": "8 Dec 2026, 10:06 am",
+ "build": "20261208133801",
+ "updated": "8 Dec 2026, 1:38 pm",
  "latestPost": "8 Dec",
  "running": 22,
  "strip": {
@@ -1600,7 +1600,7 @@
     "flat": null,
     "days": null,
     "newOnly": false,
-    "where": "partner",
+    "where": "kind:partner",
     "uses": "2 uses",
     "ends": "4 Jan 2027"
    },
@@ -1701,6 +1701,22 @@
     "ends": "31 Dec"
    },
    {
+    "op": "PassApp",
+    "code": "EMART24",
+    "tiers": [
+     "3W",
+     "4W"
+    ],
+    "pct": 50.0,
+    "cap": 2000,
+    "flat": null,
+    "days": null,
+    "newOnly": false,
+    "where": "kind:emart24",
+    "uses": "2 uses",
+    "ends": "11 Dec"
+   },
+   {
     "op": "TADA",
     "code": "DDDANCHOR",
     "tiers": [
@@ -1736,10 +1752,475 @@
   ],
   "places": [
    {
+    "name": "7 Days Premium Hotel Phnom Penh",
+    "ll": [
+     11.553556,
+     104.91364
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Anina Office and Serviced Apartment",
+    "ll": [
+     11.537915,
+     104.91024
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Astro Club",
+    "ll": [
+     11.581368,
+     104.909442
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Block 21 by VNL",
+    "ll": [
+     11.53377,
+     104.91639
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "BongKe Cafe & Pub",
+    "ll": [
+     11.575529,
+     104.881181
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Borey Garnet",
+    "ll": [
+     11.562169,
+     104.820836
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Borey Heng Heang City",
+    "ll": [
+     11.650351,
+     104.914196
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Concord Party KTV",
+    "ll": [
+     11.568904,
+     104.90634
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Era Badminton Club",
+    "ll": [
+     11.595281,
+     104.900411
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Go Gym Cambodia",
+    "ll": [
+     11.582714,
+     104.892837
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Grand Phnom Penh Golf Club",
+    "ll": [
+     11.626354,
+     104.864032
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Grand Residence",
+    "ll": [
+     11.573419,
+     104.893084
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Hanuman Fitness",
+    "ll": [
+     11.569134,
+     104.873123
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
     "name": "JD Polman Hotel & Residence",
     "ll": [
      11.5991,
      104.8631
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Jumpzilla",
+    "ll": [
+     11.525518,
+     104.945043
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Keang You Boutique Hotel",
+    "ll": [
+     11.560981,
+     104.857149
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Khema International Hospital",
+    "ll": [
+     11.580676,
+     104.901873
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Monivong Clover Hotel",
+    "ll": [
+     11.561565,
+     104.919551
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Morodok Khmer Apartment",
+    "ll": [
+     11.573519,
+     104.889076
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "My Gym Fitness",
+    "ll": [
+     11.569194,
+     104.903159
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Nimith Hotel & Restaurant",
+    "ll": [
+     11.530772,
+     104.846501
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Norkor Thom Apartment",
+    "ll": [
+     11.537786,
+     104.91793
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "One Fitness",
+    "ll": [
+     11.535669,
+     104.913398
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Prasethapheap Hospital",
+    "ll": [
+     11.548445,
+     104.907764
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Relax Gym",
+    "ll": [
+     10.617417,
+     103.524036
+    ],
+    "kind": "partner",
+    "province": true,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Riverbeach Residential Building",
+    "ll": [
+     11.583181,
+     104.920707
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Rokha Spa",
+    "ll": [
+     11.552776,
+     104.925725
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Royal Phnom Penh Golf Club",
+    "ll": [
+     11.57199,
+     104.7936
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "SNV Badminton",
+    "ll": [
+     11.527495,
+     104.824252
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Sai & Su Hotel",
+    "ll": [
+     11.541068,
+     104.917547
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Savage",
+    "ll": [
+     11.552198,
+     104.924734
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Smile Boutique Hotel By EHM",
+    "ll": [
+     11.58371,
+     104.917469
     ],
     "kind": "partner",
     "province": false,
@@ -1766,6 +2247,66 @@
     ]
    },
    {
+    "name": "Svay Tum",
+    "ll": [
+     11.580436,
+     104.893594
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "The Giving Tree International School",
+    "ll": [
+     11.546254,
+     104.922682
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "The Slay",
+    "ll": [
+     11.539447,
+     104.917799
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Vachana Dental Clinic",
+    "ll": [
+     11.552313,
+     104.879317
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
     "name": "Vue Aston",
     "ll": [
      11.5463,
@@ -1778,6 +2319,246 @@
     ],
     "lines": [
      "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Woodland International Primary Campus",
+    "ll": [
+     11.579613,
+     104.901055
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "Woodland International School",
+    "ll": [
+     11.579613,
+     104.901055
+    ],
+    "kind": "partner",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp Partner locations · 50% off, max 3,000"
+    ]
+   },
+   {
+    "name": "emart24 Kampuchea Krom",
+    "ll": [
+     11.568687,
+     104.915937
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "emart24 CAMKO",
+    "ll": [
+     11.592993,
+     104.895782
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "emart24 Toul Sangke",
+    "ll": [
+     11.589947,
+     104.91181
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "emart24 BKK",
+    "ll": [
+     11.551424,
+     104.925128
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "emart24 Sokha Riverside",
+    "ll": [
+     11.579157,
+     104.930851
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "emart24 Sothearos",
+    "ll": [
+     11.555014,
+     104.933288
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "emart24 Toul Sleng",
+    "ll": [
+     11.547765,
+     104.917264
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "emart24 Hanoi Blvd",
+    "ll": [
+     11.578179,
+     104.870102
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "emart24 Norea Riverside",
+    "ll": [
+     11.54905,
+     104.953895
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "emart24 CONNEXION",
+    "ll": [
+     11.552622,
+     104.942583
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "EMART-Cambodia",
+    "ll": [
+     11.50467,
+     104.875191
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "emart24 Coconut Park | Koh Norea",
+    "ll": [
+     11.547297,
+     104.957444
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "Emart24 Chak Angre",
+    "ll": [
+     11.503717,
+     104.939814
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
+    ]
+   },
+   {
+    "name": "E-Mart (ម៉ាតក្បែរផ្ទះរបស់លោកអ្នក)",
+    "ll": [
+     11.656163,
+     104.766409
+    ],
+    "kind": "emart24",
+    "province": false,
+    "ops": [
+     "PassApp"
+    ],
+    "lines": [
+     "PassApp EMART24 · 50% off, max 2,000"
     ]
    },
    {
@@ -1828,47 +2609,8 @@
     ]
    }
   ],
-  "unmapped": [
-   "7 Days Premium Hotel Phnom Penh",
-   "Anina Office and Serviced Apartment",
-   "Astro Club",
-   "Block 21 by VNL",
-   "BongKe Cafe & Pub",
-   "Borey Garnet",
-   "Borey Heng Heang City",
-   "Concord Party KTV",
-   "Era Badminton Club",
-   "Go Gym Cambodia",
-   "Grand Phnom Penh Golf Club",
-   "Grand Residence",
-   "Hanuman Fitness",
-   "Jumpzilla",
-   "Keang You Boutique Hotel",
-   "Khema International Hospital",
-   "Monivong Clover Hotel",
-   "Morodok Khmer Apartment",
-   "My Gym Fitness",
-   "Nimith Hotel & Restaurant",
-   "Norkor Thom Apartment",
-   "One Fitness",
-   "Prasethapheap Hospital",
-   "Relax Gym",
-   "Riverbeach Residential Building",
-   "Rokha Spa",
-   "Royal Phnom Penh Golf Club",
-   "SNV Badminton",
-   "Sai & Su Hotel",
-   "Savage",
-   "Smile Boutique Hotel By EHM",
-   "Svay Tum",
-   "The Giving Tree International School",
-   "The Slay",
-   "Vachana Dental Clinic",
-   "Woodland International Primary Campus",
-   "Woodland International School"
-  ],
+  "unmapped": [],
   "unplaced": [
-   "emart24 stores (PassApp EMART24)",
    "ABA Bank branches (PassApp PASSAPPABA)"
   ]
  },

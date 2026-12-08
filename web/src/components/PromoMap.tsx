@@ -53,7 +53,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
     const place = m.places.find((p) => p.name === dest)
     const ok = (r: MapRule) =>
       r.tiers.includes(tier) && (!r.newOnly || isNew) && (!r.days || r.days.includes(day)) &&
-      (!r.where || (place != null && (r.where === "partner" ? place.kind === "partner" : r.where === place.name)))
+      (!r.where || (place != null && (r.where.startsWith("kind:") ? place.kind === r.where.slice(5) : r.where === place.name)))
     return ["PassApp", "Grab", "TADA"].map((op) => {
       const f = m.fares[tier][op]
       if (!f) return { op, price: null as number | null, net: Infinity, best: null as null | (MapRule & { off: number }) }
