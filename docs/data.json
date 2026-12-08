@@ -1,6 +1,6 @@
 {
- "build": "20261208141555",
- "updated": "8 Dec 2026, 2:15 pm",
+ "build": "20261208142034",
+ "updated": "8 Dec 2026, 2:20 pm",
  "latestPost": "8 Dec",
  "running": 22,
  "strip": {
@@ -1543,6 +1543,2785 @@
  ],
  "today": "2026-12-08",
  "historyFrom": "2026-11-01",
+ "fare": {
+  "date": "8 Dec 2026",
+  "locations": [
+   {
+    "code": "PP",
+    "name": "Phnom Penh"
+   },
+   {
+    "code": "KTI",
+    "name": "Techo Airport"
+   },
+   {
+    "code": "SR",
+    "name": "Siem Reap"
+   },
+   {
+    "code": "SHV",
+    "name": "Sihanoukville"
+   },
+   {
+    "code": "KP",
+    "name": "Kampot"
+   },
+   {
+    "code": "BTB",
+    "name": "Battambang"
+   },
+   {
+    "code": "PPT",
+    "name": "Poipet"
+   },
+   {
+    "code": "BV",
+    "name": "Bavet"
+   }
+  ],
+  "tiers": [
+   "Tuk-tuk",
+   "Economy",
+   "Standard",
+   "Comfort",
+   "XL",
+   "Premium"
+  ],
+  "operators": [
+   "PassApp",
+   "Grab",
+   "TADA",
+   "WOWNOW",
+   "Limi"
+  ],
+  "rows": [
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.1",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Kn café angdoung",
+    "km": 0.5,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 3200,
+     "Grab": 3200,
+     "TADA": 3000,
+     "WOWNOW": 3200,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.2",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Aion Cambodia",
+    "km": 2.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 4400,
+     "Grab": 4400,
+     "TADA": 4200,
+     "WOWNOW": 4200,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "OTO2_OTO3",
+    "from": "Hor style hair cut",
+    "to": "koi the peng houth boeung snor",
+    "km": 3.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 5200,
+     "Grab": 5300,
+     "TADA": 5200,
+     "WOWNOW": 5200,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "ITI1_ITI3",
+    "from": "Chroy chongva west bank",
+    "to": "General department of texaxion",
+    "km": 3.5,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 5900,
+     "Grab": 5800,
+     "TADA": 5500,
+     "WOWNOW": 5800,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.3",
+    "from": "អមរា ស្ប៉ា",
+    "to": "jerkee cripsy",
+    "km": 4.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 6700,
+     "Grab": 6400,
+     "TADA": 6800,
+     "WOWNOW": 6400,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "OTO1_A1.1",
+    "from": "Royal Phnom Penh Hospital",
+    "to": "K cambodia",
+    "km": 4.4,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 7000,
+     "Grab": 8300,
+     "TADA": 6700,
+     "WOWNOW": 7000,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "ITI1_ITI2",
+    "from": "Chroy chongva west bank",
+    "to": "Ourk chantha door shop",
+    "km": 6.3,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 8800,
+     "Grab": 8700,
+     "TADA": 9000,
+     "WOWNOW": 8900,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_A1.1",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Line 3 bus stop",
+    "km": 10.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 13300,
+     "Grab": 13200,
+     "TADA": 13100,
+     "WOWNOW": 13000,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.1",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Kn café angdoung",
+    "km": 0.5,
+    "vt": "4W",
+    "tier": "Economy",
+    "tierKey": "Economy",
+    "service": {
+     "PassApp": "Economy",
+     "Grab": "SaveLuy Car",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 4300,
+     "Grab": 4200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.2",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Aion Cambodia",
+    "km": 2.0,
+    "vt": "4W",
+    "tier": "Economy",
+    "tierKey": "Economy",
+    "service": {
+     "PassApp": "Economy",
+     "Grab": "SaveLuy Car",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 6500,
+     "Grab": 5700,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "OTO2_OTO3",
+    "from": "Hor style hair cut",
+    "to": "koi the peng houth boeung snor",
+    "km": 3.0,
+    "vt": "4W",
+    "tier": "Economy",
+    "tierKey": "Economy",
+    "service": {
+     "PassApp": "Economy",
+     "Grab": "SaveLuy Car",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 7700,
+     "Grab": 7400,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "ITI1_ITI3",
+    "from": "Chroy chongva west bank",
+    "to": "General department of texaxion",
+    "km": 3.5,
+    "vt": "4W",
+    "tier": "Economy",
+    "tierKey": "Economy",
+    "service": {
+     "PassApp": "Economy",
+     "Grab": "SaveLuy Car",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 8900,
+     "Grab": 8300,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.3",
+    "from": "អមរា ស្ប៉ា",
+    "to": "jerkee cripsy",
+    "km": 4.0,
+    "vt": "4W",
+    "tier": "Economy",
+    "tierKey": "Economy",
+    "service": {
+     "PassApp": "Economy",
+     "Grab": "SaveLuy Car",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 10100,
+     "Grab": 9300,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "OTO1_A1.1",
+    "from": "Royal Phnom Penh Hospital",
+    "to": "K cambodia",
+    "km": 4.4,
+    "vt": "4W",
+    "tier": "Economy",
+    "tierKey": "Economy",
+    "service": {
+     "PassApp": "Economy",
+     "Grab": "SaveLuy Car",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 10700,
+     "Grab": 12200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "ITI1_ITI2",
+    "from": "Chroy chongva west bank",
+    "to": "Ourk chantha door shop",
+    "km": 6.3,
+    "vt": "4W",
+    "tier": "Economy",
+    "tierKey": "Economy",
+    "service": {
+     "PassApp": "Economy",
+     "Grab": "SaveLuy Car",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 13700,
+     "Grab": 13000,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_A1.1",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Line 3 bus stop",
+    "km": 10.0,
+    "vt": "4W",
+    "tier": "Economy",
+    "tierKey": "Economy",
+    "service": {
+     "PassApp": "Economy",
+     "Grab": "SaveLuy Car",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 20800,
+     "Grab": 20600,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.1",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Kn café angdoung",
+    "km": 0.5,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 5300,
+     "Grab": 5200,
+     "TADA": 5000,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.2",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Aion Cambodia",
+    "km": 2.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 7600,
+     "Grab": 7100,
+     "TADA": 7500,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "OTO2_OTO3",
+    "from": "Hor style hair cut",
+    "to": "koi the peng houth boeung snor",
+    "km": 3.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 9100,
+     "Grab": 9300,
+     "TADA": 9700,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "ITI1_ITI3",
+    "from": "Chroy chongva west bank",
+    "to": "General department of texaxion",
+    "km": 3.5,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 10600,
+     "Grab": 10300,
+     "TADA": 11100,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.3",
+    "from": "អមរា ស្ប៉ា",
+    "to": "jerkee cripsy",
+    "km": 4.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 12000,
+     "Grab": 11600,
+     "TADA": 12000,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "OTO1_A1.1",
+    "from": "Royal Phnom Penh Hospital",
+    "to": "K cambodia",
+    "km": 4.4,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 12700,
+     "Grab": 15300,
+     "TADA": 12600,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "ITI1_ITI2",
+    "from": "Chroy chongva west bank",
+    "to": "Ourk chantha door shop",
+    "km": 6.3,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 16400,
+     "Grab": 16200,
+     "TADA": 16200,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_A1.1",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Line 3 bus stop",
+    "km": 10.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 25100,
+     "Grab": 25700,
+     "TADA": 25600,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.1",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Kn café angdoung",
+    "km": 0.5,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 5800,
+     "Grab": 5500,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.2",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Aion Cambodia",
+    "km": 2.0,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 8400,
+     "Grab": 8500,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "OTO2_OTO3",
+    "from": "Hor style hair cut",
+    "to": "koi the peng houth boeung snor",
+    "km": 3.0,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 10100,
+     "Grab": 11100,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "ITI1_ITI3",
+    "from": "Chroy chongva west bank",
+    "to": "General department of texaxion",
+    "km": 3.5,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 11800,
+     "Grab": 12400,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.3",
+    "from": "អមរា ស្ប៉ា",
+    "to": "jerkee cripsy",
+    "km": 4.0,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 13400,
+     "Grab": 13900,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "OTO1_A1.1",
+    "from": "Royal Phnom Penh Hospital",
+    "to": "K cambodia",
+    "km": 4.4,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 14300,
+     "Grab": 18300,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "ITI1_ITI2",
+    "from": "Chroy chongva west bank",
+    "to": "Ourk chantha door shop",
+    "km": 6.3,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 18400,
+     "Grab": 19400,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_A1.1",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Line 3 bus stop",
+    "km": 10.0,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 28400,
+     "Grab": 30800,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.1",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Kn café angdoung",
+    "km": 0.5,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 7300,
+     "Grab": 7600,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.2",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Aion Cambodia",
+    "km": 2.0,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 10400,
+     "Grab": 10300,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "OTO2_OTO3",
+    "from": "Hor style hair cut",
+    "to": "koi the peng houth boeung snor",
+    "km": 3.0,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 12900,
+     "Grab": 13400,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "ITI1_ITI3",
+    "from": "Chroy chongva west bank",
+    "to": "General department of texaxion",
+    "km": 3.5,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 15200,
+     "Grab": 15000,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_ppl1.3",
+    "from": "អមរា ស្ប៉ា",
+    "to": "jerkee cripsy",
+    "km": 4.0,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 17500,
+     "Grab": 16800,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "OTO1_A1.1",
+    "from": "Royal Phnom Penh Hospital",
+    "to": "K cambodia",
+    "km": 4.4,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 18600,
+     "Grab": 22100,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "ITI1_ITI2",
+    "from": "Chroy chongva west bank",
+    "to": "Ourk chantha door shop",
+    "km": 6.3,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 24400,
+     "Grab": 23500,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PP",
+    "locName": "Phnom Penh",
+    "route": "A1_A1.1",
+    "from": "អមរា ស្ប៉ា",
+    "to": "Line 3 bus stop",
+    "km": 10.0,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 38400,
+     "Grab": 37200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B2",
+    "from": "KTI",
+    "to": "Aeon Mean Chey",
+    "km": 15.7,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 19500,
+     "Grab": 19800,
+     "TADA": 19100,
+     "WOWNOW": 19400,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B3",
+    "from": "KTI",
+    "to": "Mean Chey Avenue",
+    "km": 18.7,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 22800,
+     "Grab": 23000,
+     "TADA": 22300,
+     "WOWNOW": 22700,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B4",
+    "from": "KTI",
+    "to": "University of Law and Economic",
+    "km": 21.7,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 26200,
+     "Grab": 26700,
+     "TADA": 25700,
+     "WOWNOW": 26000,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B5",
+    "from": "KTI",
+    "to": "AP Plaza",
+    "km": 24.8,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 29500,
+     "Grab": 30300,
+     "TADA": 30100,
+     "WOWNOW": 29400,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B6",
+    "from": "KTI",
+    "to": "Tied Gun Monument",
+    "km": 27.3,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 32300,
+     "Grab": 33300,
+     "TADA": 32200,
+     "WOWNOW": 32100,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B2",
+    "from": "KTI",
+    "to": "Aeon Mean Chey",
+    "km": 15.7,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 37500,
+     "Grab": 38700,
+     "TADA": 37300,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B3",
+    "from": "KTI",
+    "to": "Mean Chey Avenue",
+    "km": 18.7,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 44100,
+     "Grab": 45100,
+     "TADA": 43800,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B4",
+    "from": "KTI",
+    "to": "University of Law and Economic",
+    "km": 21.7,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 50800,
+     "Grab": 51900,
+     "TADA": 50600,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B5",
+    "from": "KTI",
+    "to": "AP Plaza",
+    "km": 24.8,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 57600,
+     "Grab": 58600,
+     "TADA": 61300,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B6",
+    "from": "KTI",
+    "to": "Tied Gun Monument",
+    "km": 27.3,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 63000,
+     "Grab": 64000,
+     "TADA": 65200,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B2",
+    "from": "KTI",
+    "to": "Aeon Mean Chey",
+    "km": 15.7,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 42400,
+     "Grab": 48300,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B3",
+    "from": "KTI",
+    "to": "Mean Chey Avenue",
+    "km": 18.7,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 49900,
+     "Grab": 56500,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B4",
+    "from": "KTI",
+    "to": "University of Law and Economic",
+    "km": 21.7,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 57500,
+     "Grab": 65100,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B5",
+    "from": "KTI",
+    "to": "AP Plaza",
+    "km": 24.8,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 65200,
+     "Grab": 73600,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B6",
+    "from": "KTI",
+    "to": "Tied Gun Monument",
+    "km": 27.3,
+    "vt": "4W",
+    "tier": "Comfort",
+    "tierKey": "Comfort",
+    "service": {
+     "PassApp": "Comfort",
+     "Grab": "Standard Plus",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 71400,
+     "Grab": 80500,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B2",
+    "from": "KTI",
+    "to": "Aeon Mean Chey",
+    "km": 15.7,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 59100,
+     "Grab": 56000,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B3",
+    "from": "KTI",
+    "to": "Mean Chey Avenue",
+    "km": 18.7,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 69600,
+     "Grab": 65400,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B4",
+    "from": "KTI",
+    "to": "University of Law and Economic",
+    "km": 21.7,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 80200,
+     "Grab": 75200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B5",
+    "from": "KTI",
+    "to": "AP Plaza",
+    "km": 24.8,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 91000,
+     "Grab": 84900,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B6",
+    "from": "KTI",
+    "to": "Tied Gun Monument",
+    "km": 27.3,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 99600,
+     "Grab": 92800,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B2",
+    "from": "KTI",
+    "to": "Aeon Mean Chey",
+    "km": 15.7,
+    "vt": "4W",
+    "tier": "Premium",
+    "tierKey": "Premium",
+    "service": {
+     "PassApp": "Premium",
+     "Grab": "Premium Car 4 Seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 51300,
+     "Grab": 61800,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B2",
+    "from": "KTI",
+    "to": "Aeon Mean Chey",
+    "km": 15.7,
+    "vt": "4W",
+    "tier": "Premium",
+    "tierKey": "Premium",
+    "service": {
+     "PassApp": "Premium",
+     "Grab": "Premium Car Executive",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 51300,
+     "Grab": 288000,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B3",
+    "from": "KTI",
+    "to": "Mean Chey Avenue",
+    "km": 18.7,
+    "vt": "4W",
+    "tier": "Premium",
+    "tierKey": "Premium",
+    "service": {
+     "PassApp": "Premium",
+     "Grab": "Premium Car 4 Seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 60300,
+     "Grab": 72200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B3",
+    "from": "KTI",
+    "to": "Mean Chey Avenue",
+    "km": 18.7,
+    "vt": "4W",
+    "tier": "Premium",
+    "tierKey": "Premium",
+    "service": {
+     "PassApp": "Premium",
+     "Grab": "Premium Car Executive",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 60300,
+     "Grab": 335200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B4",
+    "from": "KTI",
+    "to": "University of Law and Economic",
+    "km": 21.7,
+    "vt": "4W",
+    "tier": "Premium",
+    "tierKey": "Premium",
+    "service": {
+     "PassApp": "Premium",
+     "Grab": "Premium Car 4 Seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 69400,
+     "Grab": 82900,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B4",
+    "from": "KTI",
+    "to": "University of Law and Economic",
+    "km": 21.7,
+    "vt": "4W",
+    "tier": "Premium",
+    "tierKey": "Premium",
+    "service": {
+     "PassApp": "Premium",
+     "Grab": "Premium Car Executive",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 69400,
+     "Grab": 384000,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B5",
+    "from": "KTI",
+    "to": "AP Plaza",
+    "km": 24.8,
+    "vt": "4W",
+    "tier": "Premium",
+    "tierKey": "Premium",
+    "service": {
+     "PassApp": "Premium",
+     "Grab": "Premium Car 4 Seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 78600,
+     "Grab": 93700,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B5",
+    "from": "KTI",
+    "to": "AP Plaza",
+    "km": 24.8,
+    "vt": "4W",
+    "tier": "Premium",
+    "tierKey": "Premium",
+    "service": {
+     "PassApp": "Premium",
+     "Grab": "Premium Car Executive",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 78600,
+     "Grab": 432900,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B6",
+    "from": "KTI",
+    "to": "Tied Gun Monument",
+    "km": 27.3,
+    "vt": "4W",
+    "tier": "Premium",
+    "tierKey": "Premium",
+    "service": {
+     "PassApp": "Premium",
+     "Grab": "Premium Car 4 Seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 86000,
+     "Grab": 102400,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KTI",
+    "locName": "Techo Airport",
+    "route": "B1_B6",
+    "from": "KTI",
+    "to": "Tied Gun Monument",
+    "km": 27.3,
+    "vt": "4W",
+    "tier": "Premium",
+    "tierKey": "Premium",
+    "service": {
+     "PassApp": "Premium",
+     "Grab": "Premium Car Executive",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 86000,
+     "Grab": 472200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_srl1.1",
+    "from": "Svay Thom Market",
+    "to": "sin pin car wheel shop",
+    "km": 0.5,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 3000,
+     "Grab": 3200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_srl1.2",
+    "from": "Svay Thom Market",
+    "to": "Apollo plaza",
+    "km": 2.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 4700,
+     "Grab": 4700,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_srl1.3",
+    "from": "Svay Thom Market",
+    "to": "sor kim pheng guest house",
+    "km": 4.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 6900,
+     "Grab": 7200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_A2.1",
+    "from": "Svay Thom Market",
+    "to": "Sor bunchay",
+    "km": 5.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 8000,
+     "Grab": 8100,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_srl1.1",
+    "from": "Svay Thom Market",
+    "to": "sin pin car wheel shop",
+    "km": 0.5,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 5000,
+     "Grab": 5200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_srl1.2",
+    "from": "Svay Thom Market",
+    "to": "Apollo plaza",
+    "km": 2.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 7600,
+     "Grab": 9100,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_srl1.3",
+    "from": "Svay Thom Market",
+    "to": "sor kim pheng guest house",
+    "km": 4.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 12600,
+     "Grab": 15300,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_A2.1",
+    "from": "Svay Thom Market",
+    "to": "Sor bunchay",
+    "km": 5.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 15100,
+     "Grab": 17600,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_srl1.1",
+    "from": "Svay Thom Market",
+    "to": "sin pin car wheel shop",
+    "km": 0.5,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 7800,
+     "Grab": 5200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_srl1.2",
+    "from": "Svay Thom Market",
+    "to": "Apollo plaza",
+    "km": 2.0,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 11500,
+     "Grab": 14100,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_srl1.3",
+    "from": "Svay Thom Market",
+    "to": "sor kim pheng guest house",
+    "km": 4.0,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 18500,
+     "Grab": 23800,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SR",
+    "locName": "Siem Reap",
+    "route": "A2_A2.1",
+    "from": "Svay Thom Market",
+    "to": "Sor bunchay",
+    "km": 5.0,
+    "vt": "4W",
+    "tier": "XL",
+    "tierKey": "Standard XL",
+    "service": {
+     "PassApp": "Standard XL",
+     "Grab": "Standard Car 6 seater",
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    },
+    "fare": {
+     "PassApp": 22100,
+     "Grab": 27300,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "SHV",
+    "locName": "Sihanoukville",
+    "route": "A3_shvl1.1",
+    "from": "TotalEnergies Kampongsom",
+    "to": "marady wedding",
+    "km": 0.5,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 3000,
+     "Grab": 3200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": 3000
+    }
+   },
+   {
+    "loc": "SHV",
+    "locName": "Sihanoukville",
+    "route": "A3_shvl1.2",
+    "from": "TotalEnergies Kampongsom",
+    "to": "Pet world",
+    "km": 2.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 4800,
+     "Grab": 4600,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": 4400
+    }
+   },
+   {
+    "loc": "SHV",
+    "locName": "Sihanoukville",
+    "route": "A3_shvl1.3",
+    "from": "TotalEnergies Kampongsom",
+    "to": "kamakor primary and secondary school",
+    "km": 4.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 7000,
+     "Grab": 6900,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": 6600
+    }
+   },
+   {
+    "loc": "SHV",
+    "locName": "Sihanoukville",
+    "route": "A3_A3.1",
+    "from": "TotalEnergies Kampongsom",
+    "to": "Seaside Beach & Restaurant",
+    "km": 5.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 8200,
+     "Grab": 8300,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": 7400
+    }
+   },
+   {
+    "loc": "SHV",
+    "locName": "Sihanoukville",
+    "route": "A3_shvl1.1",
+    "from": "TotalEnergies Kampongsom",
+    "to": "marady wedding",
+    "km": 0.5,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 5000,
+     "Grab": 4200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": 5000
+    }
+   },
+   {
+    "loc": "SHV",
+    "locName": "Sihanoukville",
+    "route": "A3_shvl1.2",
+    "from": "TotalEnergies Kampongsom",
+    "to": "Pet world",
+    "km": 2.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 7300,
+     "Grab": 6400,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": 7400
+    }
+   },
+   {
+    "loc": "SHV",
+    "locName": "Sihanoukville",
+    "route": "A3_shvl1.3",
+    "from": "TotalEnergies Kampongsom",
+    "to": "kamakor primary and secondary school",
+    "km": 4.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 11400,
+     "Grab": 9600,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": 11800
+    }
+   },
+   {
+    "loc": "SHV",
+    "locName": "Sihanoukville",
+    "route": "A3_A3.1",
+    "from": "TotalEnergies Kampongsom",
+    "to": "Seaside Beach & Restaurant",
+    "km": 5.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 13700,
+     "Grab": 11600,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": 14500
+    }
+   },
+   {
+    "loc": "KP",
+    "locName": "Kampot",
+    "route": "A5_kpl1.1",
+    "from": "សាលាសង្កាត់ ​បឹង​ទូក​",
+    "to": "sokny veluy",
+    "km": 0.5,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 3000,
+     "Grab": 3200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KP",
+    "locName": "Kampot",
+    "route": "A5_kpl1.2",
+    "from": "សាលាសង្កាត់ ​បឹង​ទូក​",
+    "to": "oung mong eatery",
+    "km": 2.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 4600,
+     "Grab": 4400,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KP",
+    "locName": "Kampot",
+    "route": "A5_kpl1.3",
+    "from": "សាលាសង្កាត់ ​បឹង​ទូក​",
+    "to": "cheang phors car repair",
+    "km": 4.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 6600,
+     "Grab": 6600,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KP",
+    "locName": "Kampot",
+    "route": "A5_A5.1",
+    "from": "សាលាសង្កាត់ ​បឹង​ទូក​",
+    "to": "The B Resort & Restaurant",
+    "km": 5.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 7700,
+     "Grab": 7800,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KP",
+    "locName": "Kampot",
+    "route": "A5_kpl1.1",
+    "from": "សាលាសង្កាត់ ​បឹង​ទូក​",
+    "to": "sokny veluy",
+    "km": 0.5,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 5000,
+     "Grab": 5000,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KP",
+    "locName": "Kampot",
+    "route": "A5_kpl1.2",
+    "from": "សាលាសង្កាត់ ​បឹង​ទូក​",
+    "to": "oung mong eatery",
+    "km": 2.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 7300,
+     "Grab": 7000,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "KP",
+    "locName": "Kampot",
+    "route": "A5_kpl1.3",
+    "from": "សាលាសង្កាត់ ​បឹង​ទូក​",
+    "to": "cheang phors car repair",
+    "km": 4.0,
+    "vt": "4W",
+    "tier": "Standard",
+    "tierKey": "Standard",
+    "service": {
+     "PassApp": "Standard",
+     "Grab": "Standard Car 4 seater",
+     "TADA": "Car",
+     "WOWNOW": null,
+     "Limi": "Standard"
+    },
+    "fare": {
+     "PassApp": 11300,
+     "Grab": 11000,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "BTB",
+    "locName": "Battambang",
+    "route": "A6_btbl1.1",
+    "from": "TotalEnergies Phsa Deum Dong",
+    "to": "sarandy clinic",
+    "km": 0.5,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 3000,
+     "Grab": 3200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "BTB",
+    "locName": "Battambang",
+    "route": "A6_btbl1.2",
+    "from": "TotalEnergies Phsa Deum Dong",
+    "to": "cheang nath motor repair",
+    "km": 2.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 4600,
+     "Grab": 4400,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "BTB",
+    "locName": "Battambang",
+    "route": "A6_btbl1.3",
+    "from": "TotalEnergies Phsa Deum Dong",
+    "to": "ratana 6868 car dealer",
+    "km": 4.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 6800,
+     "Grab": 6600,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "BTB",
+    "locName": "Battambang",
+    "route": "A6_A6.1",
+    "from": "TotalEnergies Phsa Deum Dong",
+    "to": "RMA Battambang Showroom",
+    "km": 5.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 7700,
+     "Grab": 7900,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PPT",
+    "locName": "Poipet",
+    "route": "A4_pptl1.1",
+    "from": "Dara Coffee & Restaurant",
+    "to": "ko dut mlub sbov 2 eatery",
+    "km": 0.5,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 3000,
+     "Grab": 4200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PPT",
+    "locName": "Poipet",
+    "route": "A4_pptl1.2",
+    "from": "Dara Coffee & Restaurant",
+    "to": "Che vanry eatery",
+    "km": 2.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 4300,
+     "Grab": 5200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PPT",
+    "locName": "Poipet",
+    "route": "A4_pptl1.3",
+    "from": "Dara Coffee & Restaurant",
+    "to": "seav kong amk agent",
+    "km": 4.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 6400,
+     "Grab": 7200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "PPT",
+    "locName": "Poipet",
+    "route": "A4_A4.1",
+    "from": "Dara Coffee & Restaurant",
+    "to": "Grand Diamond City",
+    "km": 5.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 7500,
+     "Grab": 8400,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "BV",
+    "locName": "Bavet",
+    "route": "A7_bvl1.1",
+    "from": "Las Vegas Sun Hotel & Casino",
+    "to": "hao sheng computer shop",
+    "km": 0.5,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 4700,
+     "Grab": 6200,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "BV",
+    "locName": "Bavet",
+    "route": "A7_bvl1.2",
+    "from": "Las Vegas Sun Hotel & Casino",
+    "to": "som hak beverage",
+    "km": 2.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 6500,
+     "Grab": 9700,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "BV",
+    "locName": "Bavet",
+    "route": "A7_bvl1.3",
+    "from": "Las Vegas Sun Hotel & Casino",
+    "to": "che kimsean beverage store",
+    "km": 4.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 10700,
+     "Grab": 17300,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   },
+   {
+    "loc": "BV",
+    "locName": "Bavet",
+    "route": "A7_A7.1",
+    "from": "Las Vegas Sun Hotel & Casino",
+    "to": "សាច់អាំងអូវ៉ាង",
+    "km": 5.0,
+    "vt": "3W",
+    "tier": "Tuk-tuk",
+    "tierKey": "Rickshaw",
+    "service": {
+     "PassApp": "Rickshaw",
+     "Grab": "Tuk Tuk",
+     "TADA": "Tuk Tuk",
+     "WOWNOW": "Tuktuk",
+     "Limi": "Tuktuk"
+    },
+    "fare": {
+     "PassApp": 13100,
+     "Grab": 21900,
+     "TADA": null,
+     "WOWNOW": null,
+     "Limi": null
+    }
+   }
+  ]
+ },
  "map": {
   "fares": {
    "3W": {

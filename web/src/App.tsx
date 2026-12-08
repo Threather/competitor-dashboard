@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { FareTable } from "@/components/FareTable"
 import { PromoMap } from "@/components/PromoMap"
 import { RunningNow } from "@/components/RunningNow"
 import { UpdateNotice } from "@/components/UpdateNotice"
@@ -7,6 +8,9 @@ import type { DashboardData } from "@/types"
 export default function App() {
   const [data, setData] = useState<DashboardData | null>(null)
   const [error, setError] = useState(false)
+  // two sections; the hash keeps the tab on refresh (#fare)
+  const [tab, setTab] = useState(location.hash === "#fare" ? "fare" : "promotion")
+  const pick = (t: string) => { setTab(t); history.replaceState(null, "", t === "fare" ? "#fare" : location.pathname + location.search) }
 
   useEffect(() => {
     fetch(`data.json?t=${Date.now()}`, { cache: "no-store" })
@@ -30,8 +34,19 @@ export default function App() {
         </div>
       </header>
 
-      <RunningNow data={data} />
-      <PromoMap data={data} />
+      <nav className="mt-8 flex gap-1 border-b">
+        {[["promotion", "Promotion"], ["fare", "Fare"]].map(([k, label]) => (
+          <button key={k} onClick={() => pick(k)}
+            className={`-mb-px border-b-2 px-3 py-2 text-sm ${tab === k ? "border-foreground font-medium" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      {tab === "promotion" ? (<>
+        <RunningNow data={data} />
+        <PromoMap data={data} />
+      </>) : <FareTable data={data} />}
 
       <footer className="mt-14 text-xs text-muted-foreground">{data.footer}</footer>
       <UpdateNotice build={data.build} />

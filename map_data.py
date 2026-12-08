@@ -93,9 +93,9 @@ def _fit(df, dcol, fcol):
     return {"base": int(round(a)), "perKm": int(round(b))}
 
 
-def fares():
-    """Latest collection day, Phnom Penh only, from Fare Study Working V3.xlsx sheet Result."""
-    tmp = Path(tempfile.gettempdir()) / "all_city_pricing_copy.xlsx"
+def _study():
+    """Today's sheet (Fare Study Working V3.xlsx / Result). 0 means not collected -> NaN."""
+    tmp = Path(tempfile.gettempdir()) / "fare_study_copy.xlsx"
     try:
         shutil.copyfile(STUDY, tmp)
     except PermissionError:                # Excel holds it open; Windows' own copy still works
@@ -104,13 +104,55 @@ def fares():
     d = pd.read_excel(tmp, sheet_name=SHEET)
     d.columns = [str(c).strip() for c in d.columns]
     d["Report Date"] = pd.to_datetime(d["Report Date"], errors="coerce")
+    for col in FARE_COLS.values():
+        d[col] = pd.to_numeric(d[col], errors="coerce").where(lambda x: x > 0)
+    return d
+
+
+FARE_COLS = {"PassApp": "PA Fare", "Grab": "Grab Fare", "TADA": "Tada Fare", "WOWNOW": "Wownow Fare", "Limi": "Limi Fare"}
+SERVICE_COLS = {"PassApp": "Service type Passapp", "Grab": "Service type Grab", "TADA": "Service type Tada",
+                "WOWNOW": "Service type Wownow", "Limi": "Service type Limi"}
+LOCATIONS = {"PP": "Phnom Penh", "KTI": "Techo Airport", "SR": "Siem Reap", "SHV": "Sihanoukville", "KP": "Kampot",
+             "BTB": "Battambang", "PPT": "Poipet", "BV": "Bavet"}
+TIER_ORDER = ["Rickshaw", "Economy", "Standard", "Comfort", "Standard XL", "Premium"]
+TIER_NAME = {"Rickshaw": "Tuk-tuk", "Standard XL": "XL"}
+
+
+def fare_table():
+    """Every quote in today's sheet, as printed: one row per route x tier, operators as columns."""
+    d = _study()
+    d = d[d["Report Date"] == d["Report Date"].max()]
+    rows = []
+    for _, r in d.iterrows():
+        tier = r["Service type Passapp"] if isinstance(r["Service type Passapp"], str) else "Other"
+        rows.append({
+            "loc": r["Location"], "locName": LOCATIONS.get(r["Location"], r["Location"]),
+            "route": r["route id"], "from": str(r["Pickup Search"]).strip(), "to": str(r["Dropoff Search"]).strip(),
+            "km": float(r["Distance (KM)"]), "vt": r["Vehicle Type"],
+            "tier": TIER_NAME.get(tier, tier), "tierKey": tier,
+            "service": {o: (r[c] if isinstance(r[c], str) else None) for o, c in SERVICE_COLS.items()},
+            "fare": {o: (None if pd.isna(r[c]) else int(r[c])) for o, c in FARE_COLS.items()},
+        })
+    rank = {t: i for i, t in enumerate(TIER_ORDER)}
+    locs = [k for k in LOCATIONS if any(x["loc"] == k for x in rows)]
+    rows.sort(key=lambda x: (locs.index(x["loc"]) if x["loc"] in locs else 99, rank.get(x["tierKey"], 99), x["km"]))
+    ops = [o for o in FARE_COLS if any(x["fare"][o] for x in rows)]
+    day = d["Report Date"].max()
+    return {"date": f"{day.day} {day:%b %Y}", "locations": [{"code": k, "name": LOCATIONS[k]} for k in locs],
+            "tiers": [TIER_NAME.get(t, t) for t in TIER_ORDER if any(x["tierKey"] == t for x in rows)],
+            "operators": ops, "rows": rows}
+
+
+def fares():
+    """Rate lines for the calculator: latest day, Phnom Penh only."""
+    d = _study()
     d = d[(d["Location"] == "PP") & (d["Report Date"] > d["Report Date"].max() - pd.Timedelta(days=WINDOW_DAYS))]
     # the slider may only cover distances we measured -- beyond them the line is a guess
     out = {"3W": {}, "4W": {}, "km": [float(d["Distance (KM)"].min()), float(d["Distance (KM)"].max())]}
     for tier, pa_service in (("3W", "Rickshaw"), ("4W", "Standard")):
         s = d[d["Service type Passapp"] == pa_service]
         for op, col in (("PassApp", "PA Fare"), ("Grab", "Grab Fare"), ("TADA", "Tada Fare")):
-            t = s.assign(**{col: pd.to_numeric(s[col], errors="coerce")}).dropna(subset=[col])
+            t = s.dropna(subset=[col])
             if t["Distance (KM)"].nunique() >= 3:
                 lo, hi = t["Report Date"].min(), t["Report Date"].max()
                 day = lambda x: f"{x.day} {x:%b}"

@@ -181,12 +181,8 @@ export function PromoMap({ data }: { data: DashboardData }) {
             ))}
           </div>
 
-          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Price = base + riel per km × distance, fitted to the cheapest quote each app showed on routes of {kmMin}–{kmMax} km in Phnom Penh
-            (before discount, no fees):{" "}
-            {Object.entries(m.fares[tier]).map(([o, f]) => `${o} ${n(f.base)} + ${n(f.perKm)}/km (${f.src})`).join(" · ")}.
-            {!m.fares[tier].Grab && " Grab car prices have not been collected."}
-            {" "}Only codes any rider can use count; prize draws and bank-card codes are left out.
+          <p className="mt-3 text-xs text-muted-foreground">
+            Prices from {Object.values(m.fares[tier])[0]?.src} quotes in Phnom Penh, before discount.
           </p>
         </div>
       </div>

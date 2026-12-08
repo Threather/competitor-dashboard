@@ -51,6 +51,29 @@ export interface DashboardData {
   historyFrom: string
   footer: string
   map: MapData
+  fare: FareData
+}
+
+export interface FareRow {
+  loc: string
+  locName: string
+  route: string
+  from: string
+  to: string
+  km: number
+  vt: string
+  tier: string
+  tierKey: string
+  service: Record<string, string | null>
+  fare: Record<string, number | null>
+}
+
+export interface FareData {
+  date: string
+  locations: { code: string; name: string }[]
+  tiers: string[]
+  operators: string[]
+  rows: FareRow[]
 }
 
 export interface MapRule {
