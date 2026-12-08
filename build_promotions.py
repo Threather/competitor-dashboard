@@ -13,7 +13,7 @@ If none was printed: last time it was seen + 30 days, flagged end_estimated=1.
 
     python build_promotions.py
 """
-import re, sqlite3, sys
+import json, re, sqlite3, sys
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -35,6 +35,7 @@ KEYLESS = [  # (operator, regex on notes/funded_by/image_text, key)
     ("WOWNOW", r"new-rider pack", "WOWNOW-NEWRIDER"),
 ]
 TITLES = {
+    "SMARTVIP-GRAB": "SmartVIP Grab code",
     "PASSAPP-PARTNERS": "Partner locations",
     "LIMI-NEWUSER": "New-user bundle",
     "LIMI-UMALL": "Free rides to UMALL prize booth",
@@ -162,6 +163,29 @@ for r in c.execute(q.format("r.promo_key is not null")):
     i = dict(zip(names, r))
     groups.setdefault((i["key"], i["op"]), []).append(i)
 for (key, op), imgs in groups.items():
+    build(key, op, imgs)
+
+# Promotions seen only in the Meta Ad Library (ad-only, never on the page): their terms are read
+# onto ad_library rows (category = 'rider promo', promo_key set). If the same code also has posts,
+# it is already built above and the ads are left out.
+built = {(k, o) for k, o in groups}
+ad_cols = ["library_id", "promo_key", "operator", "started", "category", "discount_pct", "discount_riel", "cap_riel",
+           "uses", "days", "tier", "audience", "funded_by", "start_date", "end_date", "notes", "body", "images"]
+ad_groups = {}
+for r in c.execute(f"select {', '.join(ad_cols)} from ad_library where category = 'rider promo' and promo_key is not null"):
+    a = dict(zip(ad_cols, r))
+    ad_groups.setdefault((a["promo_key"], a["operator"]), []).append(a)
+for (key, op), ads in ad_groups.items():
+    if (key, op) in built:
+        continue
+    imgs = []
+    for a in ads:
+        pics = json.loads(a["images"] or "[]")
+        imgs.append({"sha": (pics[0].replace("\\", "/").split("/")[-1].split(".")[0] if pics else "ad-" + a["library_id"]),
+                     "key": key, "op": op, "posted": a["started"], "post": "ad-" + a["library_id"],
+                     "category": "rider promo", "code": key, "image_text": a["body"], "bytes": 0,
+                     **{f: a[f] for f in FIELDS + ["start_date", "end_date", "notes"]}})
+    TITLES.setdefault(key, key)
     build(key, op, imgs)
 
 for code, terms in EXTRA_CODES.items():

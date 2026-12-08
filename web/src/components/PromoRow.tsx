@@ -61,6 +61,7 @@ export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
         <div className="flex items-baseline justify-between gap-2 text-[13px] leading-snug font-semibold">
           <span>{p.offer}</span>
           {p.isNew && !p.ended && !showDate && <span className="text-[11px] font-medium text-green-300">New</span>}
+          {p.isAd && <span className="rounded border px-1 text-[10px] text-muted-foreground" title="Seen only as a paid ad in the Meta Ad Library, not on the Facebook page">Ad only</span>}
         </div>
         <div className="mt-0.5 text-[11px] text-muted-foreground">
           {parts.map((x, i) => (

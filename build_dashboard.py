@@ -112,7 +112,12 @@ def post_link(p):
     r = c.execute("""select po.post_url from promotion_images pi join post_media pm using(sha256)
                      join posts po using(post_uid) where pi.promo_key=? and pi.operator=?
                      order by po.posted_date desc limit 1""", (p["promo_key"], p["operator"])).fetchone()
-    return r[0] if r else None
+    if r:
+        return r[0]
+    # ad-only promotions link to their ad in the Meta Ad Library
+    r = c.execute("select library_id from ad_library where promo_key=? and operator=? order by started desc limit 1",
+                  (p["promo_key"], p["operator"])).fetchone()
+    return f"https://www.facebook.com/ads/library/?id={r[0]}" if r else None
 
 
 promos = [dict(r) for r in c.execute("select * from promotions")]
@@ -202,6 +207,7 @@ def promo(p):
         "tiers": tiers(p["tier"]),
         "ends": None if p["end_estimated"] else fmt_date(p["end_date"]),
         "isNew": p["first_seen"] >= new_cut,
+        "isAd": "ads/library" in (post_link(p) or ""),   # seen only in the Meta Ad Library
         "date": fmt_date(p["start_date"] if since else p["first_seen"]),
         "since": since,
         "sortDate": min(p["start_date"] or p["first_seen"], p["first_seen"]),

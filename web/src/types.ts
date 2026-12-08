@@ -10,6 +10,7 @@ export interface Promo {
   tiers: Tier[]
   ends: string | null
   isNew: boolean
+  isAd: boolean
   date: string
   since: boolean
   sortDate: string
