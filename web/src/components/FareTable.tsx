@@ -135,7 +135,8 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
   const file = (s: string) => `fares-${s}-${date.replace(/ /g, "-")}.csv`
 
   return (
-    <div className="mt-12 max-w-3xl text-sm">
+    <div className="mt-12 text-sm">
+      <div className="max-w-3xl">
       <h3 className="text-sm font-medium">How minimum fare, base fare and per km are worked out</h3>
       <p className="mt-2 text-muted-foreground leading-relaxed">
         Each app charges the larger of a <b className="font-medium text-foreground">minimum fare</b> and
@@ -156,6 +157,7 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
         Per km = Σ (km − average km) × (fare − average fare) ÷ Σ (km − average km)²   (routes ≥ 1 km)<br />
         Base = average fare − Per km × average km − {fee}
       </div>
+      </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <span className="text-muted-foreground">Worked example</span>
@@ -168,9 +170,11 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
           {pairs.filter((p) => p !== pick).map((p) => <option key={p} value={p}>{p.replace("|", " · ")}</option>)}
         </select>
       </div>
+      {/* comparison on the left, the worked sums on the right */}
+      <div className="flex flex-wrap items-start gap-x-12 gap-y-6">
       {vs && vs !== pick && <Compare b={b} a={pick} c={vs} feeAll={feeAll} />}
       {r.xs.length >= 2 && (
-        <div className="mt-3 overflow-x-auto">
+        <div className="mt-4 overflow-x-auto">
           <table className="text-[13px] tabular-nums">
             <thead>
               <tr className="text-xs text-muted-foreground">
@@ -214,6 +218,7 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
           </p>
         </div>
       )}
+      </div>
 
       <div className="mt-6 flex flex-wrap gap-2">
         <button onClick={() => download(file(b.name.toLowerCase().replace(/ /g, "-")), csv([head, ...rows([b])]))}
