@@ -120,31 +120,71 @@ TIER_NAME = {"Rickshaw": "Tuk-tuk", "Standard XL": "XL"}
 
 SECTIONS = [("airport", "Airport", ["KTI"]), ("pp", "Phnom Penh", ["PP"]),
             ("province", "Province", ["SR", "SHV", "KP", "BTB", "PPT", "BV"])]
+# Each operator's own vehicles. PassApp and TADA come from fare_combined.xlsx (their V3 sheets are
+# formulas onto it), Grab / WOWNOW / Limi from their V3 sheets. Bikes are left out (3W and 4W only).
+OWN_SHEETS = {"Grab": "GRAB", "WOWNOW": "WOWNOW", "Limi": "Limi"}
+FROM_COMBINED = {"PassApp": "PassApp", "TADA": "TADA"}
+ORDER = {"PassApp": ["Rickshaw", "Rormork", "Economy", "Standard", "Comfort", "Standard XL", "SUV", "Premium"],
+         "TADA": ["Tuk Tuk", "TukTuk Large", "ONiON T1 (E-tuktuk)", "Remorque", "Car", "EV Car", "SUV"]}
+BIKES = {"TADA Bike", "Standard Bike"}
+
+
+def _copy(src, name):
+    tmp = Path(tempfile.gettempdir()) / name
+    try:
+        shutil.copyfile(src, tmp)
+    except PermissionError:
+        subprocess.run(["powershell", "-NoProfile", "-Command",
+                        f"Copy-Item -LiteralPath '{src}' -Destination '{tmp}' -Force"], check=True)
+    return tmp
+
+
+def _long():
+    """Every quote today as rows: op, service, location, route, km, fare."""
+    v3 = _copy(STUDY, "fare_study_copy.xlsx")
+    out, where, kms = [], {}, {}
+    for op, sheet in OWN_SHEETS.items():
+        d = pd.read_excel(v3, sheet_name=sheet)
+        d.columns = [str(c).strip() for c in d.columns]
+        where.update(zip(d["route id"], d["Location"]))
+        kms.update(zip(d["route id"], d["KM"]))     # fare_combined leaves Distance blank on many routes
+        svcs = [c for c in d.columns[list(d.columns).index("KM range") + 1:]
+                if not c.startswith(("Unnamed", "checker", "Remark")) and c not in BIKES]
+        for _, r in d.iterrows():
+            for sv in svcs:
+                f = pd.to_numeric(r[sv], errors="coerce")
+                if f and f > 0:
+                    out.append((op, sv, r["Location"], r["route id"], float(r["KM"]), int(f), r["Date"]))
+    day = max(x[6] for x in out)
+    c = pd.read_excel(_copy(COMBINED, "fare_combined_copy.xlsx"), sheet_name="Combined")
+    c = c[pd.to_datetime(c["Date"]) == pd.to_datetime(day)]
+    for _, r in c.iterrows():
+        op = FROM_COMBINED.get(r["Company"])
+        loc = where.get(r["route_id2"])
+        f = pd.to_numeric(r["total_before_discount"], errors="coerce")
+        if op and loc and r["Service"] not in BIKES and f and f > 0:
+            out.append((op, r["Service"], loc, r["route_id2"], float(kms[r["route_id2"]]), int(f), day))
+    return pd.DataFrame(out, columns=["op", "service", "loc", "route", "km", "fare", "date"]), pd.to_datetime(day)
 
 
 def fare_rates():
-    """Base + per km for every PassApp vehicle, and the matching tier of each other operator,
-    per location, fitted to today's quotes (least squares on the cheapest quote per distance)."""
-    d = _study()
-    d = d[d["Report Date"] == d["Report Date"].max()]
-    rank = {t: i for i, t in enumerate(TIER_ORDER)}
+    """Per location, each operator's own list of vehicles with base + per km (least squares on the
+    cheapest quote per distance). Base is only shown where short routes were measured."""
+    d, day = _long()
     blocks = {}
-    for loc, g in d.groupby("Location"):
-        rows = []
-        for tier, t in sorted(g.groupby("Service type Passapp"), key=lambda x: rank.get(x[0], 99)):
-            cells = {}
-            for op, fcol in FARE_COLS.items():
-                scol = SERVICE_COLS[op]
-                for svc, u in t.dropna(subset=[fcol]).groupby(t[scol].fillna(tier if op == "PassApp" else "?")):
-                    if u["Distance (KM)"].nunique() >= 2:
-                        cells.setdefault(op, []).append({"service": svc, "n": int(len(u))} | _fit(u, "Distance (KM)", fcol))
-            rows.append({"tier": TIER_NAME.get(tier, tier), "passapp": tier, "cells": cells})
-        km = g["Distance (KM)"]
-        blocks[loc] = {"code": loc, "name": LOCATIONS.get(loc, loc), "km": [float(km.min()), float(km.max())],
-                       "routes": int(g["route id"].nunique()), "rows": rows,
-                       # base = price at 0 km; only trustworthy when short routes were measured
-                       "baseOk": bool(km.min() <= 1)}
-    day = d["Report Date"].max()
+    for loc, g in d.groupby("loc"):
+        lists = {}
+        for op in FARE_COLS:
+            u = g[g["op"] == op]
+            order = ORDER.get(op) or list(dict.fromkeys(u["service"]))
+            items = []
+            for sv in sorted(u["service"].unique(), key=lambda x: order.index(x) if x in order else 99):
+                t = u[u["service"] == sv]
+                if t["km"].nunique() >= 2:
+                    items.append({"service": sv, "n": int(len(t))} | _fit(t, "km", "fare"))
+            lists[op] = items
+        blocks[loc] = {"code": loc, "name": LOCATIONS.get(loc, loc), "km": [g["km"].min(), g["km"].max()],
+                       "routes": int(g["route"].nunique()), "baseOk": bool(g["km"].min() <= 1), "lists": lists}
     return {"date": f"{day.day} {day:%b %Y}", "operators": list(FARE_COLS),
             "sections": [{"key": k, "name": n, "blocks": [blocks[c] for c in codes if c in blocks]}
                          for k, n, codes in SECTIONS]}

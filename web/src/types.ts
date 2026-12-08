@@ -67,7 +67,7 @@ export interface FareBlock {
   km: [number, number]
   routes: number
   baseOk: boolean
-  rows: { tier: string; passapp: string; cells: Record<string, FareCell[]> }[]
+  lists: Record<string, FareCell[]>
 }
 
 export interface FareData {

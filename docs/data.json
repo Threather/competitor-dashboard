@@ -1,6 +1,6 @@
 {
- "build": "20261208142710",
- "updated": "8 Dec 2026, 2:27 pm",
+ "build": "20261208143156",
+ "updated": "8 Dec 2026, 2:31 pm",
  "latestPost": "8 Dec",
  "running": 22,
  "strip": {
@@ -1565,149 +1565,162 @@
        27.3
       ],
       "routes": 5,
-      "rows": [
-       {
-        "tier": "Tuk-tuk",
-        "passapp": "Rickshaw",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Rickshaw",
-           "n": 5,
-           "base": 2205,
-           "perKm": 1102
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Tuk Tuk",
-           "n": 5,
-           "base": 1293,
-           "perKm": 1170
-          }
-         ],
-         "TADA": [
-          {
-           "service": "Tuk Tuk",
-           "n": 5,
-           "base": 730,
-           "perKm": 1162
-          }
-         ],
-         "WOWNOW": [
-          {
-           "service": "Tuktuk",
-           "n": 5,
-           "base": 2209,
-           "perKm": 1096
-          }
-         ]
+      "baseOk": false,
+      "lists": {
+       "PassApp": [
+        {
+         "service": "Rickshaw",
+         "n": 5,
+         "base": 2205,
+         "perKm": 1102
+        },
+        {
+         "service": "Economy",
+         "n": 5,
+         "base": 2718,
+         "perKm": 2000
+        },
+        {
+         "service": "Standard",
+         "n": 5,
+         "base": 2955,
+         "perKm": 2202
+        },
+        {
+         "service": "Comfort",
+         "n": 5,
+         "base": 3139,
+         "perKm": 2502
+        },
+        {
+         "service": "Standard XL",
+         "n": 5,
+         "base": 4261,
+         "perKm": 3495
+        },
+        {
+         "service": "Premium",
+         "n": 5,
+         "base": 4341,
+         "perKm": 2993
         }
-       },
-       {
-        "tier": "Standard",
-        "passapp": "Standard",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Standard",
-           "n": 5,
-           "base": 2955,
-           "perKm": 2202
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Standard Car 4 seater",
-           "n": 5,
-           "base": 4313,
-           "perKm": 2188
-          }
-         ],
-         "TADA": [
-          {
-           "service": "Car",
-           "n": 5,
-           "base": -2601,
-           "perKm": 2507
-          }
-         ]
+       ],
+       "Grab": [
+        {
+         "service": "Tuk Tuk",
+         "n": 5,
+         "base": 1293,
+         "perKm": 1170
+        },
+        {
+         "service": "Tuk Tuk more space",
+         "n": 5,
+         "base": 1821,
+         "perKm": 1393
+        },
+        {
+         "service": "Standard Car 4 seater",
+         "n": 5,
+         "base": 4313,
+         "perKm": 2188
+        },
+        {
+         "service": "Standard Car 6 seater",
+         "n": 5,
+         "base": 6095,
+         "perKm": 3178
+        },
+        {
+         "service": "SUV",
+         "n": 5,
+         "base": 4602,
+         "perKm": 2782
+        },
+        {
+         "service": "Eco-friendly",
+         "n": 5,
+         "base": 4080,
+         "perKm": 2079
+        },
+        {
+         "service": "Premium Car 4 Seater",
+         "n": 5,
+         "base": 6745,
+         "perKm": 3505
+        },
+        {
+         "service": "Premium Car Executive",
+         "n": 5,
+         "base": 38180,
+         "perKm": 15909
+        },
+        {
+         "service": "Premium EV ( Electric Vehicle)",
+         "n": 5,
+         "base": 6745,
+         "perKm": 3505
+        },
+        {
+         "service": "Standard Plus",
+         "n": 5,
+         "base": 4602,
+         "perKm": 2782
         }
-       },
-       {
-        "tier": "Comfort",
-        "passapp": "Comfort",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Comfort",
-           "n": 5,
-           "base": 3139,
-           "perKm": 2502
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Standard Plus",
-           "n": 5,
-           "base": 4602,
-           "perKm": 2782
-          }
-         ]
+       ],
+       "TADA": [
+        {
+         "service": "Tuk Tuk",
+         "n": 5,
+         "base": 730,
+         "perKm": 1162
+        },
+        {
+         "service": "TukTuk Large",
+         "n": 5,
+         "base": 647,
+         "perKm": 1271
+        },
+        {
+         "service": "ONiON T1 (E-tuktuk)",
+         "n": 5,
+         "base": 780,
+         "perKm": 1063
+        },
+        {
+         "service": "Remorque",
+         "n": 5,
+         "base": 1462,
+         "perKm": 1381
+        },
+        {
+         "service": "Car",
+         "n": 5,
+         "base": -2601,
+         "perKm": 2507
+        },
+        {
+         "service": "EV Car",
+         "n": 5,
+         "base": -2115,
+         "perKm": 2281
+        },
+        {
+         "service": "SUV",
+         "n": 5,
+         "base": -2685,
+         "perKm": 2561
         }
-       },
-       {
-        "tier": "XL",
-        "passapp": "Standard XL",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Standard XL",
-           "n": 5,
-           "base": 4261,
-           "perKm": 3495
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Standard Car 6 seater",
-           "n": 5,
-           "base": 6095,
-           "perKm": 3178
-          }
-         ]
+       ],
+       "WOWNOW": [
+        {
+         "service": "Tuktuk",
+         "n": 5,
+         "base": 2209,
+         "perKm": 1096
         }
-       },
-       {
-        "tier": "Premium",
-        "passapp": "Premium",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Premium",
-           "n": 10,
-           "base": 4341,
-           "perKm": 2993
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Premium Car 4 Seater",
-           "n": 5,
-           "base": 6745,
-           "perKm": 3505
-          },
-          {
-           "service": "Premium Car Executive",
-           "n": 5,
-           "base": 38180,
-           "perKm": 15909
-          }
-         ]
-        }
-       }
-      ],
-      "baseOk": false
+       ],
+       "Limi": []
+      }
      }
     ]
    },
@@ -1723,143 +1736,174 @@
        10.0
       ],
       "routes": 8,
-      "rows": [
-       {
-        "tier": "Tuk-tuk",
-        "passapp": "Rickshaw",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Rickshaw",
-           "n": 8,
-           "base": 2275,
-           "perKm": 1077
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Tuk Tuk",
-           "n": 8,
-           "base": 2413,
-           "perKm": 1068
-          }
-         ],
-         "TADA": [
-          {
-           "service": "Tuk Tuk",
-           "n": 8,
-           "base": 2103,
-           "perKm": 1088
-          }
-         ],
-         "WOWNOW": [
-          {
-           "service": "Tuktuk",
-           "n": 8,
-           "base": 2243,
-           "perKm": 1061
-          }
-         ]
+      "baseOk": true,
+      "lists": {
+       "PassApp": [
+        {
+         "service": "Rickshaw",
+         "n": 8,
+         "base": 2275,
+         "perKm": 1077
+        },
+        {
+         "service": "Rormork",
+         "n": 8,
+         "base": 3399,
+         "perKm": 1484
+        },
+        {
+         "service": "Economy",
+         "n": 8,
+         "base": 2945,
+         "perKm": 1755
+        },
+        {
+         "service": "Standard",
+         "n": 8,
+         "base": 3416,
+         "perKm": 2121
+        },
+        {
+         "service": "Comfort",
+         "n": 8,
+         "base": 3627,
+         "perKm": 2421
+        },
+        {
+         "service": "Standard XL",
+         "n": 8,
+         "base": 3969,
+         "perKm": 3352
         }
-       },
-       {
-        "tier": "Economy",
-        "passapp": "Economy",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Economy",
-           "n": 8,
-           "base": 2945,
-           "perKm": 1755
-          }
-         ],
-         "Grab": [
-          {
-           "service": "SaveLuy Car",
-           "n": 8,
-           "base": 2640,
-           "perKm": 1768
-          }
-         ]
+       ],
+       "Grab": [
+        {
+         "service": "Tuk Tuk",
+         "n": 8,
+         "base": 2356,
+         "perKm": 1076
+        },
+        {
+         "service": "Tuk Tuk more space",
+         "n": 8,
+         "base": 2325,
+         "perKm": 1303
+        },
+        {
+         "service": "Tuk Tuk pet friendly",
+         "n": 8,
+         "base": 6356,
+         "perKm": 1076
+        },
+        {
+         "service": "Standard Car 4 seater",
+         "n": 8,
+         "base": 3289,
+         "perKm": 2207
+        },
+        {
+         "service": "Standard Car 6 seater",
+         "n": 8,
+         "base": 4793,
+         "perKm": 3192
+        },
+        {
+         "service": "SUV",
+         "n": 8,
+         "base": 3648,
+         "perKm": 2692
+        },
+        {
+         "service": "Eco-friendly",
+         "n": 8,
+         "base": 3128,
+         "perKm": 2094
+        },
+        {
+         "service": "Premium Car 4 Seater",
+         "n": 8,
+         "base": 5124,
+         "perKm": 3715
+        },
+        {
+         "service": "Premium Car Executive",
+         "n": 8,
+         "base": 25112,
+         "perKm": 13828
+        },
+        {
+         "service": "Premium EV ( Electric Vehicle)",
+         "n": 8,
+         "base": 5124,
+         "perKm": 3715
+        },
+        {
+         "service": "Standard Plus",
+         "n": 8,
+         "base": 3648,
+         "perKm": 2692
+        },
+        {
+         "service": "SaveLuy Car",
+         "n": 8,
+         "base": 2669,
+         "perKm": 1758
         }
-       },
-       {
-        "tier": "Standard",
-        "passapp": "Standard",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Standard",
-           "n": 8,
-           "base": 3416,
-           "perKm": 2121
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Standard Car 4 seater",
-           "n": 8,
-           "base": 3289,
-           "perKm": 2207
-          }
-         ],
-         "TADA": [
-          {
-           "service": "Car",
-           "n": 8,
-           "base": 3334,
-           "perKm": 2167
-          }
-         ]
+       ],
+       "TADA": [
+        {
+         "service": "Tuk Tuk",
+         "n": 8,
+         "base": 2103,
+         "perKm": 1088
+        },
+        {
+         "service": "TukTuk Large",
+         "n": 8,
+         "base": 2143,
+         "perKm": 1198
+        },
+        {
+         "service": "ONiON T1 (E-tuktuk)",
+         "n": 8,
+         "base": 2183,
+         "perKm": 986
+        },
+        {
+         "service": "Remorque",
+         "n": 8,
+         "base": 3022,
+         "perKm": 1321
+        },
+        {
+         "service": "Car",
+         "n": 8,
+         "base": 3334,
+         "perKm": 2167
+        },
+        {
+         "service": "EV Car",
+         "n": 8,
+         "base": 3235,
+         "perKm": 1980
+        },
+        {
+         "service": "SUV",
+         "n": 8,
+         "base": 3523,
+         "perKm": 2187
         }
-       },
-       {
-        "tier": "Comfort",
-        "passapp": "Comfort",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Comfort",
-           "n": 8,
-           "base": 3627,
-           "perKm": 2421
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Standard Plus",
-           "n": 8,
-           "base": 3648,
-           "perKm": 2692
-          }
-         ]
+       ],
+       "WOWNOW": [
+        {
+         "service": "Tuktuk",
+         "n": 8,
+         "base": 2243,
+         "perKm": 1061
         }
-       },
-       {
-        "tier": "XL",
-        "passapp": "Standard XL",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Standard XL",
-           "n": 8,
-           "base": 3969,
-           "perKm": 3352
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Standard Car 6 seater",
-           "n": 8,
-           "base": 4793,
-           "perKm": 3192
-          }
-         ]
-        }
-       }
-      ],
-      "baseOk": true
+       ],
+       "Limi": []
+      }
      }
     ]
    },
@@ -1875,75 +1919,64 @@
        5.0
       ],
       "routes": 4,
-      "rows": [
-       {
-        "tier": "Tuk-tuk",
-        "passapp": "Rickshaw",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Rickshaw",
-           "n": 4,
-           "base": 2459,
-           "perKm": 1110
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Tuk Tuk",
-           "n": 4,
-           "base": 2592,
-           "perKm": 1116
-          }
-         ]
+      "baseOk": true,
+      "lists": {
+       "PassApp": [
+        {
+         "service": "Rickshaw",
+         "n": 4,
+         "base": 2459,
+         "perKm": 1110
+        },
+        {
+         "service": "Rormork",
+         "n": 4,
+         "base": 2338,
+         "perKm": 1439
+        },
+        {
+         "service": "Standard",
+         "n": 4,
+         "base": 3532,
+         "perKm": 2276
+        },
+        {
+         "service": "Standard XL",
+         "n": 4,
+         "base": 5731,
+         "perKm": 3215
         }
-       },
-       {
-        "tier": "Standard",
-        "passapp": "Standard",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Standard",
-           "n": 4,
-           "base": 3532,
-           "perKm": 2276
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Standard Car 4 seater",
-           "n": 4,
-           "base": 3709,
-           "perKm": 2814
-          }
-         ]
+       ],
+       "Grab": [
+        {
+         "service": "Tuk Tuk",
+         "n": 4,
+         "base": 2592,
+         "perKm": 1116
+        },
+        {
+         "service": "Tuk Tuk more space",
+         "n": 4,
+         "base": 2998,
+         "perKm": 1279
+        },
+        {
+         "service": "Standard Car 4 seater",
+         "n": 4,
+         "base": 3745,
+         "perKm": 2863
+        },
+        {
+         "service": "Standard Car 6 seater",
+         "n": 4,
+         "base": 3459,
+         "perKm": 4979
         }
-       },
-       {
-        "tier": "XL",
-        "passapp": "Standard XL",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Standard XL",
-           "n": 4,
-           "base": 5731,
-           "perKm": 3215
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Standard Car 6 seater",
-           "n": 4,
-           "base": 3423,
-           "perKm": 4931
-          }
-         ]
-        }
-       }
-      ],
-      "baseOk": true
+       ],
+       "TADA": [],
+       "WOWNOW": [],
+       "Limi": []
+      }
      },
      {
       "code": "SHV",
@@ -1953,69 +1986,83 @@
        5.0
       ],
       "routes": 4,
-      "rows": [
-       {
-        "tier": "Tuk-tuk",
-        "passapp": "Rickshaw",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Rickshaw",
-           "n": 4,
-           "base": 2453,
-           "perKm": 1147
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Tuk Tuk",
-           "n": 4,
-           "base": 2501,
-           "perKm": 1130
-          }
-         ],
-         "Limi": [
-          {
-           "service": "Tuktuk",
-           "n": 4,
-           "base": 2478,
-           "perKm": 999
-          }
-         ]
+      "baseOk": true,
+      "lists": {
+       "PassApp": [
+        {
+         "service": "Rickshaw",
+         "n": 4,
+         "base": 2453,
+         "perKm": 1147
+        },
+        {
+         "service": "Standard",
+         "n": 4,
+         "base": 3765,
+         "perKm": 1943
+        },
+        {
+         "service": "Comfort",
+         "n": 4,
+         "base": 3862,
+         "perKm": 2631
+        },
+        {
+         "service": "Standard XL",
+         "n": 4,
+         "base": 5501,
+         "perKm": 3261
+        },
+        {
+         "service": "SUV",
+         "n": 4,
+         "base": 4373,
+         "perKm": 2296
         }
-       },
-       {
-        "tier": "Standard",
-        "passapp": "Standard",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Standard",
-           "n": 4,
-           "base": 3765,
-           "perKm": 1943
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Standard Car 4 seater",
-           "n": 4,
-           "base": 3262,
-           "perKm": 1631
-          }
-         ],
-         "Limi": [
-          {
-           "service": "Standard",
-           "n": 4,
-           "base": 3604,
-           "perKm": 2112
-          }
-         ]
+       ],
+       "Grab": [
+        {
+         "service": "Tuk Tuk",
+         "n": 4,
+         "base": 2501,
+         "perKm": 1130
+        },
+        {
+         "service": "Tuk Tuk more space",
+         "n": 4,
+         "base": 2883,
+         "perKm": 1302
+        },
+        {
+         "service": "Standard Car 4 seater",
+         "n": 4,
+         "base": 3262,
+         "perKm": 1631
+        },
+        {
+         "service": "Premium Car 4 Seater",
+         "n": 4,
+         "base": 5256,
+         "perKm": 2598
         }
-       }
-      ],
-      "baseOk": true
+       ],
+       "TADA": [],
+       "WOWNOW": [],
+       "Limi": [
+        {
+         "service": "Tuktuk",
+         "n": 4,
+         "base": 2478,
+         "perKm": 999
+        },
+        {
+         "service": "Standard",
+         "n": 4,
+         "base": 3604,
+         "perKm": 2112
+        }
+       ]
+      }
      },
      {
       "code": "KP",
@@ -2025,53 +2072,64 @@
        5.0
       ],
       "routes": 4,
-      "rows": [
-       {
-        "tier": "Tuk-tuk",
-        "passapp": "Rickshaw",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Rickshaw",
-           "n": 4,
-           "base": 2494,
-           "perKm": 1037
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Tuk Tuk",
-           "n": 4,
-           "base": 2539,
-           "perKm": 1030
-          }
-         ]
+      "baseOk": true,
+      "lists": {
+       "PassApp": [
+        {
+         "service": "Rickshaw",
+         "n": 4,
+         "base": 2494,
+         "perKm": 1037
+        },
+        {
+         "service": "Rormork",
+         "n": 4,
+         "base": 3209,
+         "perKm": 1545
+        },
+        {
+         "service": "Standard",
+         "n": 4,
+         "base": 3817,
+         "perKm": 1898
+        },
+        {
+         "service": "Comfort",
+         "n": 4,
+         "base": 3913,
+         "perKm": 2587
+        },
+        {
+         "service": "SUV",
+         "n": 4,
+         "base": 4399,
+         "perKm": 2270
         }
-       },
-       {
-        "tier": "Standard",
-        "passapp": "Standard",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Standard",
-           "n": 3,
-           "base": 3943,
-           "perKm": 1811
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Standard Car 4 seater",
-           "n": 3,
-           "base": 3919,
-           "perKm": 1730
-          }
-         ]
+       ],
+       "Grab": [
+        {
+         "service": "Tuk Tuk",
+         "n": 4,
+         "base": 2539,
+         "perKm": 1030
+        },
+        {
+         "service": "Tuk Tuk more space",
+         "n": 4,
+         "base": 2972,
+         "perKm": 1166
+        },
+        {
+         "service": "Standard Car 4 seater",
+         "n": 3,
+         "base": 3919,
+         "perKm": 1730
         }
-       }
-      ],
-      "baseOk": true
+       ],
+       "TADA": [],
+       "WOWNOW": [],
+       "Limi": []
+      }
      },
      {
       "code": "BTB",
@@ -2081,31 +2139,40 @@
        5.0
       ],
       "routes": 4,
-      "rows": [
-       {
-        "tier": "Tuk-tuk",
-        "passapp": "Rickshaw",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Rickshaw",
-           "n": 4,
-           "base": 2491,
-           "perKm": 1055
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Tuk Tuk",
-           "n": 4,
-           "base": 2514,
-           "perKm": 1047
-          }
-         ]
+      "baseOk": true,
+      "lists": {
+       "PassApp": [
+        {
+         "service": "Rickshaw",
+         "n": 4,
+         "base": 2491,
+         "perKm": 1055
+        },
+        {
+         "service": "Rormork",
+         "n": 4,
+         "base": 3259,
+         "perKm": 1379
         }
-       }
-      ],
-      "baseOk": true
+       ],
+       "Grab": [
+        {
+         "service": "Tuk Tuk",
+         "n": 4,
+         "base": 2514,
+         "perKm": 1047
+        },
+        {
+         "service": "Tuk Tuk more space",
+         "n": 4,
+         "base": 2904,
+         "perKm": 1184
+        }
+       ],
+       "TADA": [],
+       "WOWNOW": [],
+       "Limi": []
+      }
      },
      {
       "code": "PPT",
@@ -2115,31 +2182,40 @@
        5.0
       ],
       "routes": 4,
-      "rows": [
-       {
-        "tier": "Tuk-tuk",
-        "passapp": "Rickshaw",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Rickshaw",
-           "n": 4,
-           "base": 2410,
-           "perKm": 1005
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Tuk Tuk",
-           "n": 4,
-           "base": 3555,
-           "perKm": 937
-          }
-         ]
+      "baseOk": true,
+      "lists": {
+       "PassApp": [
+        {
+         "service": "Rickshaw",
+         "n": 4,
+         "base": 2410,
+         "perKm": 1005
+        },
+        {
+         "service": "Rormork",
+         "n": 4,
+         "base": 3060,
+         "perKm": 1240
         }
-       }
-      ],
-      "baseOk": true
+       ],
+       "Grab": [
+        {
+         "service": "Tuk Tuk",
+         "n": 4,
+         "base": 3555,
+         "perKm": 937
+        },
+        {
+         "service": "Tuk Tuk more space",
+         "n": 4,
+         "base": 4169,
+         "perKm": 1054
+        }
+       ],
+       "TADA": [],
+       "WOWNOW": [],
+       "Limi": []
+      }
      },
      {
       "code": "BV",
@@ -2149,31 +2225,34 @@
        5.0
       ],
       "routes": 4,
-      "rows": [
-       {
-        "tier": "Tuk-tuk",
-        "passapp": "Rickshaw",
-        "cells": {
-         "PassApp": [
-          {
-           "service": "Rickshaw",
-           "n": 4,
-           "base": 3318,
-           "perKm": 1889
-          }
-         ],
-         "Grab": [
-          {
-           "service": "Tuk Tuk",
-           "n": 4,
-           "base": 3682,
-           "perKm": 3511
-          }
-         ]
+      "baseOk": true,
+      "lists": {
+       "PassApp": [
+        {
+         "service": "Rickshaw",
+         "n": 4,
+         "base": 3318,
+         "perKm": 1889
         }
-       }
-      ],
-      "baseOk": true
+       ],
+       "Grab": [
+        {
+         "service": "Tuk Tuk",
+         "n": 4,
+         "base": 3682,
+         "perKm": 3511
+        },
+        {
+         "service": "Tuk Tuk more space",
+         "n": 4,
+         "base": 4262,
+         "perKm": 4031
+        }
+       ],
+       "TADA": [],
+       "WOWNOW": [],
+       "Limi": []
+      }
      }
     ]
    }
