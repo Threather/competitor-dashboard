@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import type { DashboardData, MapRule } from "@/types"
+import type { DashboardData, MapLine, MapRule } from "@/types"
 import { OperatorMark } from "./OperatorMark"
 
 // Map of location-limited promotions + "if I ride now, who is cheapest".
@@ -24,6 +24,12 @@ export function PromoMap({ data }: { data: DashboardData }) {
   const [isNew, setIsNew] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
+  const layerRef = useRef<L.LayerGroup | null>(null)
+  // map filters: running / ended / all, and which operators (PassApp first)
+  const mapOps = data.operators.map((o) => o.name).filter((o) =>
+    m.places.some((p) => p.lines.some((l) => l.op === o)) || m.provinces.some((v) => v.promos.some((l) => l.op === o)))
+  const [show, setShow] = useState<"running" | "ended" | "all">("all")
+  const [opsOn, setOpsOn] = useState<string[]>(mapOps)
 
   const cityPlaces = m.places.filter((p) => p.active && !p.province)
 
@@ -33,28 +39,42 @@ export function PromoMap({ data }: { data: DashboardData }) {
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "© OpenStreetMap", maxZoom: 19, className: "map-dark",
     }).addTo(map)
-    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
-    const line = (l: { active: boolean; text: string }) =>
-      `<div style="opacity:${l.active ? 1 : 0.55}">${esc(l.text)}</div>`
-    // running = bright, ended only = dark; ended pins sit underneath
-    for (const p of [...m.places].sort((a, b) => Number(a.active) - Number(b.active))) {
-      const pop = `<b>${esc(p.name)}</b>${p.lines.map(line).join("")}`
-      L.marker(p.ll, {
-        zIndexOffset: p.active ? 1000 : 0,
-        icon: L.divIcon({ className: "", html: `<div class="map-pin${p.active ? "" : " off"}" style="background:${color(p.op)}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
-      }).addTo(map).bindPopup(pop).on("click", () => p.active && !p.province && setDest(p.name))
-    }
-    for (const v of m.provinces) {
-      const pop = `<b>${esc(v.name)}</b> · whole province${v.promos.map(line).join("")}`
-      L.circle(v.ll, { radius: 9000, color: color(v.op), weight: 1.5, opacity: v.active ? 1 : 0.4, fillOpacity: v.active ? 0.12 : 0.04 }).addTo(map).bindPopup(pop)
-    }
     map.on("click focus", () => map.scrollWheelZoom.enable())
     map.on("mouseout", () => map.scrollWheelZoom.disable())
     map.attributionControl.setPrefix(false)   // drop the Leaflet flag; OSM credit is required, keep it small
     mapRef.current = map
+    layerRef.current = L.layerGroup().addTo(map)
     return () => { map.remove(); mapRef.current = null }
+  }, [])
+
+  // pins and circles, redrawn when a map filter changes
+  useEffect(() => {
+    const layer = layerRef.current
+    if (!layer) return
+    layer.clearLayers()
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+    const keep = (l: MapLine) => opsOn.includes(l.op) && (show === "all" || l.active === (show === "running"))
+    const line = (l: MapLine) => `<div style="opacity:${l.active ? 1 : 0.55}">${esc(l.text)}</div>`
+    const lead = (ls: MapLine[]) => (ls.find((l) => l.active) ?? ls[0]).op
+    const pins = m.places.map((p) => ({ ...p, lines: p.lines.filter(keep) })).filter((p) => p.lines.length)
+      .map((p) => ({ ...p, active: p.lines.some((l) => l.active) }))
+    // running = bright, ended only = dark; ended pins sit underneath
+    for (const p of pins.sort((a, b) => Number(a.active) - Number(b.active))) {
+      L.marker(p.ll, {
+        zIndexOffset: p.active ? 1000 : 0,
+        icon: L.divIcon({ className: "", html: `<div class="map-pin${p.active ? "" : " off"}" style="background:${color(lead(p.lines))}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
+      }).addTo(layer).bindPopup(`<b>${esc(p.name)}</b>${p.lines.map(line).join("")}`)
+        .on("click", () => p.active && !p.province && setDest(p.name))
+    }
+    for (const v of m.provinces) {
+      const ls = v.promos.filter(keep)
+      if (!ls.length) continue
+      const on = ls.some((l) => l.active)
+      L.circle(v.ll, { radius: 9000, color: color(lead(ls)), weight: 1.5, opacity: on ? 1 : 0.4, fillOpacity: on ? 0.12 : 0.04 })
+        .addTo(layer).bindPopup(`<b>${esc(v.name)}</b> · whole province${ls.map(line).join("")}`)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [m])
+  }, [m, show, opsOn])
 
   const rows = useMemo(() => {
     const place = m.places.find((p) => p.name === dest)
@@ -87,6 +107,20 @@ export function PromoMap({ data }: { data: DashboardData }) {
       <h2 className="mb-3 text-[13px] font-medium text-muted-foreground">Where promotions apply, and who is cheapest if I ride now</h2>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <ToggleGroup type="single" size="sm" value={show} onValueChange={(v) => v && setShow(v as typeof show)}>
+              <ToggleGroupItem value="all">All</ToggleGroupItem>
+              <ToggleGroupItem value="running">Running</ToggleGroupItem>
+              <ToggleGroupItem value="ended">Ended</ToggleGroupItem>
+            </ToggleGroup>
+            <ToggleGroup type="multiple" size="sm" value={opsOn} onValueChange={(v) => setOpsOn(v)}>
+              {mapOps.map((o) => (
+                <ToggleGroupItem key={o} value={o} className="gap-1.5">
+                  <OperatorMark logo={ops[o]?.logo ?? null} color={color(o)} size={14} />{o}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </div>
           <div ref={box} className="h-[380px] overflow-hidden rounded-lg border lg:h-[540px]" />
           <p className="mt-2 text-xs text-muted-foreground">Pin = trips to that place · circle = the whole province · bright = running, dark = ended. Click for the offer.</p>
         </div>
