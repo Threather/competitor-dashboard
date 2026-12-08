@@ -98,8 +98,12 @@ function fit(pts: { km: number; fare: number }[]) {
   const xs = [...byKm.keys()].sort((a, b) => a - b), ys = xs.map((x) => byKm.get(x)!)
   const k = xs.length, mx = xs.reduce((a, b) => a + b, 0) / k, my = ys.reduce((a, b) => a + b, 0) / k
   const sxy = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0), sxx = xs.reduce((a, x) => a + (x - mx) ** 2, 0)
-  const perKm = sxy / sxx
-  return { xs, ys, mx, my, sxy, sxx, perKm, base: my - perKm * mx }
+  const perKm = sxy / sxx, base = my - perKm * mx
+  // fit check: R² = 1 − (squared misses ÷ squared spread around the average)
+  const res = xs.map((x, i) => ys[i] - (base + perKm * x))
+  const ssRes = res.reduce((a, e) => a + e * e, 0), ssTot = ys.reduce((a, y) => a + (y - my) ** 2, 0)
+  const avgMiss = res.reduce((a, e) => a + Math.abs(e), 0) / k
+  return { xs, ys, mx, my, sxy, sxx, perKm, base, res, r2: 1 - ssRes / ssTot, avgMiss }
 }
 
 function csv(rows: (string | number)[][]) {
@@ -138,6 +142,11 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
         1 km and more (the cheaper one where two routes are the same distance) and draw the straight line closest to
         them (least squares): its slope is the rate per km, and where it starts at 0 km, less the fee, is the base.
       </p>
+      <p className="mt-3 text-muted-foreground">
+        Pricing model: <b className="font-medium text-foreground">distance-based fare with a minimum fare</b> (piecewise linear).
+        Method for base and per km: <b className="font-medium text-foreground">simple linear regression, ordinary least squares (OLS)</b>,
+        the same as Excel's SLOPE and INTERCEPT.
+      </p>
       <div className="mt-3 rounded-lg border px-4 py-3 font-mono text-[13px] leading-7">
         Fare = larger of (Minimum, Base + Per km × Distance) + Platform fee ({feeAll} assumed; TADA 0)<br />
         Minimum = quote under 1 km − {fee}<br />
@@ -156,7 +165,7 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
           <table className="text-[13px] tabular-nums">
             <thead>
               <tr className="text-xs text-muted-foreground">
-                {["km", "Quoted fare", "km − avg", "fare − avg", "multiply", "(km − avg)²", "Line gives (incl. fee)"].map((h) => (
+                {["km", "Quoted fare", "km − avg", "fare − avg", "multiply", "(km − avg)²", "Line gives (incl. fee)", "Difference"].map((h) => (
                   <th key={h} className="px-3 py-1 text-right font-normal first:pl-0">{h}</th>
                 ))}
               </tr>
@@ -171,6 +180,7 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
                   <td className="px-3 py-1 text-right">{d((x - r.mx) * (r.ys[i] - r.my), 1)}</td>
                   <td className="px-3 py-1 text-right">{d((x - r.mx) ** 2, 2)}</td>
                   <td className="px-3 py-1 text-right text-muted-foreground">{d(r.base + r.perKm * x)}</td>
+                  <td className="px-3 py-1 text-right text-muted-foreground">{r.res[i] > 0 ? "+" : ""}{d(r.res[i])}</td>
                 </tr>
               ))}
               <tr className="border-t text-muted-foreground">
@@ -179,7 +189,7 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
                 <td /><td />
                 <td className="px-3 py-1 text-right">Σ {d(r.sxy, 1)}</td>
                 <td className="px-3 py-1 text-right">Σ {d(r.sxx, 2)}</td>
-                <td />
+                <td /><td className="px-3 py-1 text-right">avg ±{d(r.avgMiss)}</td>
               </tr>
             </tbody>
           </table>
@@ -188,6 +198,10 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
             Per km = {d(r.sxy, 1)} ÷ {d(r.sxx, 2)} = <b className="font-medium">{d(r.perKm)}</b> riel<br />
             Base = {d(r.my, 1)} − {d(r.perKm, 2)} × {d(r.mx, 2)} − {fee} = <b className="font-medium">{d(r.base - fee)}</b> riel
             {!b.baseOk && <span className="text-muted-foreground"> (not shown above: these routes start at {b.km[0]} km)</span>}
+          </p>
+          <p className="mt-2 text-muted-foreground">
+            Fit check: <b className="font-medium text-foreground">R² = {r.r2.toFixed(3)}</b> (1.000 = the line passes through every
+            quote) · the line misses the real quotes by {d(r.avgMiss)} riel on average.
           </p>
         </div>
       )}
