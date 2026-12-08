@@ -199,9 +199,9 @@ def fare_rates():
                                   "kind": "3W" if sv in THREE_W else "4W",
                                   "min": int(short["fare"].min()) - PLATFORM_FEE if len(short) else None,
                                   "base": ft["base"] - PLATFORM_FEE, "perKm": ft["perKm"]})
-            # tuk-tuks first, then cars; cheapest first inside each (by base, or per km where no base)
+            # tuk-tuks first, then cars; cheapest minimum fare first (Kevin, 8 Dec), per km where no minimum
             short_ok = g["km"].min() <= 1
-            items.sort(key=lambda i: (i["kind"], i["base"] if short_ok else i["perKm"], i["perKm"]))
+            items.sort(key=lambda i: (i["kind"], i["min"] if short_ok and i["min"] is not None else i["perKm"], i["base"], i["perKm"]))
             lists[op] = items
         quotes = [{"op": r.op, "service": SHORT.get(r.service, r.service), "route": r.route, "km": r.km, "fare": int(r.fare)}
                   for r in g.assign(o=g["op"].map(list(FARE_COLS).index)).sort_values(["o", "service", "km"]).itertuples()]

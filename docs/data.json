@@ -1,6 +1,6 @@
 {
- "build": "20261208150311",
- "updated": "8 Dec 2026, 3:03 pm",
+ "build": "20261208150453",
+ "updated": "8 Dec 2026, 3:04 pm",
  "latestPost": "8 Dec",
  "running": 22,
  "strip": {
@@ -4149,15 +4149,6 @@
          "perKm": 2202
         },
         {
-         "service": "XL",
-         "full": "Standard XL",
-         "n": 8,
-         "kind": "4W",
-         "min": 7100,
-         "base": 2755,
-         "perKm": 3515
-        },
-        {
          "service": "Comfort",
          "full": "Comfort",
          "n": 8,
@@ -4165,6 +4156,15 @@
          "min": 5600,
          "base": 2837,
          "perKm": 2516
+        },
+        {
+         "service": "XL",
+         "full": "Standard XL",
+         "n": 8,
+         "kind": "4W",
+         "min": 7100,
+         "base": 2755,
+         "perKm": 3515
         }
        ],
        "Grab": [
@@ -4315,6 +4315,15 @@
          "perKm": 1323
         },
         {
+         "service": "EV Car",
+         "full": "EV Car",
+         "n": 8,
+         "kind": "4W",
+         "min": 4400,
+         "base": 2806,
+         "perKm": 2017
+        },
+        {
          "service": "Car",
          "full": "Car",
          "n": 8,
@@ -4331,15 +4340,6 @@
          "min": 5300,
          "base": 2782,
          "perKm": 2275
-        },
-        {
-         "service": "EV Car",
-         "full": "EV Car",
-         "n": 8,
-         "kind": "4W",
-         "min": 4400,
-         "base": 2806,
-         "perKm": 2017
         }
        ],
        "WOWNOW": [
@@ -5010,15 +5010,6 @@
          "perKm": 1129
         },
         {
-         "service": "Comfort",
-         "full": "Comfort",
-         "n": 4,
-         "kind": "4W",
-         "min": 5300,
-         "base": 2750,
-         "perKm": 2850
-        },
-        {
          "service": "Standard",
          "full": "Standard",
          "n": 4,
@@ -5026,6 +5017,15 @@
          "min": 4800,
          "base": 2821,
          "perKm": 2121
+        },
+        {
+         "service": "Comfort",
+         "full": "Comfort",
+         "n": 4,
+         "kind": "4W",
+         "min": 5300,
+         "base": 2750,
+         "perKm": 2850
         },
         {
          "service": "SUV",
@@ -5357,13 +5357,13 @@
          "perKm": 1557
         },
         {
-         "service": "SUV",
-         "full": "SUV",
+         "service": "Standard",
+         "full": "Standard",
          "n": 4,
          "kind": "4W",
-         "min": 5800,
-         "base": 2886,
-         "perKm": 2586
+         "min": 4800,
+         "base": 2957,
+         "perKm": 2057
         },
         {
          "service": "Comfort",
@@ -5375,13 +5375,13 @@
          "perKm": 2786
         },
         {
-         "service": "Standard",
-         "full": "Standard",
+         "service": "SUV",
+         "full": "SUV",
          "n": 4,
          "kind": "4W",
-         "min": 4800,
-         "base": 2957,
-         "perKm": 2057
+         "min": 5800,
+         "base": 2886,
+         "perKm": 2586
         }
        ],
        "Grab": [
@@ -5713,15 +5713,6 @@
       "lists": {
        "PassApp": [
         {
-         "service": "Rormork",
-         "full": "Rormork",
-         "n": 4,
-         "kind": "3W",
-         "min": 3800,
-         "base": 1957,
-         "perKm": 1457
-        },
-        {
          "service": "Rickshaw",
          "full": "Rickshaw",
          "n": 4,
@@ -5729,6 +5720,15 @@
          "min": 2800,
          "base": 1964,
          "perKm": 1064
+        },
+        {
+         "service": "Rormork",
+         "full": "Rormork",
+         "n": 4,
+         "kind": "3W",
+         "min": 3800,
+         "base": 1957,
+         "perKm": 1457
         }
        ],
        "Grab": [
