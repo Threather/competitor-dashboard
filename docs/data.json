@@ -1,6 +1,6 @@
 {
- "build": "20261208153510",
- "updated": "8 Dec 2026, 3:35 pm",
+ "build": "20261208163407",
+ "updated": "8 Dec 2026, 4:34 pm",
  "latestPost": "8 Dec",
  "running": 22,
  "strip": {
@@ -383,7 +383,7 @@
      "sortDate": "2026-11-02",
      "more": [
       "Uses: 2 per week",
-      "Days: Mon-Thu 6am-10pm",
+      "Days: Mon-Thu",
       "For: all riders",
       "No end date printed · last posted 11 Nov"
      ],
@@ -401,7 +401,7 @@
      "offer": "Prize draw",
      "name": "RIDEWIN",
      "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid02Ftrugr1C4xLZRQTFp1GgUQbp9eHujCcH8wFtbQs7YgFG4gkMv17e2SxxoaSTRbPjl",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0CMDimgNqDvDzGUaQNiver1Bo1MzhwyCciYPi8BaVpoedCwRSFdHnuSwSCVzZ613dl",
      "tiers": [
       "all"
      ],
@@ -745,7 +745,8 @@
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl",
      "tiers": [
-      "all"
+      "tuk-tuk",
+      "car"
      ],
      "ends": "7 Nov",
      "isNew": false,
