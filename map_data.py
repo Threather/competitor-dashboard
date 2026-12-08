@@ -27,6 +27,44 @@ PLACES = {
     "Sokha Beach Sihanouk": dict(ll=[10.6083, 103.5133], kind="partner", province=True),
     "Koh Norea": dict(ll=[11.5438, 104.9636]),
 }
+LINKS = Path(__file__).parent / "partner_places_to_locate.xlsx"   # Kevin pastes Google Maps links here
+CACHE = Path(__file__).parent / "data" / "place_coords.json"       # link -> [lat, lng], resolved once
+
+
+def _coords(link):
+    """Google Maps link -> [lat, lng]. Short links (maps.app.goo.gl) are followed once, then cached."""
+    import json, urllib.request
+    cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+    if link in cache:
+        return cache[link]
+    url = link
+    if "goo.gl" in link or "g.co" in link:
+        try:
+            url = urllib.request.urlopen(urllib.request.Request(link, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).geturl()
+        except Exception:
+            return None
+    m = (re.search(r"!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)", url) or re.search(r"@(-?\d+\.\d+),(-?\d+\.\d+)", url)
+         or re.search(r"[?&](?:q|query|ll)=(-?\d+\.\d+),\s*(-?\d+\.\d+)", url))
+    if not m:
+        return None
+    cache[link] = [round(float(m[1]), 6), round(float(m[2]), 6)]
+    CACHE.write_text(json.dumps(cache, indent=1), encoding="utf-8")
+    return cache[link]
+
+
+def _load_links():
+    """Add every row of partner_places_to_locate.xlsx that has a link to PLACES."""
+    if not LINKS.exists():
+        return
+    import openpyxl
+    for row in openpyxl.load_workbook(LINKS, read_only=True).active.iter_rows(min_row=2, values_only=True):
+        name, promo, link = row[1], row[2] or "", row[3]
+        if name and link and str(link).startswith("http"):
+            ll = _coords(str(link).strip())
+            if ll:
+                PLACES[name] = dict(ll=ll, kind="partner")
+
+
 PROVINCES = {"Siem Reap": [13.3633, 103.8564], "Sihanoukville": [10.627, 103.522]}
 DAYS = {"mon": 1, "tue": 2, "wed": 3, "thu": 4, "fri": 5, "sat": 6, "sun": 0}
 
@@ -99,6 +137,7 @@ def _tiers(tier):
 
 def build(promos, today, draws, paid, fmt_date):
     """promos: rows of the promotions table (dicts). Returns the 'map' block of data.json."""
+    _load_links()
     live = [p for p in promos if p["end_date"] >= today and (p["start_date"] or p["first_seen"]) <= today]
     rules, pins, circles, unplaced = [], {}, {}, []
     for p in live:

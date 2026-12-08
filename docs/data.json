@@ -1,7 +1,7 @@
 {
- "build": "20261207170808",
- "updated": "7 Dec 2026, 5:08 pm",
- "latestPost": "7 Dec",
+ "build": "20261208100608",
+ "updated": "8 Dec 2026, 10:06 am",
+ "latestPost": "8 Dec",
  "running": 22,
  "strip": {
   "cells": [
@@ -28,10 +28,39 @@
    "note": null,
    "promos": [
     {
+     "offer": "4,000 riel off",
+     "name": "PASSAPPABA",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid02ERTbmbSXvhJcFrqbpV2fZo3s2UAFYPrxCwyFMB9Chjhb5GmCM3FGZ9xMAU1DiEfml",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": null,
+     "isNew": true,
+     "date": "7 Dec",
+     "since": false,
+     "sortDate": "2026-12-07",
+     "more": [
+      "Uses: 2",
+      "For: all riders",
+      "No end date printed · last posted 7 Dec"
+     ],
+     "scope": "destination",
+     "place": "ABA Bank branches",
+     "startISO": "2026-12-07",
+     "endISO": "2027-01-06",
+     "ended": false,
+     "endedOn": "6 Jan 2027",
+     "month": 8000,
+     "monthHow": "4,000 × 2 uses",
+     "stripOk": false
+    },
+    {
      "offer": "3,000 riel off",
      "name": "LOVESR",
      "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid037mqUkHHxk1FuFXjurTVhiN7v6NA7BkGagcDZX48ijqFyxuCC4ik8eSWM7hYjxkL2l",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid023kEmGU6Q4y9oFJ1Qn7Gg8GtD6u8KwVPgQSemVzN7NRGRvzPq4p3BoYFACkhEYdjyl",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -49,7 +78,7 @@
      "place": "Siem Reap",
      "startISO": "2026-12-05",
      "endISO": "2026-12-07",
-     "ended": false,
+     "ended": true,
      "endedOn": "7 Dec",
      "month": 6000,
      "monthHow": "3,000 × 2 uses",
@@ -373,7 +402,7 @@
      "offer": "Prize draw",
      "name": "RIDEWIN",
      "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid02Pmo7uaB8XjyHYMwFFXXo1NkdgPtEMLYRuxbxzEMyYZSrZc5pLXysaDbggTwzFtdCl",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid02Ftrugr1C4xLZRQTFp1GgUQbp9eHujCcH8wFtbQs7YgFG4gkMv17e2SxxoaSTRbPjl",
      "tiers": [
       "all"
      ],
@@ -604,7 +633,7 @@
      "offer": "3,000 riel off",
      "name": "DAYOFF",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid0vKqgmHQPgeTWT2KFa5G2d4FpVxxDPUwGNRd7YGiRmbmeiEqfnd889U1NhjFAE12Kl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02zBHPwxLDY7UMwtkr5rJqZ7qM7MUa5tiZD8vyM1VoS9wfmAE7zq7A6vWTNmLrvUSMl",
      "tiers": [
       "tuk-tuk",
       "bike"
@@ -826,7 +855,7 @@
      "offer": "70% off · max 7,000",
      "name": "GRABFIRST",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid0vKqgmHQPgeTWT2KFa5G2d4FpVxxDPUwGNRd7YGiRmbmeiEqfnd889U1NhjFAE12Kl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02zBHPwxLDY7UMwtkr5rJqZ7qM7MUa5tiZD8vyM1VoS9wfmAE7zq7A6vWTNmLrvUSMl",
      "tiers": [
       "tuk-tuk",
       "car",
@@ -855,7 +884,7 @@
      "offer": "70% off · max 3,000",
      "name": "GRABBIKE",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid02b7ncjt6Mo96t7uMT1opkaAVqgsgf1xghQJq2g6aL914zyrrLB1dtdgb8X8kWyyJal",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0Xa9RpiTzwph63UULBLPmK7dvkm3MNV4FrrpJS79Dik5z78c744HnMMmdXPSGz1XBl",
      "tiers": [
       "bike"
      ],
@@ -980,7 +1009,7 @@
       "all"
      ],
      "ends": "30 Nov",
-     "isNew": true,
+     "isNew": false,
      "date": "30 Nov",
      "since": false,
      "sortDate": "2026-11-30",
@@ -1007,7 +1036,7 @@
       "all"
      ],
      "ends": null,
-     "isNew": true,
+     "isNew": false,
      "date": "30 Nov",
      "since": false,
      "sortDate": "2026-11-30",
@@ -1112,7 +1141,7 @@
      "offer": "80% off · max 3,000",
      "name": "TADACAR80",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02Lrr8i3bnLqrYWTwzRVxWDTzzByGcUjwPAGp4ma86WR49ZxSGQVQ3budAx5tQksjul",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0HKCwnsyRVb1BPXg9aFPGfdtLCVKAjVid38WmtMeWDPaEzyfXvWB8NTZmarCDPB5gl",
      "tiers": [
       "car"
      ],
@@ -1122,7 +1151,7 @@
      "since": false,
      "sortDate": "2026-11-16",
      "more": [
-      "Uses: 5, max 2 a day",
+      "Uses: 5",
       "Days: weekend",
       "For: existing riders",
       "No end date printed · last posted 5 Dec"
@@ -1170,7 +1199,7 @@
      "offer": "Prize draw",
      "name": "TADAWIN2",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02t66dxXX5C5k845F9FhXuZs5VaPEJevfdSSE2JrhT1oaP3d968uTvG4MK7wkv1HBjl",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02Ub9zZERj8zD4jNN5m1jU2M47aHWRHghVLU7MF3oDDN96yP41VyQoRxvxAUsVjrHDl",
      "tiers": [
       "all"
      ],
@@ -1181,14 +1210,14 @@
      "sortDate": "2026-11-07",
      "more": [
       "For: all riders",
-      "No end date printed · last posted 3 Dec"
+      "No end date printed · last posted 7 Dec"
      ],
      "scope": "anywhere",
      "place": null,
      "startISO": "2026-11-07",
-     "endISO": "2027-01-02",
+     "endISO": "2027-01-06",
      "ended": false,
-     "endedOn": "2 Jan 2027",
+     "endedOn": "6 Jan 2027",
      "month": null,
      "monthHow": null,
      "stripOk": false
@@ -1350,13 +1379,13 @@
      "offer": "10% off",
      "name": "Telegram sign-up",
      "isCode": false,
-     "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid02zNrhMG8pkM4F6wUnQ7hpWk8taSpWGQH4HYZ5ca2KwaTUuSKvyrdcBFBifTjtjvBal",
+     "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid02zWWDKdAYvrKUMmmKE2JijTGNZRa1b6P6jvfGfb6V1Va4F6scu1ANtvHcNfGZt7Uxl",
      "tiers": [
       "tuk-tuk",
       "car"
      ],
      "ends": null,
-     "isNew": true,
+     "isNew": false,
      "date": "30 Nov",
      "since": false,
      "sortDate": "2026-11-30",
@@ -1515,7 +1544,7 @@
    ]
   }
  ],
- "today": "2026-12-07",
+ "today": "2026-12-08",
  "historyFrom": "2026-11-01",
  "map": {
   "fares": {
@@ -1629,7 +1658,7 @@
     ],
     "newOnly": false,
     "where": null,
-    "uses": "5 uses, max 2 a day",
+    "uses": "5 uses",
     "ends": "4 Jan 2027"
    },
    {
@@ -1793,10 +1822,6 @@
       "text": "BIKEDEC · 30% off, max 1,000"
      },
      {
-      "op": "PassApp",
-      "text": "LOVESR · 3,000 off"
-     },
-     {
       "op": "TADA",
       "text": "GLOWINGNIGHT · 70% off, max 2,000"
      }
@@ -1843,7 +1868,8 @@
    "Woodland International School"
   ],
   "unplaced": [
-   "emart24 stores (PassApp EMART24)"
+   "emart24 stores (PassApp EMART24)",
+   "ABA Bank branches (PassApp PASSAPPABA)"
   ]
  },
  "footer": "Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since 1 Nov, when collection of the artwork began. Codes with no printed end date stay listed 30 days after their last post."

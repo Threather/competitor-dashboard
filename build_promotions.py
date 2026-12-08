@@ -65,6 +65,7 @@ SCOPE = {
     ("Grab", "RUNWITHGRAB"): ("province", "Siem Reap"),
     ("Grab", "OMTUK26"): ("province", "Provinces only"),
     ("PassApp", "EMART24"): ("destination", "emart24 stores"),
+    ("PassApp", "PASSAPPABA"): ("destination", "ABA Bank branches"),
     ("PassApp", "FRANCOPHONIE"): ("destination", "Koh Pich expo"),
     ("PassApp", "GO2BUS"): ("destination", "Bus stations"),
     ("PassApp", "KHEXPO"): ("destination", "Koh Pich expo"),
