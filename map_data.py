@@ -131,6 +131,8 @@ BIKES = {"TADA Bike", "Standard Bike"}
 # every operator. Minimum = the under-1 km quote minus the fee; base = the line's 0-km price minus the fee. The calculator still uses
 # the full fitted price (fee included), so its totals do not change.
 PLATFORM_FEE = 200
+# TADA charges riders no platform fee -- it takes its commission when the driver cashes out (Kevin, 8 Dec).
+FEE = {"TADA": 0}
 SHORT = {"Standard Car 4 seater": "Standard 4-seat", "Standard Car 6 seater": "Standard 6-seat",
          "Premium Car 4 Seater": "Premium 4-seat", "Premium Car Executive": "Premium Executive",
          "Premium EV ( Electric Vehicle)": "Premium EV", "Tuk Tuk pet friendly": "Tuk Tuk pet",
@@ -197,8 +199,9 @@ def fare_rates():
                     ft = _fit(long, "km", "fare")
                     items.append({"service": SHORT.get(sv, sv), "full": sv, "n": int(len(t)),
                                   "kind": "3W" if sv in THREE_W else "4W",
-                                  "min": int(short["fare"].min()) - PLATFORM_FEE if len(short) else None,
-                                  "base": ft["base"] - PLATFORM_FEE, "perKm": ft["perKm"]})
+                                  "min": int(short["fare"].min()) - FEE.get(op, PLATFORM_FEE) if len(short) else None,
+                                  "base": ft["base"] - FEE.get(op, PLATFORM_FEE), "perKm": ft["perKm"],
+                                  "fee": FEE.get(op, PLATFORM_FEE)})
             # tuk-tuks first, then cars; cheapest minimum fare first (Kevin, 8 Dec), per km where no minimum
             short_ok = g["km"].min() <= 1
             items.sort(key=lambda i: (i["kind"], i["min"] if short_ok and i["min"] is not None else i["perKm"], i["base"], i["perKm"]))

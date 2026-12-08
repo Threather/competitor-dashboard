@@ -59,6 +59,7 @@ export interface FareCell {
   full: string
   kind: "3W" | "4W"
   min: number | null
+  fee: number
   n: number
   base: number
   perKm: number

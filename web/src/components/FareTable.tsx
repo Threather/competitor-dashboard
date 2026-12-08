@@ -29,7 +29,7 @@ export function FareTable({ data }: { data: DashboardData }) {
         )}
       </div>
       <p className="mt-4 text-[13px] text-muted-foreground">
-        Minimum fare, base fare and riel per km, {f.date} · {block.routes} routes, {block.km[0]}–{block.km[1]} km · before discount · all exclude an assumed {f.fee} riel platform fee
+        Minimum fare, base fare and riel per km, {f.date} · {block.routes} routes, {block.km[0]}–{block.km[1]} km · before discount · all exclude an assumed {f.fee} riel platform fee (TADA charges none)
         {!block.baseOk && " · per km only, no routes under 1 km to measure minimum or base"}
       </p>
       {block && <Block b={block} cols={f.operators} ops={ops} />}
@@ -113,7 +113,7 @@ function download(name: string, text: string) {
   document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url)
 }
 
-function Method({ b, date, fee, all }: { b: FareBlock; date: string; fee: number; all: FareBlock[] }) {
+function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee: number; all: FareBlock[] }) {
   // same order as the lists above: PassApp first, tuk-tuks before cars
   const pairs = useMemo(() => Object.entries(b.lists).flatMap(([o, items]) => items.map((i) => `${o}|${i.service}`)), [b])
   const [pick, setPick] = useState(pairs[0] ?? "")
@@ -121,6 +121,7 @@ function Method({ b, date, fee, all }: { b: FareBlock; date: string; fee: number
   const mine = b.quotes.filter((q) => q.op === op && q.service === service)
   const r = fit(mine.filter((q) => q.km >= 1))
   const under = mine.filter((q) => q.km < 1).sort((x, y) => x.fare - y.fare)[0]
+  const fee = (b.lists[op] ?? []).find((i) => i.service === service)?.fee ?? feeAll
   const d = (x: number, p = 0) => x.toLocaleString("en-US", { maximumFractionDigits: p, minimumFractionDigits: p })
   const head = ["Date", "Location", "Route", "km", "Operator", "Vehicle", "Quoted fare (riel)"]
   const rows = (bs: FareBlock[]) => bs.flatMap((x) => x.quotes.map((q) => [date, x.name, q.route, q.km, q.op, q.service, q.fare]))
@@ -132,13 +133,13 @@ function Method({ b, date, fee, all }: { b: FareBlock; date: string; fee: number
       <p className="mt-2 text-muted-foreground leading-relaxed">
         Each app charges the larger of a <b className="font-medium text-foreground">minimum fare</b> and
         {" "}<b className="font-medium text-foreground">base fare + rate per km × distance</b>, plus a platform fee. We don't
-        know each app's fee, so we assume {fee} riel for every operator. Trips under 1 km only ever pay the minimum,
+        know each app's fee, so we assume {feeAll} riel for every operator except TADA, which charges riders none (it takes its commission when the driver cashes out). Trips under 1 km only ever pay the minimum,
         so the minimum is today's under-1 km quote less the fee. For base and per km we take the quotes on routes of
         1 km and more (the cheaper one where two routes are the same distance) and draw the straight line closest to
         them (least squares): its slope is the rate per km, and where it starts at 0 km, less the fee, is the base.
       </p>
       <div className="mt-3 rounded-lg border px-4 py-3 font-mono text-[13px] leading-7">
-        Fare = larger of (Minimum, Base + Per km × Distance) + Platform fee ({fee}, assumed)<br />
+        Fare = larger of (Minimum, Base + Per km × Distance) + Platform fee ({feeAll} assumed; TADA 0)<br />
         Minimum = quote under 1 km − {fee}<br />
         Per km = Σ (km − average km) × (fare − average fare) ÷ Σ (km − average km)²   (routes ≥ 1 km)<br />
         Base = average fare − Per km × average km − {fee}
