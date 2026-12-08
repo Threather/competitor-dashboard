@@ -3,8 +3,8 @@
 Python decides every rule here; the app only does price - discount for the distance picked.
 
 Prices: least-squares fit on the MINIMUM quoted fare at each distance, Phnom Penh routes only,
-before discount, no fees. Source: All City Pricing Study.xlsx, sheet All Province, last WINDOW_DAYS
-days. 3W = PassApp Rickshaw / Grab Tuk Tuk / TADA Tuk Tuk; 4W = PassApp Standard / Grab Standard
+before discount, no fees. Source: All City Pricing Study.xlsx, sheet All Province, latest day
+only (WINDOW_DAYS = 1). 3W = PassApp Rickshaw / Grab Tuk Tuk / TADA Tuk Tuk; 4W = PassApp Standard / Grab Standard
 Car 4 seater / TADA Car.
 """
 import re
@@ -17,7 +17,7 @@ WF = r"C:\Users\user\OneDrive - PASSAPP TECHNOLOGIES CO LTD\My Files\Working fil
 V2 = WF + r"\Fare Fee Tracking\New search\competitor_fare_collection_v2.xlsx"
 COMBINED = r"C:\Kevin\Connection_working file\fare_combined.xlsx"
 STUDY = WF + r"\All City Pricing Study.xlsx"   # Product Ops > Fare_Study_List, saved locally
-WINDOW_DAYS = 8                    # the last week of collection
+WINDOW_DAYS = 1                    # latest collection day only (Kevin, 8 Dec)
 PRICED = ["PassApp", "Grab", "TADA"]
 
 # Pins. Coordinates from OpenStreetMap; add partner places here as they are located.
@@ -93,7 +93,7 @@ def _fit(df, dcol, fcol):
 
 
 def fares():
-    """Latest week of the pricing study (All Province sheet), Phnom Penh only."""
+    """Latest collection day of the pricing study (All Province sheet), Phnom Penh only."""
     tmp = Path(tempfile.gettempdir()) / "all_city_pricing_copy.xlsx"
     try:
         shutil.copyfile(STUDY, tmp)
@@ -111,8 +111,10 @@ def fares():
         for op, col in (("PassApp", "PA Fare"), ("Grab", "Grab Fare"), ("TADA", "Tada Fare")):
             t = s.assign(**{col: pd.to_numeric(s[col], errors="coerce")}).dropna(subset=[col])
             if t["Distance (KM)"].nunique() >= 3:
+                lo, hi = t["Report Date"].min(), t["Report Date"].max()
+                day = lambda x: f"{x.day} {x:%b}"
                 out[tier][op] = _fit(t, "Distance (KM)", col) | {
-                    "src": f"{t['Report Date'].min().day} {t['Report Date'].min():%b}–{t['Report Date'].max().day} {t['Report Date'].max():%b}"}
+                    "src": day(hi) if lo == hi else f"{day(lo)}–{day(hi)}"}
     return out
 
 
