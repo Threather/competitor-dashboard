@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import type { DashboardData, FareBlock, FareCell } from "@/types"
 import { OperatorMark } from "./OperatorMark"
@@ -33,6 +33,7 @@ export function FareTable({ data }: { data: DashboardData }) {
         {!block.baseOk && " · per km only, no routes under 1 km to measure minimum or base"}
       </p>
       {block && <Block b={block} cols={f.operators} ops={ops} />}
+      {block && <FareChart key={"c" + block.code} b={block} cols={f.operators} ops={ops} />}
       {block && <Method key={block.code} b={block} date={f.date} fee={f.fee} all={f.sections.flatMap((x) => x.blocks)} />}
     </section>
   )
@@ -213,6 +214,117 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
           className="h-8 rounded-md border px-3 text-[13px] hover:bg-muted">Download all locations (CSV)</button>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">Every quote collected {date}, one row each. In Excel, on the routes of 1 km and more, =SLOPE(fares, km) gives the per km and =INTERCEPT(fares, km) − {fee} the base.</p>
+    </div>
+  )
+}
+
+// Price by distance, one line per operator. Real quotes as dots, joined in km order.
+// Each operator's main tier: tuk-tuk, or its standard 4-seat car.
+const MAIN = {
+  "3W": { PassApp: "Rickshaw", Grab: "Tuk Tuk", TADA: "Tuk Tuk", WOWNOW: "Tuktuk", Limi: "Tuktuk" },
+  "4W": { PassApp: "Standard", Grab: "Standard 4-seat", TADA: "Car", WOWNOW: "", Limi: "Standard" },
+} as Record<"3W" | "4W", Record<string, string>>
+
+function FareChart({ b, cols, ops }: {
+  b: FareBlock; cols: string[]; ops: Record<string, { logo: string | null; color: string }>
+}) {
+  const [kind, setKind] = useState<"3W" | "4W">("3W")
+  const series = cols.map((o) => {
+    const byKm = new Map<number, number>()
+    for (const q of b.quotes) if (q.op === o && q.service === MAIN[kind][o]) byKm.set(q.km, Math.min(byKm.get(q.km) ?? Infinity, q.fare))
+    return { op: o, service: MAIN[kind][o], pts: [...byKm].sort((x, y) => x[0] - y[0]) }
+  }).filter((x) => x.pts.length)
+  const avail = series.map((x) => x.op)
+  const [on, setOn] = useState<string[]>(avail)
+  const shown = series.filter((x) => on.includes(x.op))
+
+  const box = useRef<HTMLDivElement>(null)
+  const [W, setW] = useState(800)
+  useEffect(() => {
+    if (!box.current) return
+    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width))
+    ro.observe(box.current)
+    return () => ro.disconnect()
+  }, [])
+  const [hover, setHover] = useState<number | null>(null)
+
+  const H = 320, L = 56, R = 120, T = 12, B = 32
+  const all = shown.flatMap((x) => x.pts)
+  const xMax = Math.max(...all.map((p) => p[0]), 1), yMax = Math.max(...all.map((p) => p[1]), 1)
+  const step = yMax > 40000 ? 10000 : yMax > 15000 ? 5000 : 2000
+  const yTop = Math.ceil(yMax / step) * step
+  const X = (k: number) => L + (k / xMax) * (W - L - R), Y = (v: number) => T + (1 - v / yTop) * (H - T - B)
+  const kms = [...new Set(all.map((p) => p[0]))].sort((a, b) => a - b)
+  const near = hover == null ? null : kms.reduce((a, k) => (Math.abs(X(k) - hover) < Math.abs(X(a) - hover) ? k : a), kms[0])
+
+  // end labels, nudged apart so they never overlap
+  const ends = shown.map((x) => ({ op: x.op, y: Y(x.pts[x.pts.length - 1][1]) })).sort((a, b) => a.y - b.y)
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14
+
+  return (
+    <div className="mt-12">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-sm font-medium">Price by distance <span className="font-normal text-muted-foreground">· quoted fares, before discount</span></h3>
+        <div className="flex flex-wrap items-center gap-3">
+          <ToggleGroup type="single" size="sm" value={kind} onValueChange={(v) => { if (v) { setKind(v as "3W" | "4W"); setOn(cols) } }}>
+            <ToggleGroupItem value="3W">Tuk-tuk</ToggleGroupItem>
+            <ToggleGroupItem value="4W">Car</ToggleGroupItem>
+          </ToggleGroup>
+          <ToggleGroup type="multiple" size="sm" value={on} onValueChange={setOn}>
+            {avail.map((o) => (
+              <ToggleGroupItem key={o} value={o} className="gap-1.5">
+                <OperatorMark logo={ops[o]?.logo ?? null} color={ops[o]?.color ?? "#85858e"} size={14} />{o}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </div>
+      </div>
+      <div ref={box} className="relative mt-3" onMouseLeave={() => setHover(null)}>
+        {shown.length === 0 ? <p className="py-10 text-sm text-muted-foreground">Pick at least one operator.</p> : (
+          <svg width={W} height={H} className="block" onMouseMove={(e) => setHover(e.clientX - e.currentTarget.getBoundingClientRect().left)}>
+            {Array.from({ length: yTop / step + 1 }, (_, i) => i * step).map((v) => (
+              <g key={v}>
+                <line x1={L} x2={W - R} y1={Y(v)} y2={Y(v)} stroke="#27272a" />
+                <text x={L - 8} y={Y(v) + 4} textAnchor="end" fontSize="11" fill="#71717a">{v.toLocaleString("en-US")}</text>
+              </g>
+            ))}
+            {kms.map((k) => (
+              <text key={k} x={X(k)} y={H - 10} textAnchor="middle" fontSize="11" fill="#71717a">{k}</text>
+            ))}
+            <text x={W - R} y={H - 10} textAnchor="start" dx="8" fontSize="11" fill="#71717a">km</text>
+            {near != null && <line x1={X(near)} x2={X(near)} y1={T} y2={H - B} stroke="#52525b" strokeDasharray="3 3" />}
+            {shown.map((x) => (
+              <g key={x.op}>
+                <polyline fill="none" stroke={ops[x.op]?.color} strokeWidth={2} strokeLinejoin="round"
+                  points={x.pts.map(([k, v]) => `${X(k)},${Y(v)}`).join(" ")} />
+                {x.pts.map(([k, v]) => (
+                  <circle key={k} cx={X(k)} cy={Y(v)} r={near === k ? 5 : 3.5} fill={ops[x.op]?.color} stroke="#09090b" strokeWidth={2} />
+                ))}
+              </g>
+            ))}
+            {ends.map((e) => (
+              <text key={e.op} x={W - R + 8} y={e.y + 4} fontSize="12" fill="#d4d4d8">{e.op}</text>
+            ))}
+          </svg>
+        )}
+        {near != null && shown.length > 0 && (
+          <div className="pointer-events-none absolute top-2 rounded-md border bg-background/95 px-3 py-2 text-xs shadow"
+            style={{ left: Math.min(X(near) + 12, W - 190) }}>
+            <div className="mb-1 font-medium">{near} km</div>
+            {shown.map((x) => ({ x, v: x.pts.find((p) => p[0] === near)?.[1] }))
+              .filter((r) => r.v != null).sort((a, b) => a.v! - b.v!)
+              .map(({ x, v }) => (
+                <div key={x.op} className="flex items-center justify-between gap-4">
+                  <span className="flex items-center gap-1.5"><i className="inline-block size-2 rounded-full" style={{ background: ops[x.op]?.color }} />{x.op} <span className="text-muted-foreground">{x.service}</span></span>
+                  <span className="tabular-nums">{v!.toLocaleString("en-US")}</span>
+                </div>
+              ))}
+          </div>
+        )}
+      </div>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Each dot is a real quote; lines join them in distance order. {kind === "3W" ? "Each operator's standard tuk-tuk." : "Each operator's standard 4-seat car."} Hover for the prices at that distance.
+      </p>
     </div>
   )
 }
