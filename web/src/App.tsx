@@ -48,7 +48,7 @@ export default function App() {
         <PromoMap data={data} />
       </>) : <FareTable data={data} />}
 
-      <footer className="mt-14 text-xs text-muted-foreground">{data.footer}</footer>
+      {tab === "promotion" && <footer className="mt-14 text-xs text-muted-foreground">{data.footer}</footer>}
       <UpdateNotice build={data.build} />
     </div>
   )

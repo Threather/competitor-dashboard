@@ -54,26 +54,26 @@ export interface DashboardData {
   fare: FareData
 }
 
-export interface FareRow {
-  loc: string
-  locName: string
-  route: string
-  from: string
-  to: string
-  km: number
-  vt: string
-  tier: string
-  tierKey: string
-  service: Record<string, string | null>
-  fare: Record<string, number | null>
+export interface FareCell {
+  service: string
+  n: number
+  base: number
+  perKm: number
+}
+
+export interface FareBlock {
+  code: string
+  name: string
+  km: [number, number]
+  routes: number
+  baseOk: boolean
+  rows: { tier: string; passapp: string; cells: Record<string, FareCell[]> }[]
 }
 
 export interface FareData {
   date: string
-  locations: { code: string; name: string }[]
-  tiers: string[]
   operators: string[]
-  rows: FareRow[]
+  sections: { key: string; name: string; blocks: FareBlock[] }[]
 }
 
 export interface MapRule {

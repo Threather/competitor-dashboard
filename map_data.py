@@ -118,29 +118,36 @@ TIER_ORDER = ["Rickshaw", "Economy", "Standard", "Comfort", "Standard XL", "Prem
 TIER_NAME = {"Rickshaw": "Tuk-tuk", "Standard XL": "XL"}
 
 
-def fare_table():
-    """Every quote in today's sheet, as printed: one row per route x tier, operators as columns."""
+SECTIONS = [("airport", "Airport", ["KTI"]), ("pp", "Phnom Penh", ["PP"]),
+            ("province", "Province", ["SR", "SHV", "KP", "BTB", "PPT", "BV"])]
+
+
+def fare_rates():
+    """Base + per km for every PassApp vehicle, and the matching tier of each other operator,
+    per location, fitted to today's quotes (least squares on the cheapest quote per distance)."""
     d = _study()
     d = d[d["Report Date"] == d["Report Date"].max()]
-    rows = []
-    for _, r in d.iterrows():
-        tier = r["Service type Passapp"] if isinstance(r["Service type Passapp"], str) else "Other"
-        rows.append({
-            "loc": r["Location"], "locName": LOCATIONS.get(r["Location"], r["Location"]),
-            "route": r["route id"], "from": str(r["Pickup Search"]).strip(), "to": str(r["Dropoff Search"]).strip(),
-            "km": float(r["Distance (KM)"]), "vt": r["Vehicle Type"],
-            "tier": TIER_NAME.get(tier, tier), "tierKey": tier,
-            "service": {o: (r[c] if isinstance(r[c], str) else None) for o, c in SERVICE_COLS.items()},
-            "fare": {o: (None if pd.isna(r[c]) else int(r[c])) for o, c in FARE_COLS.items()},
-        })
     rank = {t: i for i, t in enumerate(TIER_ORDER)}
-    locs = [k for k in LOCATIONS if any(x["loc"] == k for x in rows)]
-    rows.sort(key=lambda x: (locs.index(x["loc"]) if x["loc"] in locs else 99, rank.get(x["tierKey"], 99), x["km"]))
-    ops = [o for o in FARE_COLS if any(x["fare"][o] for x in rows)]
+    blocks = {}
+    for loc, g in d.groupby("Location"):
+        rows = []
+        for tier, t in sorted(g.groupby("Service type Passapp"), key=lambda x: rank.get(x[0], 99)):
+            cells = {}
+            for op, fcol in FARE_COLS.items():
+                scol = SERVICE_COLS[op]
+                for svc, u in t.dropna(subset=[fcol]).groupby(t[scol].fillna(tier if op == "PassApp" else "?")):
+                    if u["Distance (KM)"].nunique() >= 2:
+                        cells.setdefault(op, []).append({"service": svc, "n": int(len(u))} | _fit(u, "Distance (KM)", fcol))
+            rows.append({"tier": TIER_NAME.get(tier, tier), "passapp": tier, "cells": cells})
+        km = g["Distance (KM)"]
+        blocks[loc] = {"code": loc, "name": LOCATIONS.get(loc, loc), "km": [float(km.min()), float(km.max())],
+                       "routes": int(g["route id"].nunique()), "rows": rows,
+                       # base = price at 0 km; only trustworthy when short routes were measured
+                       "baseOk": bool(km.min() <= 1)}
     day = d["Report Date"].max()
-    return {"date": f"{day.day} {day:%b %Y}", "locations": [{"code": k, "name": LOCATIONS[k]} for k in locs],
-            "tiers": [TIER_NAME.get(t, t) for t in TIER_ORDER if any(x["tierKey"] == t for x in rows)],
-            "operators": ops, "rows": rows}
+    return {"date": f"{day.day} {day:%b %Y}", "operators": list(FARE_COLS),
+            "sections": [{"key": k, "name": n, "blocks": [blocks[c] for c in codes if c in blocks]}
+                         for k, n, codes in SECTIONS]}
 
 
 def fares():
