@@ -56,6 +56,8 @@ export interface DashboardData {
 
 export interface FareCell {
   service: string
+  full: string
+  kind: "3W" | "4W"
   n: number
   base: number
   perKm: number

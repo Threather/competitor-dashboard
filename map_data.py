@@ -127,6 +127,12 @@ FROM_COMBINED = {"PassApp": "PassApp", "TADA": "TADA"}
 ORDER = {"PassApp": ["Rickshaw", "Rormork", "Economy", "Standard", "Comfort", "Standard XL", "SUV", "Premium"],
          "TADA": ["Tuk Tuk", "TukTuk Large", "ONiON T1 (E-tuktuk)", "Remorque", "Car", "EV Car", "SUV"]}
 BIKES = {"TADA Bike", "Standard Bike"}
+SHORT = {"Standard Car 4 seater": "Standard 4-seat", "Standard Car 6 seater": "Standard 6-seat",
+         "Premium Car 4 Seater": "Premium 4-seat", "Premium Car Executive": "Premium Executive",
+         "Premium EV ( Electric Vehicle)": "Premium EV", "Tuk Tuk pet friendly": "Tuk Tuk pet",
+         "ONiON T1 (E-tuktuk)": "ONiON e-tuktuk", "Standard XL": "XL"}
+THREE_W = {"Rickshaw", "Rormork", "Tuk Tuk", "Tuk Tuk more space", "Tuk Tuk pet friendly", "TukTuk Large",
+           "ONiON T1 (E-tuktuk)", "Remorque", "Tuktuk"}
 
 
 def _copy(src, name):
@@ -181,7 +187,9 @@ def fare_rates():
             for sv in sorted(u["service"].unique(), key=lambda x: order.index(x) if x in order else 99):
                 t = u[u["service"] == sv]
                 if t["km"].nunique() >= 2:
-                    items.append({"service": sv, "n": int(len(t))} | _fit(t, "km", "fare"))
+                    items.append({"service": SHORT.get(sv, sv), "full": sv, "n": int(len(t)),
+                                  "kind": "3W" if sv in THREE_W else "4W"} | _fit(t, "km", "fare"))
+            items.sort(key=lambda i: i["kind"])        # tuk-tuks first, then cars
             lists[op] = items
         blocks[loc] = {"code": loc, "name": LOCATIONS.get(loc, loc), "km": [g["km"].min(), g["km"].max()],
                        "routes": int(g["route"].nunique()), "baseOk": bool(g["km"].min() <= 1), "lists": lists}
