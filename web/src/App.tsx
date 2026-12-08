@@ -27,7 +27,7 @@ export default function App() {
       <header className="flex items-center gap-3.5">
         <img src="logo-passapp.png" alt="PassApp" width={40} height={40} className="rounded-[10px]" />
         <div>
-          <h1 className="text-xl font-semibold">Ride-hailing promotions</h1>
+          <h1 className="text-xl font-semibold">{tab === "fare" ? "Ride-hailing fare" : "Ride-hailing promotions"}</h1>
           <p className="text-[13px] text-muted-foreground">
             Updated {data.updated} · posts collected to {data.latestPost}
           </p>
