@@ -66,6 +66,8 @@ def offer_line(p):
         return PAID[p["promo_key"]]
     if p["promo_key"] in DRAWS:
         return "Prize draw"
+    if p["discount_pct"] == 100 and not p["cap_riel"]:
+        return f"{p['uses']} free rides" if p["uses"] else "Free rides"
     if p["discount_pct"] and p["cap_riel"]:
         return f"{p['discount_pct']:g}% off · max {num(p['cap_riel'])}"
     if p["discount_pct"]:
@@ -85,6 +87,23 @@ def tiers(t):
 def audience(a):
     a = (a or "").lower()
     return "new" if "new" in a and "existing" not in a else "all"
+
+
+def who(a):
+    """Short 'For' label for the details table: (label, restricted?)."""
+    t = (a or "").strip()
+    l = t.lower()
+    if not t or l.startswith("all"):
+        return "All riders", False
+    if "new" in l and "existing" not in l:
+        return "New riders", True
+    short = {"oriental bank mastercard holders": "Oriental Bank cardholders",
+             "riders who register on telegram": "Telegram sign-ups"}
+    if l in short:
+        return short[l], True
+    if l.startswith("existing"):
+        return "Existing riders", True
+    return t[0].upper() + t[1:], True
 
 
 def uses_n(u):
@@ -207,6 +226,8 @@ def promo(p):
         "tiers": tiers(p["tier"]),
         "ends": None if p["end_estimated"] else fmt_date(p["end_date"]),
         "isNew": p["first_seen"] >= new_cut,
+        "who": who(p["audience"])[0],
+        "whoLimited": who(p["audience"])[1],
         "isAd": "ads/library" in (post_link(p) or ""),   # seen only in the Meta Ad Library
         "date": fmt_date(p["start_date"] if since else p["first_seen"]),
         "since": since,
