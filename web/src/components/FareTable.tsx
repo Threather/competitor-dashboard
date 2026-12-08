@@ -29,11 +29,11 @@ export function FareTable({ data }: { data: DashboardData }) {
         )}
       </div>
       <p className="mt-4 text-[13px] text-muted-foreground">
-        Base fare and riel per km, {f.date} · {block.routes} routes, {block.km[0]}–{block.km[1]} km · before discount, no fees
+        Base fare and riel per km, {f.date} · {block.routes} routes, {block.km[0]}–{block.km[1]} km · before discount · base excludes an assumed {f.fee} riel platform fee
         {!block.baseOk && " · per km only, no short routes to measure a base fare"}
       </p>
       {block && <Block b={block} cols={f.operators} ops={ops} />}
-      {block && <Method key={block.code} b={block} date={f.date} all={f.sections.flatMap((x) => x.blocks)} />}
+      {block && <Method key={block.code} b={block} date={f.date} fee={f.fee} all={f.sections.flatMap((x) => x.blocks)} />}
     </section>
   )
 }
@@ -111,7 +111,7 @@ function download(name: string, text: string) {
   document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url)
 }
 
-function Method({ b, date, all }: { b: FareBlock; date: string; all: FareBlock[] }) {
+function Method({ b, date, fee, all }: { b: FareBlock; date: string; fee: number; all: FareBlock[] }) {
   // same order as the lists above: PassApp first, tuk-tuks before cars
   const pairs = useMemo(() => Object.entries(b.lists).flatMap(([o, items]) => items.map((i) => `${o}|${i.service}`)), [b])
   const [pick, setPick] = useState(pairs[0] ?? "")
@@ -128,13 +128,14 @@ function Method({ b, date, all }: { b: FareBlock; date: string; all: FareBlock[]
       <p className="mt-2 text-muted-foreground leading-relaxed">
         For each vehicle we take the fares quoted on today's routes, before discount. Where two routes are the same
         distance, the cheaper quote is used. We then draw the straight line that sits closest to those points
-        (least squares). Where the line starts at 0 km is the <b className="font-medium text-foreground">base fare</b>;
-        how much it rises for each km is the <b className="font-medium text-foreground">rate per km</b>.
+        (least squares). How much the line rises for each km is the <b className="font-medium text-foreground">rate per km</b>.
+        Where it starts at 0 km is the base fare plus the platform fee. We don't know each app's fee, so we assume
+        {" "}{fee} riel for every operator and take it off to get the <b className="font-medium text-foreground">base fare</b>.
       </p>
       <div className="mt-3 rounded-lg border px-4 py-3 font-mono text-[13px] leading-7">
-        Fare = Base + Per km × Distance<br />
+        Fare = Base + Per km × Distance + Platform fee ({fee}, assumed)<br />
         Per km = Σ (km − average km) × (fare − average fare) ÷ Σ (km − average km)²<br />
-        Base = average fare − Per km × average km
+        Base = average fare − Per km × average km − {fee}
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -148,7 +149,7 @@ function Method({ b, date, all }: { b: FareBlock; date: string; all: FareBlock[]
           <table className="text-[13px] tabular-nums">
             <thead>
               <tr className="text-xs text-muted-foreground">
-                {["km", "Quoted fare", "km − avg", "fare − avg", "multiply", "(km − avg)²", "Line gives"].map((h) => (
+                {["km", "Quoted fare", "km − avg", "fare − avg", "multiply", "(km − avg)²", "Line gives (incl. fee)"].map((h) => (
                   <th key={h} className="px-3 py-1 text-right font-normal first:pl-0">{h}</th>
                 ))}
               </tr>
@@ -177,7 +178,7 @@ function Method({ b, date, all }: { b: FareBlock; date: string; all: FareBlock[]
           </table>
           <p className="mt-3 leading-7">
             Per km = {d(r.sxy, 1)} ÷ {d(r.sxx, 2)} = <b className="font-medium">{d(r.perKm)}</b> riel<br />
-            Base = {d(r.my, 1)} − {d(r.perKm, 2)} × {d(r.mx, 2)} = <b className="font-medium">{d(r.base)}</b> riel
+            Base = {d(r.my, 1)} − {d(r.perKm, 2)} × {d(r.mx, 2)} − {fee} = <b className="font-medium">{d(r.base - fee)}</b> riel
             {!b.baseOk && <span className="text-muted-foreground"> (not shown above: these routes start at {b.km[0]} km)</span>}
           </p>
         </div>

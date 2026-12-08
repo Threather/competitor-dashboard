@@ -127,6 +127,10 @@ FROM_COMBINED = {"PassApp": "PassApp", "TADA": "TADA"}
 ORDER = {"PassApp": ["Rickshaw", "Rormork", "Economy", "Standard", "Comfort", "Standard XL", "SUV", "Premium"],
          "TADA": ["Tuk Tuk", "TukTuk Large", "ONiON T1 (E-tuktuk)", "Remorque", "Car", "EV Car", "SUV"]}
 BIKES = {"TADA Bike", "Standard Bike"}
+# Kevin, 8 Dec: assume every quote includes a 200 riel platform fee. Fare = Base + Per km x km + fee,
+# so the base shown on the Fare tab is the fitted 0-km price minus this. The calculator still uses
+# the full fitted price (fee included), so its totals do not change.
+PLATFORM_FEE = 200
 SHORT = {"Standard Car 4 seater": "Standard 4-seat", "Standard Car 6 seater": "Standard 6-seat",
          "Premium Car 4 Seater": "Premium 4-seat", "Premium Car Executive": "Premium Executive",
          "Premium EV ( Electric Vehicle)": "Premium EV", "Tuk Tuk pet friendly": "Tuk Tuk pet",
@@ -187,8 +191,10 @@ def fare_rates():
             for sv in sorted(u["service"].unique(), key=lambda x: order.index(x) if x in order else 99):
                 t = u[u["service"] == sv]
                 if t["km"].nunique() >= 2:
+                    ft = _fit(t, "km", "fare")
                     items.append({"service": SHORT.get(sv, sv), "full": sv, "n": int(len(t)),
-                                  "kind": "3W" if sv in THREE_W else "4W"} | _fit(t, "km", "fare"))
+                                  "kind": "3W" if sv in THREE_W else "4W",
+                                  "base": ft["base"] - PLATFORM_FEE, "perKm": ft["perKm"]})
             # tuk-tuks first, then cars; cheapest first inside each (by base, or per km where no base)
             short_ok = g["km"].min() <= 1
             items.sort(key=lambda i: (i["kind"], i["base"] if short_ok else i["perKm"], i["perKm"]))
@@ -197,7 +203,7 @@ def fare_rates():
                   for r in g.assign(o=g["op"].map(list(FARE_COLS).index)).sort_values(["o", "service", "km"]).itertuples()]
         blocks[loc] = {"code": loc, "name": LOCATIONS.get(loc, loc), "km": [g["km"].min(), g["km"].max()], "quotes": quotes,
                        "routes": int(g["route"].nunique()), "baseOk": bool(g["km"].min() <= 1), "lists": lists}
-    return {"date": f"{day.day} {day:%b %Y}", "operators": list(FARE_COLS),
+    return {"date": f"{day.day} {day:%b %Y}", "operators": list(FARE_COLS), "fee": PLATFORM_FEE,
             "sections": [{"key": k, "name": n, "blocks": [blocks[c] for c in codes if c in blocks]}
                          for k, n, codes in SECTIONS]}
 

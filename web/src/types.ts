@@ -75,6 +75,7 @@ export interface FareBlock {
 
 export interface FareData {
   date: string
+  fee: number
   operators: string[]
   sections: { key: string; name: string; blocks: FareBlock[] }[]
 }
