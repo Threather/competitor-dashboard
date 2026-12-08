@@ -189,7 +189,9 @@ def fare_rates():
                 if t["km"].nunique() >= 2:
                     items.append({"service": SHORT.get(sv, sv), "full": sv, "n": int(len(t)),
                                   "kind": "3W" if sv in THREE_W else "4W"} | _fit(t, "km", "fare"))
-            items.sort(key=lambda i: i["kind"])        # tuk-tuks first, then cars
+            # tuk-tuks first, then cars; cheapest first inside each (by base, or per km where no base)
+            short_ok = g["km"].min() <= 1
+            items.sort(key=lambda i: (i["kind"], i["base"] if short_ok else i["perKm"], i["perKm"]))
             lists[op] = items
         quotes = [{"op": r.op, "service": SHORT.get(r.service, r.service), "route": r.route, "km": r.km, "fare": int(r.fare)}
                   for r in g.assign(o=g["op"].map(list(FARE_COLS).index)).sort_values(["o", "service", "km"]).itertuples()]
