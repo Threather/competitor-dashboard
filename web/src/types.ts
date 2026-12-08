@@ -70,6 +70,7 @@ export interface FareBlock {
   routes: number
   baseOk: boolean
   lists: Record<string, FareCell[]>
+  quotes: { op: string; service: string; route: string; km: number; fare: number }[]
 }
 
 export interface FareData {

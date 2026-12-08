@@ -1,6 +1,6 @@
 {
- "build": "20261208143715",
- "updated": "8 Dec 2026, 2:37 pm",
+ "build": "20261208144348",
+ "updated": "8 Dec 2026, 2:43 pm",
  "latestPost": "8 Dec",
  "running": 22,
  "strip": {
@@ -1564,6 +1564,848 @@
        15.7,
        27.3
       ],
+      "quotes": [
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 42400
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 49900
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 57500
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 65200
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 71400
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 34100
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 40100
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 46200
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 52300
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 57300
+       },
+       {
+        "op": "PassApp",
+        "service": "Premium",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 51300
+       },
+       {
+        "op": "PassApp",
+        "service": "Premium",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 60300
+       },
+       {
+        "op": "PassApp",
+        "service": "Premium",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 69400
+       },
+       {
+        "op": "PassApp",
+        "service": "Premium",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 78600
+       },
+       {
+        "op": "PassApp",
+        "service": "Premium",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 86000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 19500
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 22800
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 26200
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 29500
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 32300
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 37500
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 44100
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 50800
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 57600
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 63000
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 59100
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 69600
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 80200
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 91000
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 99600
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 36700
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 42900
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 49300
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 55600
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 60800
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 61800
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 72200
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 82900
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 93700
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 102400
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 288000
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 335200
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 384000
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 432900
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 472200
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 61800
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 72200
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 82900
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 93700
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 102400
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 48300
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 56500
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 65100
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 73600
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 80500
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 38700
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 45100
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 51900
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 58600
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 64000
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 56000
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 65400
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 75200
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 84900
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 92800
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 48300
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 56500
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 65100
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 73600
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 80500
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 19800
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 23000
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 26700
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 30300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 33300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 23700
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 27800
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 32100
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 36400
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 39800
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 37300
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 43800
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 50600
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 61300
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 65200
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 34200
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 40100
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 46300
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 56000
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 59600
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 17600
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 20500
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 23600
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 27600
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 29600
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 23300
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 27100
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 31100
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 36300
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 38900
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 38100
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 44700
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 51700
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 62600
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 66600
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 19100
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 22300
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 25700
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 30100
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 32200
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 20700
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 24300
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 28000
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 32700
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 35100
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 19400
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 22700
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 26000
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 29400
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 32100
+       }
+      ],
       "routes": 5,
       "baseOk": false,
       "lists": {
@@ -1782,6 +2624,1464 @@
       "km": [
        0.5,
        10.0
+      ],
+      "quotes": [
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 5800
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 8400
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 10100
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 11800
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 13400
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 14300
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 18400
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 28400
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 4300
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 6500
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 7700
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 8900
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 10100
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 10700
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 13700
+       },
+       {
+        "op": "PassApp",
+        "service": "Economy",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 20800
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3200
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 4400
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 5200
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 5900
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 6700
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 7000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 8800
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 13300
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 4300
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 6500
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 7500
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 8500
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 9500
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 10000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 12500
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 18400
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 5300
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 7600
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 9100
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 10600
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 12000
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 12700
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 16400
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 25100
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 7300
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 10400
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 12900
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 15200
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 17500
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 18600
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 24400
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 38400
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 5000
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 6700
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 8800
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 9800
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 11000
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 14500
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 15400
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 24400
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 8200
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 11700
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 15200
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 17000
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 19100
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 25300
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 26900
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 42800
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 35000
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 49900
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 63300
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 69900
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 77500
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 100500
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 106100
+       },
+       {
+        "op": "Grab",
+        "service": "Premium Executive",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 164700
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 8200
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 11700
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 15200
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 17000
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 19100
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 25300
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 26900
+       },
+       {
+        "op": "Grab",
+        "service": "Premium EV",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 42800
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 5500
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 8500
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 11100
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 12400
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 13900
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 18300
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 19400
+       },
+       {
+        "op": "Grab",
+        "service": "SUV",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 30800
+       },
+       {
+        "op": "Grab",
+        "service": "SaveLuy Car",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 4200
+       },
+       {
+        "op": "Grab",
+        "service": "SaveLuy Car",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 5700
+       },
+       {
+        "op": "Grab",
+        "service": "SaveLuy Car",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 7400
+       },
+       {
+        "op": "Grab",
+        "service": "SaveLuy Car",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 8300
+       },
+       {
+        "op": "Grab",
+        "service": "SaveLuy Car",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 9300
+       },
+       {
+        "op": "Grab",
+        "service": "SaveLuy Car",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 12200
+       },
+       {
+        "op": "Grab",
+        "service": "SaveLuy Car",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 13000
+       },
+       {
+        "op": "Grab",
+        "service": "SaveLuy Car",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 20500
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 5200
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 7100
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 9300
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 10300
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 11600
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 15300
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 16200
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 25700
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 7600
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 10300
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 13400
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 15000
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 16800
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 22100
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 23500
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 37200
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 5500
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 8500
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 11100
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 12400
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 13900
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 18300
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 19400
+       },
+       {
+        "op": "Grab",
+        "service": "Standard Plus",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 30800
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 4200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 5300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 5800
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 6400
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 8300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 8700
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 13200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 4600
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 5900
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 6600
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 7300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 9500
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 10000
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 15400
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk pet",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 7200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk pet",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 8200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk pet",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 9300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk pet",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 9800
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk pet",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 10400
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk pet",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 12300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk pet",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 12700
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk pet",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 17200
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 5000
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 7500
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 9700
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 11100
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 12000
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 12600
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 16200
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 25600
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 4600
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 7100
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 9100
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 10300
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 11200
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 11800
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 15000
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 23500
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 4000
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 5000
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 5300
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 6400
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 6400
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 8500
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 12100
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3700
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 5700
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 6900
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 7300
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 8800
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 8700
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 11400
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 16200
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 5500
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 7600
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 9800
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 11300
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 12200
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 12900
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 16500
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 26100
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 4200
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 5200
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 5500
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 6800
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 6700
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 9000
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 13100
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 4500
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 5600
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 5900
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 7300
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 7300
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 9700
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 14200
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3200
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 4200
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 5200
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 5800
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 6400
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 7000
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 8900
+       },
+       {
+        "op": "WOWNOW",
+        "service": "Tuktuk",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 13000
+       }
       ],
       "routes": 8,
       "baseOk": true,
@@ -2018,6 +4318,232 @@
        0.5,
        5.0
       ],
+      "quotes": [
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A2_srl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A2_srl1.2",
+        "km": 2.0,
+        "fare": 4700
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A2_srl1.3",
+        "km": 4.0,
+        "fare": 6900
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A2_A2.1",
+        "km": 5.0,
+        "fare": 8000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A2_srl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A2_srl1.2",
+        "km": 2.0,
+        "fare": 5300
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A2_srl1.3",
+        "km": 4.0,
+        "fare": 8100
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A2_A2.1",
+        "km": 5.0,
+        "fare": 9500
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A2_srl1.1",
+        "km": 0.5,
+        "fare": 5000
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A2_srl1.2",
+        "km": 2.0,
+        "fare": 7600
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A2_srl1.3",
+        "km": 4.0,
+        "fare": 12600
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A2_A2.1",
+        "km": 5.0,
+        "fare": 15100
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A2_srl1.1",
+        "km": 0.5,
+        "fare": 7800
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A2_srl1.2",
+        "km": 2.0,
+        "fare": 11500
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A2_srl1.3",
+        "km": 4.0,
+        "fare": 18500
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A2_A2.1",
+        "km": 5.0,
+        "fare": 22100
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A2_srl1.1",
+        "km": 0.5,
+        "fare": 5200
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A2_srl1.2",
+        "km": 2.0,
+        "fare": 9300
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A2_srl1.3",
+        "km": 4.0,
+        "fare": 15600
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A2_A2.1",
+        "km": 5.0,
+        "fare": 17800
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "A2_srl1.1",
+        "km": 0.5,
+        "fare": 5200
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "A2_srl1.2",
+        "km": 2.0,
+        "fare": 14300
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "A2_srl1.3",
+        "km": 4.0,
+        "fare": 24100
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 6-seat",
+        "route": "A2_A2.1",
+        "km": 5.0,
+        "fare": 27500
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A2_srl1.1",
+        "km": 0.5,
+        "fare": 3200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A2_srl1.2",
+        "km": 2.0,
+        "fare": 4700
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A2_srl1.3",
+        "km": 4.0,
+        "fare": 7200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A2_A2.1",
+        "km": 5.0,
+        "fare": 8100
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A2_srl1.1",
+        "km": 0.5,
+        "fare": 3700
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A2_srl1.2",
+        "km": 2.0,
+        "fare": 5400
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A2_srl1.3",
+        "km": 4.0,
+        "fare": 8300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A2_A2.1",
+        "km": 5.0,
+        "fare": 9300
+       }
+      ],
       "routes": 4,
       "baseOk": true,
       "lists": {
@@ -2100,6 +4626,316 @@
       "km": [
        0.5,
        5.0
+      ],
+      "quotes": [
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A3_shvl1.1",
+        "km": 0.5,
+        "fare": 5500
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A3_shvl1.2",
+        "km": 2.0,
+        "fare": 8700
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A3_shvl1.3",
+        "km": 4.0,
+        "fare": 14200
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A3_A3.1",
+        "km": 5.0,
+        "fare": 17300
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A3_shvl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A3_shvl1.2",
+        "km": 2.0,
+        "fare": 4800
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A3_shvl1.3",
+        "km": 4.0,
+        "fare": 7000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A3_A3.1",
+        "km": 5.0,
+        "fare": 8200
+       },
+       {
+        "op": "PassApp",
+        "service": "SUV",
+        "route": "A3_shvl1.1",
+        "km": 0.5,
+        "fare": 6000
+       },
+       {
+        "op": "PassApp",
+        "service": "SUV",
+        "route": "A3_shvl1.2",
+        "km": 2.0,
+        "fare": 8300
+       },
+       {
+        "op": "PassApp",
+        "service": "SUV",
+        "route": "A3_shvl1.3",
+        "km": 4.0,
+        "fare": 13400
+       },
+       {
+        "op": "PassApp",
+        "service": "SUV",
+        "route": "A3_A3.1",
+        "km": 5.0,
+        "fare": 16200
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A3_shvl1.1",
+        "km": 0.5,
+        "fare": 5000
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A3_shvl1.2",
+        "km": 2.0,
+        "fare": 7300
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A3_shvl1.3",
+        "km": 4.0,
+        "fare": 11400
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A3_A3.1",
+        "km": 5.0,
+        "fare": 13700
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A3_shvl1.1",
+        "km": 0.5,
+        "fare": 7800
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A3_shvl1.2",
+        "km": 2.0,
+        "fare": 11100
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A3_shvl1.3",
+        "km": 4.0,
+        "fare": 18300
+       },
+       {
+        "op": "PassApp",
+        "service": "XL",
+        "route": "A3_A3.1",
+        "km": 5.0,
+        "fare": 22300
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "A3_shvl1.1",
+        "km": 0.5,
+        "fare": 6800
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "A3_shvl1.2",
+        "km": 2.0,
+        "fare": 10200
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "A3_shvl1.3",
+        "km": 4.0,
+        "fare": 15300
+       },
+       {
+        "op": "Grab",
+        "service": "Premium 4-seat",
+        "route": "A3_A3.1",
+        "km": 5.0,
+        "fare": 18600
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A3_shvl1.1",
+        "km": 0.5,
+        "fare": 4200
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A3_shvl1.2",
+        "km": 2.0,
+        "fare": 6400
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A3_shvl1.3",
+        "km": 4.0,
+        "fare": 9600
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A3_A3.1",
+        "km": 5.0,
+        "fare": 11600
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A3_shvl1.1",
+        "km": 0.5,
+        "fare": 3200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A3_shvl1.2",
+        "km": 2.0,
+        "fare": 4600
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A3_shvl1.3",
+        "km": 4.0,
+        "fare": 6900
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A3_A3.1",
+        "km": 5.0,
+        "fare": 8300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A3_shvl1.1",
+        "km": 0.5,
+        "fare": 3700
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A3_shvl1.2",
+        "km": 2.0,
+        "fare": 5300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A3_shvl1.3",
+        "km": 4.0,
+        "fare": 7900
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A3_A3.1",
+        "km": 5.0,
+        "fare": 9600
+       },
+       {
+        "op": "Limi",
+        "service": "Standard",
+        "route": "A3_shvl1.1",
+        "km": 0.5,
+        "fare": 5000
+       },
+       {
+        "op": "Limi",
+        "service": "Standard",
+        "route": "A3_shvl1.2",
+        "km": 2.0,
+        "fare": 7400
+       },
+       {
+        "op": "Limi",
+        "service": "Standard",
+        "route": "A3_shvl1.3",
+        "km": 4.0,
+        "fare": 11800
+       },
+       {
+        "op": "Limi",
+        "service": "Standard",
+        "route": "A3_A3.1",
+        "km": 5.0,
+        "fare": 14500
+       },
+       {
+        "op": "Limi",
+        "service": "Tuktuk",
+        "route": "A3_shvl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "Limi",
+        "service": "Tuktuk",
+        "route": "A3_shvl1.2",
+        "km": 2.0,
+        "fare": 4400
+       },
+       {
+        "op": "Limi",
+        "service": "Tuktuk",
+        "route": "A3_shvl1.3",
+        "km": 4.0,
+        "fare": 6600
+       },
+       {
+        "op": "Limi",
+        "service": "Tuktuk",
+        "route": "A3_A3.1",
+        "km": 5.0,
+        "fare": 7400
+       }
       ],
       "routes": 4,
       "baseOk": true,
@@ -2209,6 +5045,225 @@
        0.5,
        5.0
       ],
+      "quotes": [
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A5_kpl1.1",
+        "km": 0.5,
+        "fare": 5500
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A5_kpl1.2",
+        "km": 2.0,
+        "fare": 8700
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A5_kpl1.3",
+        "km": 4.0,
+        "fare": 14100
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A5_A5.1",
+        "km": 5.0,
+        "fare": 17100
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A5_kpl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A5_kpl1.2",
+        "km": 2.0,
+        "fare": 4600
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A5_kpl1.3",
+        "km": 4.0,
+        "fare": 6600
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A5_A5.1",
+        "km": 5.0,
+        "fare": 7700
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A5_kpl1.1",
+        "km": 0.5,
+        "fare": 4000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A5_kpl1.2",
+        "km": 2.0,
+        "fare": 6300
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A5_kpl1.3",
+        "km": 4.0,
+        "fare": 9300
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A5_A5.1",
+        "km": 5.0,
+        "fare": 11000
+       },
+       {
+        "op": "PassApp",
+        "service": "SUV",
+        "route": "A5_kpl1.1",
+        "km": 0.5,
+        "fare": 6000
+       },
+       {
+        "op": "PassApp",
+        "service": "SUV",
+        "route": "A5_kpl1.2",
+        "km": 2.0,
+        "fare": 8300
+       },
+       {
+        "op": "PassApp",
+        "service": "SUV",
+        "route": "A5_kpl1.3",
+        "km": 4.0,
+        "fare": 13300
+       },
+       {
+        "op": "PassApp",
+        "service": "SUV",
+        "route": "A5_A5.1",
+        "km": 5.0,
+        "fare": 16100
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A5_kpl1.1",
+        "km": 0.5,
+        "fare": 5000
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A5_kpl1.2",
+        "km": 2.0,
+        "fare": 7300
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A5_kpl1.3",
+        "km": 4.0,
+        "fare": 11300
+       },
+       {
+        "op": "PassApp",
+        "service": "Standard",
+        "route": "A5_A5.1",
+        "km": 5.0,
+        "fare": 13500
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A5_kpl1.1",
+        "km": 0.5,
+        "fare": 5000
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A5_kpl1.2",
+        "km": 2.0,
+        "fare": 7000
+       },
+       {
+        "op": "Grab",
+        "service": "Standard 4-seat",
+        "route": "A5_kpl1.3",
+        "km": 4.0,
+        "fare": 11000
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A5_kpl1.1",
+        "km": 0.5,
+        "fare": 3200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A5_kpl1.2",
+        "km": 2.0,
+        "fare": 4400
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A5_kpl1.3",
+        "km": 4.0,
+        "fare": 6600
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A5_A5.1",
+        "km": 5.0,
+        "fare": 7800
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A5_kpl1.1",
+        "km": 0.5,
+        "fare": 3700
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A5_kpl1.2",
+        "km": 2.0,
+        "fare": 5100
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A5_kpl1.3",
+        "km": 4.0,
+        "fare": 7600
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A5_A5.1",
+        "km": 5.0,
+        "fare": 8900
+       }
+      ],
       "routes": 4,
       "baseOk": true,
       "lists": {
@@ -2292,6 +5347,120 @@
        0.5,
        5.0
       ],
+      "quotes": [
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A6_btbl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A6_btbl1.2",
+        "km": 2.0,
+        "fare": 4600
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A6_btbl1.3",
+        "km": 4.0,
+        "fare": 6800
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A6_A6.1",
+        "km": 5.0,
+        "fare": 7700
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A6_btbl1.1",
+        "km": 0.5,
+        "fare": 4000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A6_btbl1.2",
+        "km": 2.0,
+        "fare": 5900
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A6_btbl1.3",
+        "km": 4.0,
+        "fare": 8900
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A6_A6.1",
+        "km": 5.0,
+        "fare": 10100
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A6_btbl1.1",
+        "km": 0.5,
+        "fare": 3200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A6_btbl1.2",
+        "km": 2.0,
+        "fare": 4400
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A6_btbl1.3",
+        "km": 4.0,
+        "fare": 6600
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A6_A6.1",
+        "km": 5.0,
+        "fare": 7900
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A6_btbl1.1",
+        "km": 0.5,
+        "fare": 3680
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A6_btbl1.2",
+        "km": 2.0,
+        "fare": 5040
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A6_btbl1.3",
+        "km": 4.0,
+        "fare": 7507
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A6_A6.1",
+        "km": 5.0,
+        "fare": 9004
+       }
+      ],
       "routes": 4,
       "baseOk": true,
       "lists": {
@@ -2343,6 +5512,120 @@
        0.5,
        5.0
       ],
+      "quotes": [
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A4_pptl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A4_pptl1.2",
+        "km": 2.0,
+        "fare": 4300
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A4_pptl1.3",
+        "km": 4.0,
+        "fare": 6400
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A4_A4.1",
+        "km": 5.0,
+        "fare": 7500
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A4_pptl1.1",
+        "km": 0.5,
+        "fare": 4000
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A4_pptl1.2",
+        "km": 2.0,
+        "fare": 5100
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A4_pptl1.3",
+        "km": 4.0,
+        "fare": 7900
+       },
+       {
+        "op": "PassApp",
+        "service": "Rormork",
+        "route": "A4_A4.1",
+        "km": 5.0,
+        "fare": 9500
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A4_pptl1.1",
+        "km": 0.5,
+        "fare": 4200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A4_pptl1.2",
+        "km": 2.0,
+        "fare": 5200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A4_pptl1.3",
+        "km": 4.0,
+        "fare": 7200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A4_A4.1",
+        "km": 5.0,
+        "fare": 8400
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A4_pptl1.1",
+        "km": 0.5,
+        "fare": 4900
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A4_pptl1.2",
+        "km": 2.0,
+        "fare": 6000
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A4_pptl1.3",
+        "km": 4.0,
+        "fare": 8300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A4_A4.1",
+        "km": 5.0,
+        "fare": 9600
+       }
+      ],
       "routes": 4,
       "baseOk": true,
       "lists": {
@@ -2393,6 +5676,92 @@
       "km": [
        0.5,
        5.0
+      ],
+      "quotes": [
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A7_bvl1.1",
+        "km": 0.5,
+        "fare": 4700
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A7_bvl1.2",
+        "km": 2.0,
+        "fare": 6500
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A7_bvl1.3",
+        "km": 4.0,
+        "fare": 10700
+       },
+       {
+        "op": "PassApp",
+        "service": "Rickshaw",
+        "route": "A7_A7.1",
+        "km": 5.0,
+        "fare": 13100
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A7_bvl1.1",
+        "km": 0.5,
+        "fare": 6200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A7_bvl1.2",
+        "km": 2.0,
+        "fare": 9700
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A7_bvl1.3",
+        "km": 4.0,
+        "fare": 17300
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk",
+        "route": "A7_A7.1",
+        "km": 5.0,
+        "fare": 21900
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A7_bvl1.1",
+        "km": 0.5,
+        "fare": 7200
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A7_bvl1.2",
+        "km": 2.0,
+        "fare": 11100
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A7_bvl1.3",
+        "km": 4.0,
+        "fare": 19900
+       },
+       {
+        "op": "Grab",
+        "service": "Tuk Tuk more space",
+        "route": "A7_A7.1",
+        "km": 5.0,
+        "fare": 25200
+       }
       ],
       "routes": 4,
       "baseOk": true,

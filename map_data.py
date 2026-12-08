@@ -191,7 +191,9 @@ def fare_rates():
                                   "kind": "3W" if sv in THREE_W else "4W"} | _fit(t, "km", "fare"))
             items.sort(key=lambda i: i["kind"])        # tuk-tuks first, then cars
             lists[op] = items
-        blocks[loc] = {"code": loc, "name": LOCATIONS.get(loc, loc), "km": [g["km"].min(), g["km"].max()],
+        quotes = [{"op": r.op, "service": SHORT.get(r.service, r.service), "route": r.route, "km": r.km, "fare": int(r.fare)}
+                  for r in g.assign(o=g["op"].map(list(FARE_COLS).index)).sort_values(["o", "service", "km"]).itertuples()]
+        blocks[loc] = {"code": loc, "name": LOCATIONS.get(loc, loc), "km": [g["km"].min(), g["km"].max()], "quotes": quotes,
                        "routes": int(g["route"].nunique()), "baseOk": bool(g["km"].min() <= 1), "lists": lists}
     return {"date": f"{day.day} {day:%b %Y}", "operators": list(FARE_COLS),
             "sections": [{"key": k, "name": n, "blocks": [blocks[c] for c in codes if c in blocks]}

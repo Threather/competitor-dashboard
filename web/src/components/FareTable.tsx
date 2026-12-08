@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import type { DashboardData, FareBlock, FareCell } from "@/types"
 import { OperatorMark } from "./OperatorMark"
@@ -33,6 +33,7 @@ export function FareTable({ data }: { data: DashboardData }) {
         {!block.baseOk && " · per km only, no short routes to measure a base fare"}
       </p>
       {block && <Block b={block} cols={f.operators} ops={ops} />}
+      {block && <Method key={block.code} b={block} date={f.date} all={f.sections.flatMap((x) => x.blocks)} />}
     </section>
   )
 }
@@ -85,5 +86,110 @@ function List({ items, baseOk }: { items: FareCell[]; baseOk: boolean }) {
         </tbody>
       ))}
     </table>
+  )
+}
+
+// Least squares on the cheapest quote at each distance -- the same sums build_dashboard.py does.
+function fit(pts: { km: number; fare: number }[]) {
+  const byKm = new Map<number, number>()
+  for (const p of pts) byKm.set(p.km, Math.min(byKm.get(p.km) ?? Infinity, p.fare))
+  const xs = [...byKm.keys()].sort((a, b) => a - b), ys = xs.map((x) => byKm.get(x)!)
+  const k = xs.length, mx = xs.reduce((a, b) => a + b, 0) / k, my = ys.reduce((a, b) => a + b, 0) / k
+  const sxy = xs.reduce((a, x, i) => a + (x - mx) * (ys[i] - my), 0), sxx = xs.reduce((a, x) => a + (x - mx) ** 2, 0)
+  const perKm = sxy / sxx
+  return { xs, ys, mx, my, sxy, sxx, perKm, base: my - perKm * mx }
+}
+
+function csv(rows: (string | number)[][]) {
+  const cell = (v: string | number) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v))
+  return rows.map((r) => r.map(cell).join(",")).join("\r\n")
+}
+
+function download(name: string, text: string) {
+  const url = URL.createObjectURL(new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" }))
+  const a = Object.assign(document.createElement("a"), { href: url, download: name })
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url)
+}
+
+function Method({ b, date, all }: { b: FareBlock; date: string; all: FareBlock[] }) {
+  // same order as the lists above: PassApp first, tuk-tuks before cars
+  const pairs = useMemo(() => Object.entries(b.lists).flatMap(([o, items]) => items.map((i) => `${o}|${i.service}`)), [b])
+  const [pick, setPick] = useState(pairs[0] ?? "")
+  const [op, service] = pick.split("|")
+  const r = fit(b.quotes.filter((q) => q.op === op && q.service === service))
+  const d = (x: number, p = 0) => x.toLocaleString("en-US", { maximumFractionDigits: p, minimumFractionDigits: p })
+  const head = ["Date", "Location", "Route", "km", "Operator", "Vehicle", "Quoted fare (riel)"]
+  const rows = (bs: FareBlock[]) => bs.flatMap((x) => x.quotes.map((q) => [date, x.name, q.route, q.km, q.op, q.service, q.fare]))
+  const file = (s: string) => `fares-${s}-${date.replace(/ /g, "-")}.csv`
+
+  return (
+    <div className="mt-12 max-w-3xl text-sm">
+      <h3 className="text-sm font-medium">How base fare and per km are worked out</h3>
+      <p className="mt-2 text-muted-foreground leading-relaxed">
+        For each vehicle we take the fares quoted on today's routes, before discount. Where two routes are the same
+        distance, the cheaper quote is used. We then draw the straight line that sits closest to those points
+        (least squares). Where the line starts at 0 km is the <b className="font-medium text-foreground">base fare</b>;
+        how much it rises for each km is the <b className="font-medium text-foreground">rate per km</b>.
+      </p>
+      <div className="mt-3 rounded-lg border px-4 py-3 font-mono text-[13px] leading-7">
+        Fare = Base + Per km × Distance<br />
+        Per km = Σ (km − average km) × (fare − average fare) ÷ Σ (km − average km)²<br />
+        Base = average fare − Per km × average km
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        <span className="text-muted-foreground">Worked example</span>
+        <select value={pick} onChange={(e) => setPick(e.target.value)} className="h-8 rounded-md border bg-transparent px-2">
+          {pairs.map((p) => <option key={p} value={p}>{p.replace("|", " · ")}</option>)}
+        </select>
+      </div>
+      {r.xs.length >= 2 && (
+        <div className="mt-3 overflow-x-auto">
+          <table className="text-[13px] tabular-nums">
+            <thead>
+              <tr className="text-xs text-muted-foreground">
+                {["km", "Quoted fare", "km − avg", "fare − avg", "multiply", "(km − avg)²", "Line gives"].map((h) => (
+                  <th key={h} className="px-3 py-1 text-right font-normal first:pl-0">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {r.xs.map((x, i) => (
+                <tr key={x}>
+                  <td className="py-1 pr-3 text-right">{x}</td>
+                  <td className="px-3 py-1 text-right">{d(r.ys[i])}</td>
+                  <td className="px-3 py-1 text-right">{d(x - r.mx, 2)}</td>
+                  <td className="px-3 py-1 text-right">{d(r.ys[i] - r.my, 1)}</td>
+                  <td className="px-3 py-1 text-right">{d((x - r.mx) * (r.ys[i] - r.my), 1)}</td>
+                  <td className="px-3 py-1 text-right">{d((x - r.mx) ** 2, 2)}</td>
+                  <td className="px-3 py-1 text-right text-muted-foreground">{d(r.base + r.perKm * x)}</td>
+                </tr>
+              ))}
+              <tr className="border-t text-muted-foreground">
+                <td className="py-1 pr-3 text-right">avg {d(r.mx, 2)}</td>
+                <td className="px-3 py-1 text-right">avg {d(r.my, 1)}</td>
+                <td /><td />
+                <td className="px-3 py-1 text-right">Σ {d(r.sxy, 1)}</td>
+                <td className="px-3 py-1 text-right">Σ {d(r.sxx, 2)}</td>
+                <td />
+              </tr>
+            </tbody>
+          </table>
+          <p className="mt-3 leading-7">
+            Per km = {d(r.sxy, 1)} ÷ {d(r.sxx, 2)} = <b className="font-medium">{d(r.perKm)}</b> riel<br />
+            Base = {d(r.my, 1)} − {d(r.perKm, 2)} × {d(r.mx, 2)} = <b className="font-medium">{d(r.base)}</b> riel
+            {!b.baseOk && <span className="text-muted-foreground"> (not shown above: these routes start at {b.km[0]} km)</span>}
+          </p>
+        </div>
+      )}
+
+      <div className="mt-6 flex flex-wrap gap-2">
+        <button onClick={() => download(file(b.name.toLowerCase().replace(/ /g, "-")), csv([head, ...rows([b])]))}
+          className="h-8 rounded-md border px-3 text-[13px] hover:bg-muted">Download {b.name} quotes (CSV)</button>
+        <button onClick={() => download(file("all"), csv([head, ...rows(all)]))}
+          className="h-8 rounded-md border px-3 text-[13px] hover:bg-muted">Download all locations (CSV)</button>
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">Every quote collected {date}, one row each. In Excel, =SLOPE(fares, km) gives the per km and =INTERCEPT(fares, km) the base.</p>
+    </div>
   )
 }
