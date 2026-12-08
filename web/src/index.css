@@ -147,3 +147,5 @@ body { font-size: 14px; }
 .map-pin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #09090b; box-shadow: 0 0 0 1px #fff4; }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #18181b; color: #fafafa; border: 1px solid #27272a; }
 .leaflet-popup-content { margin: 10px 12px; font-size: 13px; line-height: 1.5; }
+.leaflet-control-attribution { font-size: 9px !important; background: #09090bb3 !important; color: #71717a !important; padding: 0 4px !important; }
+.leaflet-control-attribution a { color: #71717a !important; }

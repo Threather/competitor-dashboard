@@ -44,6 +44,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
       const pop = `<b>${esc(v.name)}</b> · whole province<br>${v.promos.map((x) => esc(`${x.op} ${x.text}`)).join("<br>")}`
       L.circle(v.ll, { radius: 9000, color: color(v.promos[0].op), weight: 1.5, fillOpacity: 0.12 }).addTo(map).bindPopup(pop)
     }
+    map.attributionControl.setPrefix(false)   // drop the Leaflet flag; OSM credit is required, keep it small
     mapRef.current = map
     return () => { map.remove(); mapRef.current = null }
     // eslint-disable-next-line react-hooks/exhaustive-deps
