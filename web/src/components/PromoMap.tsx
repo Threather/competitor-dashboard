@@ -62,7 +62,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
     for (const p of pins.sort((a, b) => Number(a.active) - Number(b.active))) {
       L.marker(p.ll, {
         zIndexOffset: p.active ? 1000 : 0,
-        icon: L.divIcon({ className: "", html: `<div class="map-pin${p.active ? "" : " off"}" style="background:${color(lead(p.lines))}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
+        icon: L.divIcon({ className: "", html: p.active ? `<div class="map-pin" style="background:${color(lead(p.lines))}"></div>` : `<div class="map-pin off" style="border-color:${color(lead(p.lines))}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
       }).addTo(layer).bindPopup(`<b>${esc(p.name)}</b>${p.lines.map(line).join("")}`)
         .on("click", () => p.active && !p.province && setDest(p.name))
     }
@@ -122,7 +122,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
             </ToggleGroup>
           </div>
           <div ref={box} className="h-[380px] overflow-hidden rounded-lg border lg:h-[540px]" />
-          <p className="mt-2 text-xs text-muted-foreground">Pin = trips to that place · circle = the whole province · bright = running, dark = ended. Click for the offer.</p>
+          <p className="mt-2 text-xs text-muted-foreground">Pin = trips to that place · circle = the whole province · filled = running, ring = ended. Click for the offer.</p>
         </div>
 
         <div className="rounded-lg border p-4">
