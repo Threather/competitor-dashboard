@@ -3,7 +3,7 @@
 Python decides every rule here; the app only does price - discount for the distance picked.
 
 Prices: least-squares fit on the MINIMUM quoted fare at each distance, Phnom Penh routes only,
-before discount, no fees. Source: All City Pricing Study.xlsx, sheet All Province, latest day
+before discount, no fees. Source: Fare Study Working V3.xlsx, sheet Result (holds only the latest day)
 only (WINDOW_DAYS = 1). 3W = PassApp Rickshaw / Grab Tuk Tuk / TADA Tuk Tuk; 4W = PassApp Standard / Grab Standard
 Car 4 seater / TADA Car.
 """
@@ -16,7 +16,8 @@ from pathlib import Path
 WF = r"C:\Users\user\OneDrive - PASSAPP TECHNOLOGIES CO LTD\My Files\Working file"
 V2 = WF + r"\Fare Fee Tracking\New search\competitor_fare_collection_v2.xlsx"
 COMBINED = r"C:\Kevin\Connection_working file\fare_combined.xlsx"
-STUDY = WF + r"\All City Pricing Study.xlsx"   # Product Ops > Fare_Study_List, saved locally
+STUDY = WF + r"\Fare Fee Tracking\Fare Study Working V3.xlsx"   # sheet Result = the latest day only (Kevin, 8 Dec)
+SHEET = "Result"
 WINDOW_DAYS = 1                    # latest collection day only (Kevin, 8 Dec)
 PRICED = ["PassApp", "Grab", "TADA"]
 
@@ -93,14 +94,14 @@ def _fit(df, dcol, fcol):
 
 
 def fares():
-    """Latest collection day of the pricing study (All Province sheet), Phnom Penh only."""
+    """Latest collection day, Phnom Penh only, from Fare Study Working V3.xlsx sheet Result."""
     tmp = Path(tempfile.gettempdir()) / "all_city_pricing_copy.xlsx"
     try:
         shutil.copyfile(STUDY, tmp)
     except PermissionError:                # Excel holds it open; Windows' own copy still works
         subprocess.run(["powershell", "-NoProfile", "-Command",
                         f"Copy-Item -LiteralPath '{STUDY}' -Destination '{tmp}' -Force"], check=True)
-    d = pd.read_excel(tmp, sheet_name="All Province")
+    d = pd.read_excel(tmp, sheet_name=SHEET)
     d.columns = [str(c).strip() for c in d.columns]
     d["Report Date"] = pd.to_datetime(d["Report Date"], errors="coerce")
     d = d[(d["Location"] == "PP") & (d["Report Date"] > d["Report Date"].max() - pd.Timedelta(days=WINDOW_DAYS))]
