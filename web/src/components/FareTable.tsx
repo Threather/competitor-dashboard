@@ -312,71 +312,92 @@ function WorkTable({ b, a, c, feeAll }: { b: FareBlock; a: string; c: string; fe
     return g === 0 ? <span className="text-muted-foreground">same</span> : <>{A.op} {g > 0 ? "+" : "−"}{d(Math.abs(g))}</>
   }
   const td = "px-3 py-1.5 text-right whitespace-nowrap", mute = td + " text-muted-foreground"
-  const note = "px-3 py-1.5 whitespace-nowrap text-left border-l pl-6"
+  const note = "px-3 py-1.5 whitespace-nowrap text-left"
   const calc = ["km − avg", "fare − avg", "multiply", "(km − avg)²", "Line gives (incl. fee)", "Difference"]
   if (r.xs.length < 2) return null
 
+  // Two tables side by side. Same rows in the same order and a fixed row height, so they line up.
+  const row = "h-9 border-t border-border/40", head = "h-9 text-xs text-muted-foreground"
+  const results = [["Min", A.min, C?.min], ["Base", A.base, C?.base], ["Per km", r.perKm, C?.r.perKm]] as const
   return (
-    <div className="mt-4 overflow-x-auto">
-      <table className="text-[13px] tabular-nums">
+    <div className="mt-4 flex flex-wrap items-start gap-x-10 gap-y-6 text-[13px] tabular-nums">
+      <table>
         <thead>
-          <tr className="align-bottom text-xs text-muted-foreground">
+          <tr className={head}>
             <th className={td + " pl-0 font-normal"}>km</th>
             <th className={td + " font-medium text-foreground"}>{A.op} <span className="font-normal text-muted-foreground">{A.service}</span></th>
             {C && <th className={td + " font-medium text-foreground"}>{C.op} <span className="font-normal text-muted-foreground">{C.service}</span></th>}
             {C && <th className={td + " font-normal"}>Gap</th>}
-            {calc.map((h, i) => <th key={h} className={td + " font-normal" + (i === 0 ? " border-l pl-6" : "")}>{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {kms.map((k) => (
+            <tr key={k} className={row}>
+              <td className={td + " pl-0"}>{k}</td>
+              <td className={td}>{A.at.has(k) ? d(A.at.get(k)!) : "–"}</td>
+              {C && <td className={td}>{C.at.has(k) ? d(C.at.get(k)!) : "–"}</td>}
+              {C && <td className={td}>{gap(A.at.get(k), C.at.get(k))}</td>}
+            </tr>
+          ))}
+          <tr className={row + " text-muted-foreground"}>
+            <td className={td + " pl-0"}>avg {d(r.mx, 2)}</td>
+            <td className={td}>avg {d(r.my, 1)}</td>
+            {C && <td />}{C && <td />}
+          </tr>
+          {results.map(([l, x, y]) => (
+            <tr key={l} className={row + " font-medium"}>
+              <td className={td + " pl-0"}>{l}</td>
+              <td className={td}>{x == null ? "–" : d(x)}</td>
+              {C && <td className={td}>{y == null ? "–" : d(y)}</td>}
+              {C && <td className={td + " font-normal"}>{gap(x, y)}</td>}
+            </tr>
+          ))}
+          <tr className={row + " text-muted-foreground"}>
+            <td className={td + " pl-0"}>R²</td>
+            <td className={td}>{r.r2.toFixed(3)}</td>
+            {C && <td className={td}>{C.r.r2.toFixed(3)}</td>}
+            {C && <td />}
+          </tr>
+        </tbody>
+      </table>
+
+      <table>
+        <thead>
+          <tr className={head}>
+            {calc.map((h) => <th key={h} className={td + " font-normal"}>{h}</th>)}
           </tr>
         </thead>
         <tbody>
           {kms.map((k) => {
             const i = r.xs.indexOf(k)
-            const used = i >= 0
-            return (
-              <tr key={k} className="border-t border-border/40">
-                <td className={td + " pl-0"}>{k}</td>
-                <td className={td}>{A.at.has(k) ? d(A.at.get(k)!) : "–"}</td>
-                {C && <td className={td}>{C.at.has(k) ? d(C.at.get(k)!) : "–"}</td>}
-                {C && <td className={td}>{gap(A.at.get(k), C.at.get(k))}</td>}
-                {used ? (<>
-                  <td className={td + " border-l pl-6"}>{d(k - r.mx, 2)}</td>
-                  <td className={td}>{d(r.ys[i] - r.my, 1)}</td>
-                  <td className={td}>{d((k - r.mx) * (r.ys[i] - r.my), 1)}</td>
-                  <td className={td}>{d((k - r.mx) ** 2, 2)}</td>
-                  <td className={mute}>{d(r.base + r.perKm * k)}</td>
-                  <td className={mute}>{r.res[i] > 0 ? "+" : ""}{d(r.res[i])}</td>
-                </>) : (
-                  <td colSpan={6} className={note + " text-muted-foreground"}>{k < 1 ? "under 1 km: pays the minimum, not used for the line" : ""}</td>
-                )}
+            return i < 0 ? (
+              <tr key={k} className={row}>
+                <td colSpan={6} className={note + " text-muted-foreground"}>{k < 1 ? "under 1 km: pays the minimum, not used for the line" : ""}</td>
+              </tr>
+            ) : (
+              <tr key={k} className={row}>
+                <td className={td}>{d(k - r.mx, 2)}</td>
+                <td className={td}>{d(r.ys[i] - r.my, 1)}</td>
+                <td className={td}>{d((k - r.mx) * (r.ys[i] - r.my), 1)}</td>
+                <td className={td}>{d((k - r.mx) ** 2, 2)}</td>
+                <td className={mute}>{d(r.base + r.perKm * k)}</td>
+                <td className={mute}>{r.res[i] > 0 ? "+" : ""}{d(r.res[i])}</td>
               </tr>
             )
           })}
-          <tr className="border-t text-muted-foreground">
-            <td className={td + " pl-0"}>avg {d(r.mx, 2)}</td>
-            <td className={td}>avg {d(r.my, 1)}</td>
-            {C && <td />}{C && <td />}
-            <td className={td + " border-l pl-6"} /><td />
+          <tr className={row + " text-muted-foreground"}>
+            <td /><td />
             <td className={td}>Σ {d(r.sxy, 1)}</td>
             <td className={td}>Σ {d(r.sxx, 2)}</td>
             <td /><td className={td}>avg ±{d(r.avgMiss)}</td>
           </tr>
-          {([["Min", A.min, C?.min], ["Base", A.base, C?.base], ["Per km", r.perKm, C?.r.perKm], ["R²", null, null]] as const).map(([l, x, y], j) => (
-            <tr key={l} className={j === 0 ? "border-t" : ""}>
-              <td className={td + " pl-0 font-medium" + (l === "R²" ? " text-muted-foreground" : "")}>{l}</td>
-              <td className={td + " font-medium"}>{l === "R²" ? <span className="text-muted-foreground">{r.r2.toFixed(3)}</span> : x == null ? "–" : d(x)}</td>
-              {C && <td className={td + " font-medium"}>{l === "R²" ? <span className="text-muted-foreground">{C.r.r2.toFixed(3)}</span> : y == null ? "–" : d(y)}</td>}
-              {C && <td className={td}>{l === "R²" ? null : gap(x, y)}</td>}
-              <td colSpan={6} className={note}>
-                {l === "Min" && A.under && <>= {d(A.under.fare)} (quote at {A.under.km} km) − {A.fee}</>}
-                {l === "Base" && <>= {d(r.my, 1)} − {d(r.perKm, 2)} × {d(r.mx, 2)} − {A.fee}</>}
-                {l === "Per km" && <>= {d(r.sxy, 1)} ÷ {d(r.sxx, 2)}</>}
-                {l === "R²" && <span className="text-muted-foreground">1.000 = the line passes through every quote · misses by {d(r.avgMiss)} riel on average</span>}
-              </td>
-            </tr>
-          ))}
+          <tr className={row}><td colSpan={6} className={note}>{A.under ? <>Min = {d(A.under.fare)} (quote at {A.under.km} km) − {A.fee} = <b className="font-medium">{d(A.under.fare - A.fee)}</b></> : "Min: no route under 1 km"}</td></tr>
+          <tr className={row}><td colSpan={6} className={note}>Base = {d(r.my, 1)} − {d(r.perKm, 2)} × {d(r.mx, 2)} − {A.fee} = <b className="font-medium">{d(A.base)}</b></td></tr>
+          <tr className={row}><td colSpan={6} className={note}>Per km = {d(r.sxy, 1)} ÷ {d(r.sxx, 2)} = <b className="font-medium">{d(r.perKm)}</b></td></tr>
+          <tr className={row}><td colSpan={6} className={note + " text-muted-foreground"}>R²: 1.000 = the line passes through every quote · misses by {d(r.avgMiss)} riel on average</td></tr>
         </tbody>
       </table>
-      <p className="mt-2 text-xs text-muted-foreground">
+      <p className="basis-full text-xs text-muted-foreground">
         The working on the right is for {A.op} {A.service}.{C && <> Gap = {A.op} {A.service} minus {C.op} {C.service}; + means {A.op} is dearer.</>}
       </p>
     </div>
