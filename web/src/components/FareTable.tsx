@@ -289,125 +289,77 @@ function FareChart({ b, cols, ops }: {
   )
 }
 
-// One table, one row per km: the vehicle's quotes (and the compared vehicle's, with the gap),
-// then the least-squares working for the first vehicle on the same rows. Results underneath.
+// The worked table for one vehicle; with "Compare with", the same table for the second vehicle
+// sits beside it. Both use the same km rows and a fixed row height, so each km is level.
 function WorkTable({ b, a, c, feeAll }: { b: FareBlock; a: string; c: string; feeAll: number }) {
   const side = (key: string) => {
     const [op, service] = key.split("|")
     const qs = b.quotes.filter((q) => q.op === op && q.service === service)
-    const at = new Map<number, number>()
-    for (const q of qs) at.set(q.km, Math.min(at.get(q.km) ?? Infinity, q.fare))
     const fee = (b.lists[op] ?? []).find((i) => i.service === service)?.fee ?? feeAll
     const under = qs.filter((q) => q.km < 1).sort((x, y) => x.fare - y.fare)[0]
-    const r = fit(qs.filter((q) => q.km >= 1))
-    return { op, service, at, fee, under, r, min: under ? under.fare - fee : null, base: r.base - fee }
+    return { op, service, fee, under, r: fit(qs.filter((q) => q.km >= 1)) }
   }
-  const A = side(a), C = c ? side(c) : null
-  const r = A.r
-  const kms = [...new Set([...A.at.keys(), ...(C ? C.at.keys() : [])])].sort((x, y) => x - y)
-  const d = (x: number, p = 0) => x.toLocaleString("en-US", { maximumFractionDigits: p, minimumFractionDigits: p })
-  const gap = (x?: number | null, y?: number | null) => {
-    if (x == null || y == null) return <span className="text-muted-foreground">–</span>
-    const g = Math.round(x - y)
-    return g === 0 ? <span className="text-muted-foreground">same</span> : <>{A.op} {g > 0 ? "+" : "−"}{d(Math.abs(g))}</>
-  }
-  const td = "px-3 py-1.5 text-right whitespace-nowrap", mute = td + " text-muted-foreground"
-  const note = "px-3 py-1.5 whitespace-nowrap text-left"
-  const calc = ["km − avg", "fare − avg", "multiply", "(km − avg)²", "Line gives (incl. fee)", "Difference"]
-  if (r.xs.length < 2) return null
-
-  // Two tables side by side, as Kevin laid them out. Both have a header of the same height and the
-  // same km rows (0.5 included) at a fixed height, so each km sits level across the two tables.
-  const row = "h-9", head = "h-12 align-bottom text-xs text-muted-foreground"
-  const results = [["Min", A.min, C?.min], ["Base", A.base, C?.base], ["Per km", r.perKm, C?.r.perKm]] as const
-  const two = (o: string, sv: string) => <>{o}<div className="font-normal text-muted-foreground">{sv}</div></>
+  const sides = [side(a), ...(c ? [side(c)] : [])].filter((x) => x.r.xs.length >= 2)
+  const kms = [...new Set(sides.flatMap((x) => x.r.xs))].sort((p, q) => p - q)
   return (
-    <div className="mt-4 flex flex-wrap items-start gap-x-14 gap-y-6 text-[13px] tabular-nums">
-      <div>
-        <table>
-          <thead>
-            <tr className={head}>
-              <th className={td + " pl-0 font-normal"}>km</th>
-              <th className={td + " font-medium text-foreground"}>{two(A.op, A.service)}</th>
-              {C && <th className={td + " font-medium text-foreground"}>{two(C.op, C.service)}</th>}
-              {C && <th className={td + " font-normal"}>Gap</th>}
-            </tr>
-          </thead>
-          <tbody>
-            {kms.map((k) => (
-              <tr key={k} className={row}>
-                <td className={td + " pl-0"}>{k}</td>
-                <td className={td}>{A.at.has(k) ? d(A.at.get(k)!) : "–"}</td>
-                {C && <td className={td}>{C.at.has(k) ? d(C.at.get(k)!) : "–"}</td>}
-                {C && <td className={td}>{gap(A.at.get(k), C.at.get(k))}</td>}
-              </tr>
-            ))}
-            {results.map(([l, x, y], j) => (
-              <tr key={l} className={row + " font-medium" + (j === 0 ? " border-t" : "")}>
-                <td className={td + " pl-0"}>{l}</td>
-                <td className={td}>{x == null ? "–" : d(x)}</td>
-                {C && <td className={td}>{y == null ? "–" : d(y)}</td>}
-                {C && <td className={td + " font-normal"}>{gap(x, y)}</td>}
-              </tr>
-            ))}
-            <tr className={row + " text-muted-foreground"}>
-              <td className={td + " pl-0"}>R²</td>
-              <td className={td}>{r.r2.toFixed(3)}</td>
-              {C && <td className={td}>{C.r.r2.toFixed(3)}</td>}
-              {C && <td />}
-            </tr>
-          </tbody>
-        </table>
-        {C && <p className="mt-2 text-xs text-muted-foreground">Gap = {A.op} {A.service} minus {C.op} {C.service}; + means {A.op} is dearer.</p>}
-      </div>
+    <div className="mt-4 flex items-start gap-x-8 overflow-x-auto pb-2">
+      {sides.map((x) => <Calc key={x.op + x.service} x={x} kms={kms} title={sides.length > 1} />)}
+    </div>
+  )
+}
 
-      <div>
-        <table>
-          <thead>
-            <tr className={head}>
-              {["km", "Quoted fare", ...calc].map((h) => <th key={h} className={td + " font-normal"}>{h}</th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {kms.map((k) => {
-              const i = r.xs.indexOf(k)
-              return (
-                <tr key={k} className={row}>
-                  <td className={td}>{k}</td>
-                  <td className={td}>{A.at.has(k) ? d(A.at.get(k)!) : "–"}</td>
-                  {i < 0 ? (
-                    <td colSpan={6} className={note + " text-muted-foreground"}>{k < 1 ? "under 1 km: pays the minimum, not used for the line" : ""}</td>
-                  ) : (<>
-                    <td className={td}>{d(k - r.mx, 2)}</td>
-                    <td className={td}>{d(r.ys[i] - r.my, 1)}</td>
-                    <td className={td}>{d((k - r.mx) * (r.ys[i] - r.my), 1)}</td>
-                    <td className={td}>{d((k - r.mx) ** 2, 2)}</td>
-                    <td className={mute}>{d(r.base + r.perKm * k)}</td>
-                    <td className={mute}>{r.res[i] > 0 ? "+" : ""}{d(r.res[i])}</td>
-                  </>)}
-                </tr>
-              )
-            })}
-            <tr className={row + " border-t text-muted-foreground"}>
-              <td className={td}>avg {d(r.mx, 2)}</td>
-              <td className={td}>avg {d(r.my, 1)}</td>
-              <td /><td />
-              <td className={td}>Σ {d(r.sxy, 1)}</td>
-              <td className={td}>Σ {d(r.sxx, 2)}</td>
-              <td /><td className={td}>avg ±{d(r.avgMiss)}</td>
-            </tr>
-          </tbody>
-        </table>
-        <p className="mt-3 leading-7">
-          {A.under && <>Minimum = {d(A.under.fare)} (quote at {A.under.km} km) − {A.fee} = <b className="font-medium">{d(A.under.fare - A.fee)}</b> riel<br /></>}
-          Per km = {d(r.sxy, 1)} ÷ {d(r.sxx, 2)} = <b className="font-medium">{d(r.perKm)}</b> riel<br />
-          Base = {d(r.my, 1)} − {d(r.perKm, 2)} × {d(r.mx, 2)} − {A.fee} = <b className="font-medium">{d(A.base)}</b> riel
-        </p>
-        <p className="mt-2 text-muted-foreground">
-          Fit check: <b className="font-medium text-foreground">R² = {r.r2.toFixed(3)}</b> (1.000 = the line passes through every
-          quote) · the line misses the real quotes by {d(r.avgMiss)} riel on average.
-        </p>
-      </div>
+function Calc({ x, kms, title }: {
+  x: { op: string; service: string; fee: number; under?: { km: number; fare: number }; r: ReturnType<typeof fit> }
+  kms: number[]; title: boolean
+}) {
+  const { r } = x
+  const d = (v: number, p = 0) => v.toLocaleString("en-US", { maximumFractionDigits: p, minimumFractionDigits: p })
+  const td = "h-9 px-2 text-right whitespace-nowrap first:pl-0"
+  const heads = ["km", "Quoted", "km − avg", "fare − avg", "multiply", "(km − avg)²", "Line gives", "Diff."]
+  return (
+    <div className="shrink-0 text-[13px]">
+      {title && <div className="mb-1 text-sm font-medium">{x.op} <span className="font-normal text-muted-foreground">{x.service}</span></div>}
+      <table className="tabular-nums">
+        <thead>
+          <tr className="text-xs text-muted-foreground">
+            {heads.map((h) => <th key={h} className={td + " font-normal"}>{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {kms.map((k) => {
+            const i = r.xs.indexOf(k)
+            if (i < 0) return <tr key={k}><td className={td}>{k}</td><td colSpan={7} className={td + " text-left text-muted-foreground"}>not collected</td></tr>
+            return (
+              <tr key={k}>
+                <td className={td}>{k}</td>
+                <td className={td}>{d(r.ys[i])}</td>
+                <td className={td}>{d(k - r.mx, 2)}</td>
+                <td className={td}>{d(r.ys[i] - r.my, 1)}</td>
+                <td className={td}>{d((k - r.mx) * (r.ys[i] - r.my), 1)}</td>
+                <td className={td}>{d((k - r.mx) ** 2, 2)}</td>
+                <td className={td + " text-muted-foreground"}>{d(r.base + r.perKm * k)}</td>
+                <td className={td + " text-muted-foreground"}>{r.res[i] > 0 ? "+" : ""}{d(r.res[i])}</td>
+              </tr>
+            )
+          })}
+          <tr className="border-t text-muted-foreground">
+            <td className={td}>avg {d(r.mx, 2)}</td>
+            <td className={td}>avg {d(r.my, 1)}</td>
+            <td /><td />
+            <td className={td}>Σ {d(r.sxy, 1)}</td>
+            <td className={td}>Σ {d(r.sxx, 2)}</td>
+            <td /><td className={td}>avg ±{d(r.avgMiss)}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p className="mt-3 leading-7">
+        {x.under ? <>Minimum = {d(x.under.fare)} (quote at {x.under.km} km) − {x.fee} = <b className="font-medium">{d(x.under.fare - x.fee)}</b> riel</> : "Minimum: no route under 1 km"}<br />
+        Per km = {d(r.sxy, 1)} ÷ {d(r.sxx, 2)} = <b className="font-medium">{d(r.perKm)}</b> riel<br />
+        Base = {d(r.my, 1)} − {d(r.perKm, 2)} × {d(r.mx, 2)} − {x.fee} = <b className="font-medium">{d(r.base - x.fee)}</b> riel
+      </p>
+      <p className="mt-2 text-muted-foreground">
+        Fit check: <b className="font-medium text-foreground">R² = {r.r2.toFixed(3)}</b> · misses the real quotes by {d(r.avgMiss)} riel on average.
+      </p>
     </div>
   )
 }
