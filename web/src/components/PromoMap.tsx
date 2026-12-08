@@ -25,7 +25,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
   const box = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
 
-  const cityPlaces = m.places.filter((p) => !p.province)
+  const cityPlaces = m.places.filter((p) => p.active && !p.province)
 
   useEffect(() => {
     if (!box.current || mapRef.current) return
@@ -34,17 +34,20 @@ export function PromoMap({ data }: { data: DashboardData }) {
       attribution: "© OpenStreetMap", maxZoom: 19, className: "map-dark",
     }).addTo(map)
     const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
-    for (const p of m.places) {
-      const pop = `<b>${esc(p.name)}</b><br>${p.lines.map(esc).join("<br>")}`
+    const line = (l: { active: boolean; text: string }) =>
+      `<div style="opacity:${l.active ? 1 : 0.55}">${esc(l.text)}</div>`
+    // running = bright, ended only = dark; ended pins sit underneath
+    for (const p of [...m.places].sort((a, b) => Number(a.active) - Number(b.active))) {
+      const pop = `<b>${esc(p.name)}</b>${p.lines.map(line).join("")}`
       L.marker(p.ll, {
-        icon: L.divIcon({ className: "", html: `<div class="map-pin" style="background:${color(p.ops[0])}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
-      }).addTo(map).bindPopup(pop).on("click", () => !p.province && setDest(p.name))
+        zIndexOffset: p.active ? 1000 : 0,
+        icon: L.divIcon({ className: "", html: `<div class="map-pin${p.active ? "" : " off"}" style="background:${color(p.op)}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
+      }).addTo(map).bindPopup(pop).on("click", () => p.active && !p.province && setDest(p.name))
     }
     for (const v of m.provinces) {
-      const pop = `<b>${esc(v.name)}</b> · whole province<br>${v.promos.map((x) => esc(`${x.op} ${x.text}`)).join("<br>")}`
-      L.circle(v.ll, { radius: 9000, color: color(v.promos[0].op), weight: 1.5, fillOpacity: 0.12 }).addTo(map).bindPopup(pop)
+      const pop = `<b>${esc(v.name)}</b> · whole province${v.promos.map(line).join("")}`
+      L.circle(v.ll, { radius: 9000, color: color(v.op), weight: 1.5, opacity: v.active ? 1 : 0.4, fillOpacity: v.active ? 0.12 : 0.04 }).addTo(map).bindPopup(pop)
     }
-    // wheel zoom only after a click on the map, so scrolling the page never gets caught by it
     map.on("click focus", () => map.scrollWheelZoom.enable())
     map.on("mouseout", () => map.scrollWheelZoom.disable())
     map.attributionControl.setPrefix(false)   // drop the Leaflet flag; OSM credit is required, keep it small
@@ -57,7 +60,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
     const place = m.places.find((p) => p.name === dest)
     const ok = (r: MapRule) =>
       r.tiers.includes(tier) && (!r.newOnly || isNew) && (!r.days || r.days.includes(day)) &&
-      (!r.where || (place != null && (r.where.startsWith("kind:") ? place.kind === r.where.slice(5) : r.where === place.name)))
+      (!r.where || (place != null && (r.where.startsWith("kind:") ? place.kind === r.where.slice(5) : r.where.startsWith("names:") ? r.where.slice(6).split("|").includes(place.name) : r.where === place.name)))
     return ["PassApp", "Grab", "TADA"].map((op) => {
       const f = m.fares[tier][op]
       if (!f) return { op, price: null as number | null, net: Infinity, best: null as null | (MapRule & { off: number }) }
@@ -85,7 +88,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div>
           <div ref={box} className="h-[380px] overflow-hidden rounded-lg border lg:h-[540px]" />
-          <p className="mt-2 text-xs text-muted-foreground">Pin = trips to that place · circle = the whole province. Click for the offer.</p>
+          <p className="mt-2 text-xs text-muted-foreground">Pin = trips to that place · circle = the whole province · bright = running, dark = ended. Click for the offer.</p>
         </div>
 
         <div className="rounded-lg border p-4">

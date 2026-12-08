@@ -67,11 +67,17 @@ export interface MapRule {
   ends: string
 }
 
+export interface MapLine {
+  op: string
+  active: boolean
+  text: string
+}
+
 export interface MapData {
   fares: Record<"3W" | "4W", Record<string, { base: number; perKm: number; src: string }>> & { km: [number, number] }
   rules: MapRule[]
-  places: { name: string; ll: [number, number]; kind: string | null; province: boolean; ops: string[]; lines: string[] }[]
-  provinces: { name: string; ll: [number, number]; promos: { op: string; text: string }[] }[]
+  places: { name: string; ll: [number, number]; kind: string | null; province: boolean; active: boolean; op: string; lines: MapLine[] }[]
+  provinces: { name: string; ll: [number, number]; active: boolean; op: string; promos: MapLine[] }[]
   unmapped: string[]
   unplaced: string[]
 }

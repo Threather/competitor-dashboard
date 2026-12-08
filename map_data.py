@@ -151,59 +151,113 @@ def _tiers(tier):
     return [k for k, w in (("3W", "tuk-tuk"), ("4W", "car")) if w in t]
 
 
+# Event venues for one-off place codes (OpenStreetMap coordinates, checked 8 Dec).
+VENUES = {
+    "Coconut Park, Koh Norea": [11.546848, 104.957182],
+    "Hun Sen Park": [11.55663, 104.936692],
+    "Koh Pich Exhibition Center": [11.552344, 104.941851],
+    "CJCC": [11.569071, 104.893764],
+    "Techo International Airport": [11.356261, 104.931733],
+    "Siem Reap-Angkor International Airport": [13.367825, 104.215507],
+    "Royal Gardens, Siem Reap": [13.363172, 103.859114],
+    "UMALL, Sihanoukville": [10.612022, 103.515688],
+    "Independence Beach, Sihanoukville": [10.61478, 103.497625],
+}
+# SCOPE place -> venues above. Places with no entry here and no pin show under "Not on the map yet".
+EVENT_PLACES = {
+    "Coconut Park, Koh Norea": ["Coconut Park, Koh Norea"],
+    "Francophonie venues": ["Hun Sen Park", "Koh Pich Exhibition Center"],
+    "Koh Pich expo": ["Koh Pich Exhibition Center"],
+    "CJCC, Phnom Penh": ["CJCC"],
+    "Airports": ["Techo International Airport", "Siem Reap-Angkor International Airport"],
+    "Royal Palace park, Siem Reap": ["Royal Gardens, Siem Reap"],
+    "UMALL, Sihanoukville": ["UMALL, Sihanoukville"],
+    "Starbucks, Sihanoukville": ["Independence Beach, Sihanoukville"],
+}
+
+
+def _off(p):
+    if p["discount_pct"] and p["cap_riel"]:
+        return "%d%% off, max %s" % (p["discount_pct"], f"{int(p['cap_riel']):,}")
+    if p["discount_pct"]:
+        return "%d%% off" % p["discount_pct"]
+    if p["discount_riel"]:
+        return f"{int(p['discount_riel']):,} off"
+    return None
+
+
 def build(promos, today, draws, paid, fmt_date):
-    """promos: rows of the promotions table (dicts). Returns the 'map' block of data.json."""
+    """promos: rows of the promotions table (dicts). Returns the 'map' block of data.json.
+    Pins carry every place-limited promotion since history began; ended ones are marked so the
+    page draws them darker. Only running ones feed the calculator."""
     _load_links()
-    live = [p for p in promos if p["end_date"] >= today and (p["start_date"] or p["first_seen"]) <= today]
+    for n, ll in VENUES.items():
+        PLACES.setdefault(n, dict(ll=ll, kind="event", province=ll[0] < 11.3 or ll[0] > 11.8))
+    started = [p for p in promos if (p["start_date"] or p["first_seen"]) <= today]
     rules, pins, circles, unplaced = [], {}, {}, []
-    for p in live:
+
+    def pin(name, p, label):
+        active = p["end_date"] >= today
+        when = f"to {fmt_date(p['end_date'])}" if active else f"ended {fmt_date(p['end_date'])}"
+        pins.setdefault(name, []).append({"op": p["operator"], "active": active,
+                                          "text": f"{p['operator']} {label} · {_off(p) or p['title']} · {when}"})
+
+    for p in started:
         op, key = p["operator"], p["promo_key"]
+        live = p["end_date"] >= today
         aud = (p["audience"] or "").lower()
-        txt = ("%d%% off, max %s" % (p["discount_pct"], f"{int(p['cap_riel']):,}") if p["discount_pct"] and p["cap_riel"]
-               else f"{int(p['discount_riel']):,} off" if p["discount_riel"] else None)
+        txt = _off(p)
         where = None
         if p["scope"] == "destination":
             if p["partners"]:
                 where = "kind:partner"
                 for n in p["partners"].split("; "):
                     if n in PLACES:
-                        pins.setdefault(n, []).append(f"{op} {p['title']} · {txt}")
+                        pin(n, p, p["title"])
             elif (p["place"] or "") in GROUPS:
                 where = "kind:" + GROUPS[p["place"]]
                 for n, v in PLACES.items():
                     if v.get("kind") == GROUPS[p["place"]]:
-                        pins.setdefault(n, []).append(f"{op} {key} · {txt}")
-            elif (p["place"] or "") in PLACES:
-                where = p["place"]
-                pins.setdefault(where, []).append(f"{op} {key} · {txt}")
+                        pin(n, p, key)
+            elif (p["place"] or "") in EVENT_PLACES or (p["place"] or "") in PLACES:
+                names = EVENT_PLACES.get(p["place"], [p["place"]])
+                where = "names:" + "|".join(names)
+                for n in names:
+                    pin(n, p, key)
             else:
-                unplaced.append(f"{p['place']} ({op} {key})")
+                unplaced.append(f"{p['place']} ({op} {key}{'' if live else ', ended'})")
                 continue                       # destination we cannot place
         elif p["scope"] == "province":
             for prov in PROVINCES:
                 if prov in (p["place"] or ""):
-                    circles.setdefault(prov, []).append({"op": op, "text": f"{key} · {txt or p['title']}"})
+                    circles.setdefault(prov, []).append({"op": op, "active": live,
+                        "text": f"{op} {key} · {txt or p['title']} · {'to ' if live else 'ended '}{fmt_date(p['end_date'])}"})
             continue                           # no province prices, so no calculator rule
-        if op not in PRICED or not txt or key in draws or key in paid:
+        if not live or op not in PRICED or not txt or key in draws or key in paid:
             continue
         if not (aud.startswith("all") or aud.startswith("existing") or ("new" in aud and "existing" not in aud)):
             continue                           # card holders, Telegram sign-ups...
         t = _tiers(p["tier"])
         if not t:
             continue
-        rules.append({"op": op, "code": key if p["promo_key"] == key and not p["partners"] else p["title"],
+        rules.append({"op": op, "code": key if not p["partners"] else p["title"],
                       "tiers": t, "pct": p["discount_pct"], "cap": p["cap_riel"], "flat": p["discount_riel"],
                       "days": _days(p["days"]), "newOnly": "new" in aud and "existing" not in aud,
                       "where": where, "uses": _uses(p["uses"]), "ends": fmt_date(p["end_date"])})
+
+    def lead(lines):                           # colour = an operator with something running, else the first
+        act = [l for l in lines if l["active"]]
+        return (act or lines)[0]["op"]
     places = [{"name": n, "ll": PLACES[n]["ll"], "kind": PLACES[n].get("kind"),
-               "province": PLACES[n].get("province", False),
-               "ops": sorted({s.split(" ")[0] for s in lines}), "lines": lines} for n, lines in pins.items()]
-    partners = next((p["partners"].split("; ") for p in live if p["partners"]), [])
+               "province": PLACES[n].get("province", False), "active": any(l["active"] for l in lines),
+               "op": lead(lines), "lines": sorted(lines, key=lambda l: not l["active"])} for n, lines in pins.items()]
+    partners = next((p["partners"].split("; ") for p in started if p["partners"] and p["end_date"] >= today), [])
     return {
         "fares": fares(),
         "rules": rules,
         "places": places,
-        "provinces": [{"name": n, "ll": PROVINCES[n], "promos": v} for n, v in circles.items()],
+        "provinces": [{"name": n, "ll": PROVINCES[n], "active": any(x["active"] for x in v), "op": lead(v),
+                       "promos": sorted(v, key=lambda x: not x["active"])} for n, v in circles.items()],
         "unmapped": [n for n in partners if n not in PLACES],
         "unplaced": unplaced,
     }
