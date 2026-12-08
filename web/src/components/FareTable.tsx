@@ -122,6 +122,8 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
   // same order as the lists above: PassApp first, tuk-tuks before cars
   const pairs = useMemo(() => Object.entries(b.lists).flatMap(([o, items]) => items.map((i) => `${o}|${i.service}`)), [b])
   const [pick, setPick] = useState(pairs[0] ?? "")
+  // default comparison: Grab's standard tuk-tuk when it was collected here
+  const [vs, setVs] = useState(pairs.find((p) => p === "Grab|Tuk Tuk") ?? "")
   const [op, service] = pick.split("|")
   const mine = b.quotes.filter((q) => q.op === op && q.service === service)
   const r = fit(mine.filter((q) => q.km >= 1))
@@ -160,7 +162,13 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
         <select value={pick} onChange={(e) => setPick(e.target.value)} className="h-8 rounded-md border bg-transparent px-2">
           {pairs.map((p) => <option key={p} value={p}>{p.replace("|", " · ")}</option>)}
         </select>
+        <span className="ml-2 text-muted-foreground">Compare with</span>
+        <select value={vs} onChange={(e) => setVs(e.target.value)} className="h-8 rounded-md border bg-transparent px-2">
+          <option value="">Nothing</option>
+          {pairs.filter((p) => p !== pick).map((p) => <option key={p} value={p}>{p.replace("|", " · ")}</option>)}
+        </select>
       </div>
+      {vs && vs !== pick && <Compare b={b} a={pick} c={vs} feeAll={feeAll} />}
       {r.xs.length >= 2 && (
         <div className="mt-3 overflow-x-auto">
           <table className="text-[13px] tabular-nums">
@@ -325,6 +333,69 @@ function FareChart({ b, cols, ops }: {
       <p className="mt-1 text-xs text-muted-foreground">
         Each dot is a real quote; lines join them in distance order. {kind === "3W" ? "Each operator's standard tuk-tuk." : "Each operator's standard 4-seat car."} Hover for the prices at that distance.
       </p>
+    </div>
+  )
+}
+
+// Two vehicles side by side: every quote, the gap, then minimum / base / per km / fit for each.
+function Compare({ b, a, c, feeAll }: { b: FareBlock; a: string; c: string; feeAll: number }) {
+  const side = (key: string) => {
+    const [op, service] = key.split("|")
+    const qs = b.quotes.filter((q) => q.op === op && q.service === service)
+    const at = new Map<number, number>()
+    for (const q of qs) at.set(q.km, Math.min(at.get(q.km) ?? Infinity, q.fare))
+    const fee = (b.lists[op] ?? []).find((i) => i.service === service)?.fee ?? feeAll
+    const under = qs.filter((q) => q.km < 1).sort((x, y) => x.fare - y.fare)[0]
+    const r = fit(qs.filter((q) => q.km >= 1))
+    return { op, service, at, min: under ? under.fare - fee : null, base: r.base - fee, perKm: r.perKm, r2: r.r2 }
+  }
+  const A = side(a), C = side(c)
+  const kms = [...new Set([...A.at.keys(), ...C.at.keys()])].sort((x, y) => x - y)
+  const n0 = (x: number) => Math.round(x).toLocaleString("en-US")
+  const gap = (x: number | null | undefined, y: number | null | undefined) => {
+    if (x == null || y == null) return <span className="text-muted-foreground">–</span>
+    const g = Math.round(x - y)
+    if (g === 0) return <span className="text-muted-foreground">same</span>
+    return <>{A.op} {g > 0 ? "+" : "−"}{n0(Math.abs(g))}</>
+  }
+  const head = (x: typeof A) => <>{x.op}<div className="font-normal text-muted-foreground">{x.service}</div></>
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <table className="text-[13px] tabular-nums">
+        <thead>
+          <tr className="align-bottom text-xs">
+            <th className="py-1 pr-4 text-right font-normal text-muted-foreground">km</th>
+            <th className="px-4 py-1 text-right font-medium">{head(A)}</th>
+            <th className="px-4 py-1 text-right font-medium">{head(C)}</th>
+            <th className="px-4 py-1 text-right font-normal text-muted-foreground">Gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          {kms.map((k) => (
+            <tr key={k}>
+              <td className="py-1 pr-4 text-right">{k}</td>
+              <td className="px-4 py-1 text-right">{A.at.has(k) ? n0(A.at.get(k)!) : "–"}</td>
+              <td className="px-4 py-1 text-right">{C.at.has(k) ? n0(C.at.get(k)!) : "–"}</td>
+              <td className="px-4 py-1 text-right">{gap(A.at.get(k), C.at.get(k))}</td>
+            </tr>
+          ))}
+          {([["Min", A.min, C.min], ["Base", A.base, C.base], ["Per km", A.perKm, C.perKm]] as const).map(([l, x, y], i) => (
+            <tr key={l} className={i === 0 ? "border-t" : ""}>
+              <td className="py-1 pr-4 text-right font-medium">{l}</td>
+              <td className="px-4 py-1 text-right font-medium">{x == null ? "–" : n0(x)}</td>
+              <td className="px-4 py-1 text-right font-medium">{y == null ? "–" : n0(y)}</td>
+              <td className="px-4 py-1 text-right">{gap(x, y)}</td>
+            </tr>
+          ))}
+          <tr>
+            <td className="py-1 pr-4 text-right text-muted-foreground">R²</td>
+            <td className="px-4 py-1 text-right text-muted-foreground">{A.r2.toFixed(3)}</td>
+            <td className="px-4 py-1 text-right text-muted-foreground">{C.r2.toFixed(3)}</td>
+            <td />
+          </tr>
+        </tbody>
+      </table>
+      <p className="mt-2 text-xs text-muted-foreground">Gap = {A.op} {A.service} minus {C.op} {C.service}; + means {A.op} is dearer.</p>
     </div>
   )
 }
