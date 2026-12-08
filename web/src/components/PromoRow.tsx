@@ -31,6 +31,9 @@ export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
       ) : (
         <span className="font-mono text-foreground/75">{p.name}</span>
       )
+    ) : p.link ? (
+      // code-less offers (partner coupons, ad-only codes) link to their post or ad too
+      <a href={p.link} target="_blank" rel="noopener" className="text-foreground/75 hover:text-foreground">{p.name}</a>
     ) : (
       <span className="text-foreground/75">{p.name}</span>
     )
