@@ -23,6 +23,7 @@ GRACE_DAYS = 30
 
 KEYLESS = [  # (operator, regex on notes/funded_by/image_text, key)
     ("PassApp", r"partner-destination coupon", "PASSAPP-PARTNERS"),
+    ("PassApp", r"First-time ABA PAY link", "PASSAPP-ABAPAY"),
     ("Grab", r"Blood-drive vouchers", "DONATION"),
     ("Limi", r"UMALL", "LIMI-UMALL"),
     ("Limi", r"Starbucks", "LIMI-STARBUCKS"),
@@ -36,6 +37,7 @@ KEYLESS = [  # (operator, regex on notes/funded_by/image_text, key)
 ]
 TITLES = {
     "SMARTVIP-GRAB": "SmartVIP Grab code",
+    "PASSAPP-ABAPAY": "Link ABA PAY, first time",
     "TADA-NEWRIDER": "New-rider free rides",
     "TADA-NEWRIDER-AIRPORT": "New-rider airport rides",
     "GRABBIKE-NEW": "GrabBike new-rider offer",
@@ -242,7 +244,9 @@ for code, terms in EXTRA_CODES.items():
 # Corrections from re-reading the artwork and captions (9 Dec). Each says what the source says.
 CORRECTIONS = {
     ("PassApp", "WEEKEND"): dict(days="Fri-Sun"),        # caption: every Friday, Saturday & Sunday
-    ("TADA", "TADACAR80"): dict(days=None, audience="all riders"),  # 16 Nov: new & existing users, no day limit;
+    ("TADA", "TADACAR80"): dict(days=None, audience="all riders"),
+    ("PassApp", "PASSAPPABA"): dict(start_date="2026-10-13", end_date="2027-04-12", end_estimated=0),
+                                                         # PassApp's own ad (Ad Library, 4 Dec) prints 13 Oct 2026 - 12 Apr 2027  # 16 Nov: new & existing users, no day limit;
                                                          # the 5 Dec repost only headlines "weekend"
 }
 for (op, key), fix in CORRECTIONS.items():

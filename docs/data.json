@@ -1,8 +1,8 @@
 {
- "build": "20261209135512",
- "updated": "9 Dec 2026, 1:55 pm",
+ "build": "20261209140352",
+ "updated": "9 Dec 2026, 2:03 pm",
  "latestPost": "9 Dec",
- "running": 27,
+ "running": 28,
  "strip": {
   "cells": [
    {
@@ -27,40 +27,6 @@
    "logo": "logo-passapp.png",
    "note": null,
    "promos": [
-    {
-     "offer": "4,000 riel off",
-     "name": "PASSAPPABA",
-     "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid0AspQrRpB5JjxR7fahFMb3Fr2oTvbhD8iWNjP7x1qhd2JnPmRZ6afcJLGt6K4iQwYl",
-     "tiers": [
-      "tuk-tuk",
-      "car"
-     ],
-     "ends": null,
-     "isNew": true,
-     "kind": "destination",
-     "when": null,
-     "who": "All riders",
-     "whoLimited": false,
-     "isAd": false,
-     "date": "8 Dec",
-     "since": false,
-     "sortDate": "2026-12-08",
-     "more": [
-      "Uses: 2",
-      "For: all riders",
-      "No end date printed · last posted 8 Dec"
-     ],
-     "scope": "destination",
-     "place": "ABA Bank branches",
-     "startISO": "2026-12-08",
-     "endISO": "2027-01-07",
-     "ended": false,
-     "endedOn": "7 Jan 2027",
-     "month": 8000,
-     "monthHow": "4,000 × 2 uses",
-     "stripOk": false
-    },
     {
      "offer": "3,000 riel off",
      "name": "LOVESR",
@@ -461,6 +427,72 @@
      "month": 16000,
      "monthHow": "2,000 × 2 a week × 4 weeks",
      "stripOk": true
+    },
+    {
+     "offer": "4,000 riel off",
+     "name": "PASSAPPABA",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0AspQrRpB5JjxR7fahFMb3Fr2oTvbhD8iWNjP7x1qhd2JnPmRZ6afcJLGt6K4iQwYl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "12 Apr 2027",
+     "isNew": true,
+     "kind": "destination",
+     "when": null,
+     "who": "All riders",
+     "whoLimited": false,
+     "isAd": false,
+     "date": "13 Oct",
+     "since": true,
+     "sortDate": "2026-10-13",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "destination",
+     "place": "ABA Bank branches",
+     "startISO": "2026-10-13",
+     "endISO": "2027-04-12",
+     "ended": false,
+     "endedOn": "12 Apr 2027",
+     "month": 8000,
+     "monthHow": "4,000 × 2 uses",
+     "stripOk": false
+    },
+    {
+     "offer": "4,000 riel off",
+     "name": "Link ABA PAY, first time",
+     "isCode": false,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0VunMHXoZ15XVTxNU3G3ysGzSXbDbeC1vMVrVUbjbi5WvvfoJCx1T8pek5QcZ2p1Fl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "14 Dec",
+     "isNew": false,
+     "kind": "payment",
+     "when": null,
+     "who": "First ABA PAY link in PassApp",
+     "whoLimited": true,
+     "isAd": false,
+     "date": "5 Sep",
+     "since": false,
+     "sortDate": "2026-09-05",
+     "more": [
+      "Uses: 2",
+      "For: first ABA PAY link in PassApp"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-09-05",
+     "endISO": "2026-12-14",
+     "ended": false,
+     "endedOn": "14 Dec",
+     "month": 8000,
+     "monthHow": "4,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "Prize draw",
@@ -966,7 +998,8 @@
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl",
      "tiers": [
-      "all"
+      "tuk-tuk",
+      "car"
      ],
      "ends": "7 Nov",
      "isNew": false,
@@ -1477,7 +1510,7 @@
      "since": false,
      "sortDate": "2026-11-16",
      "more": [
-      "Uses: 5",
+      "Uses: 5, max 2 a day",
       "For: all riders",
       "No end date printed · last posted 5 Dec"
      ],
@@ -1841,7 +1874,8 @@
      "isCode": false,
      "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid0zr3sQ1QTyyrAgbgLu9omYDgk1nyrKBFCCV1yxFwbyD6XbuDaj4tNdmJq2YG216HRl",
      "tiers": [
-      "all"
+      "tuk-tuk",
+      "car"
      ],
      "ends": null,
      "isNew": false,
@@ -2038,7 +2072,7 @@
    "label": "Paid pack"
   }
  ],
- "historyFrom": "2026-11-01",
+ "historyFrom": "2026-09-05",
  "fare": {
   "date": "9 Dec 2026",
   "operators": [
@@ -6665,7 +6699,7 @@
     "days": null,
     "newOnly": false,
     "where": null,
-    "uses": "5 uses",
+    "uses": "5 uses, max 2 a day",
     "ends": "4 Jan 2027"
    },
    {
