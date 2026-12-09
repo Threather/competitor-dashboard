@@ -64,8 +64,8 @@ export function OperatorLists({
                   {groups.map((g) => (
                     <div key={g.key}>
                       {kind === "all" && (
-                        <div className="border-t bg-muted/30 px-2.5 py-1 text-[11px] font-medium text-muted-foreground first:border-t-0">
-                          {g.label} <span className="font-normal">· {g.rows.length}</span>
+                        <div className="border-t bg-zinc-800 px-2.5 py-1.5 text-[12px] font-semibold text-zinc-100 first:border-t-0">
+                          {g.label} <span className="font-normal text-zinc-400">· {g.rows.length}</span>
                         </div>
                       )}
                       {g.rows.map((p) => (
