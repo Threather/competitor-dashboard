@@ -106,6 +106,33 @@ def who(a):
     return t[0].upper() + t[1:], True
 
 
+# How the rider gets the discount (Kevin, 9 Dec). Order = order of the sub-headings on the page.
+KINDS = [("code", "Code, anyone"), ("new", "New rider"), ("destination", "Destination"),
+         ("payment", "Payment method"), ("loyalty", "Loyalty, other company"), ("signup", "Sign-up or task"),
+         ("draw", "Prize draw"), ("pack", "Paid pack")]
+
+
+def kind(p):
+    a = (p["audience"] or "").lower()
+    f = (p["funded_by"] or "").lower()
+    k = p["promo_key"]
+    if k in DRAWS:
+        return "draw"
+    if k in PAID:
+        return "pack"
+    if p["scope"] == "destination":
+        return "destination"
+    if "new" in a and "existing" not in a:
+        return "new"
+    if any(w in a for w in ("aba pay", "card", "mastercard", "visa", "wallet", "payment")):
+        return "payment"
+    if any(w in a for w in ("member", "smartvip", "points")):
+        return "loyalty"
+    if "telegram" in a or "register" in a or "survey" in (p["title"] or "").lower() or k.endswith("-SURVEY"):
+        return "signup"
+    return "code"
+
+
 def uses_n(u):
     m = re.match(r"\s*(\d+)", u or "")
     return int(m.group(1)) if m else None
@@ -226,6 +253,7 @@ def promo(p):
         "tiers": tiers(p["tier"]),
         "ends": None if p["end_estimated"] else fmt_date(p["end_date"]),
         "isNew": p["first_seen"] >= new_cut,
+        "kind": kind(p),
         "who": who(p["audience"])[0],
         "whoLimited": who(p["audience"])[1],
         "isAd": "ads/library" in (post_link(p) or ""),   # seen only in the Meta Ad Library
@@ -268,6 +296,7 @@ data = {
     "strip": {"cells": strip_cells, "note": strip_note},
     "operators": operators,
     "today": TODAY.isoformat(),
+    "kinds": [{"key": k, "label": l} for k, l in KINDS],
     "historyFrom": min(p["first_seen"] for p in promos),
     "fare": map_data.fare_rates(),
     "map": map_data.build(promos, TODAY.isoformat(), DRAWS, PAID, fmt_date),

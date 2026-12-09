@@ -11,6 +11,7 @@ export interface Promo {
   ends: string | null
   isNew: boolean
   isAd: boolean
+  kind: string
   who: string
   whoLimited: boolean
   date: string
@@ -52,6 +53,7 @@ export interface DashboardData {
   operators: Operator[]
   today: string
   historyFrom: string
+  kinds: { key: string; label: string }[]
   footer: string
   map: MapData
   fare: FareData

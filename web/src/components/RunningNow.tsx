@@ -9,6 +9,7 @@ import { SavingStrip } from "./SavingStrip"
 // Running now + Old promotions, sharing one date filter, tier filter and details toggle.
 export function RunningNow({ data }: { data: DashboardData }) {
   const [tier, setTier] = useState<TierFilter>("all")
+  const [kind, setKind] = useState("all")
   const [showDetails, setShowDetails] = useState(false)
   const [range, setRange] = useState<DateRange | null>(null)
   const [showOld, setShowOld] = useState(false)
@@ -38,6 +39,11 @@ export function RunningNow({ data }: { data: DashboardData }) {
           <ToggleGroupItem value="bike">Bike</ToggleGroupItem>
         </ToggleGroup>
       </div>
+      <ToggleGroup type="single" value={kind} onValueChange={(v) => v && setKind(v)} size="sm" className="mt-3 flex-wrap justify-start">
+        <ToggleGroupItem value="all">All types</ToggleGroupItem>
+        {data.kinds.filter((k) => data.operators.some((o) => o.promos.some((p) => p.kind === k.key)))
+          .map((k) => <ToggleGroupItem key={k.key} value={k.key}>{k.label}</ToggleGroupItem>)}
+      </ToggleGroup>
 
       <div className="mt-8">
         <SavingStrip operators={data.operators} tier={tier} range={range} />
@@ -63,8 +69,10 @@ export function RunningNow({ data }: { data: DashboardData }) {
         // with dates picked: everything that ran in the period, live or ended, in one list
         pick={(p) => (range ? overlaps(p, range) : !p.ended)}
         tier={tier}
+        kinds={data.kinds}
+        kind={kind}
         showDetails={showDetails}
-        empty="Nothing running"
+        empty={kind === "all" ? "Nothing running" : "None of this type"}
       />
 
       {!range && (<div className="mt-10">
@@ -81,6 +89,8 @@ export function RunningNow({ data }: { data: DashboardData }) {
               operators={byEnd}
               pick={(p) => p.ended}
               tier={tier}
+              kinds={data.kinds}
+              kind={kind}
               showDetails={showDetails}
               empty="None ended"
             />

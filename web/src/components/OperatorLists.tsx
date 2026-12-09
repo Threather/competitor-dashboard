@@ -14,12 +14,16 @@ export function OperatorLists({
   tier,
   showDetails,
   empty,
+  kinds,
+  kind,
 }: {
   operators: Operator[]
   pick: (p: Promo) => boolean
   tier: TierFilter
   showDetails: boolean
   empty: string
+  kinds: { key: string; label: string }[]
+  kind: string
 }) {
   const [tab, setTab] = useState(operators[0]?.name)
   const match = (tiers: Tier[]) => tier === "all" || tiers.includes(tier) || tiers.includes("all")
@@ -43,7 +47,9 @@ export function OperatorLists({
       <div className="grid gap-5 sm:grid-cols-2 sm:items-start lg:grid-cols-3">
         {operators.map((o) => {
           const all = o.promos.filter(pick)
-          const rows = all.filter((p) => match(p.tiers))
+          const rows = all.filter((p) => match(p.tiers) && (kind === "all" || p.kind === kind))
+          // grouped by how the rider gets the discount, in the same order in every column
+          const groups = kinds.map((k) => ({ ...k, rows: rows.filter((p) => p.kind === k.key) })).filter((g) => g.rows.length)
           return (
             <div key={o.name} className={tab === o.name ? "" : "hidden sm:block"}>
               <h3 className="mb-2.5 hidden flex-wrap items-center gap-2 text-[13px] font-medium text-foreground/80 sm:flex">
@@ -55,8 +61,17 @@ export function OperatorLists({
               {rows.length ? (
                 <div className="overflow-hidden rounded-lg border bg-card">
                   <ListHeader showDate={showDetails} />
-                  {rows.map((p) => (
-                    <PromoRow key={p.name + p.offer + p.sortDate} p={p} showDate={showDetails} />
+                  {groups.map((g) => (
+                    <div key={g.key}>
+                      {kind === "all" && (
+                        <div className="border-t bg-muted/30 px-2.5 py-1 text-[11px] font-medium text-muted-foreground first:border-t-0">
+                          {g.label} <span className="font-normal">· {g.rows.length}</span>
+                        </div>
+                      )}
+                      {g.rows.map((p) => (
+                        <PromoRow key={p.name + p.offer + p.sortDate} p={p} showDate={showDetails} />
+                      ))}
+                    </div>
                   ))}
                 </div>
               ) : (
