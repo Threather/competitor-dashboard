@@ -169,7 +169,7 @@ def post_link(p):
     if r:
         return r[0]
     # ad-only promotions link to their ad in the Meta Ad Library
-    r = c.execute("select library_id from ad_library where promo_key=? and operator=? order by started desc limit 1",
+    r = c.execute("select library_id from ad_library where promo_key=? and operator=? order by last_seen desc, started desc limit 1",
                   (p["promo_key"], p["operator"])).fetchone()
     return f"https://www.facebook.com/ads/library/?id={r[0]}" if r else None
 

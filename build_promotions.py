@@ -183,6 +183,13 @@ for (key, op), imgs in groups.items():
 # Promotions seen only in the Meta Ad Library (ad-only, never on the page): their terms are read
 # onto ad_library rows (category = 'rider promo', promo_key set). If the same code also has posts,
 # it is already built above and the ads are left out.
+# An advertiser often stops an ad and relaunches the same text under a new library_id; those
+# copies (duplicate_of) take the terms read on the original, so the promotion follows the live ad.
+_inherit = ("operator", "category", "discount_pct", "discount_riel", "cap_riel", "uses", "days", "tier",
+            "audience", "funded_by", "start_date", "end_date", "notes", "promo_key")   # promo_key last: it is the guard
+for col in _inherit:
+    c.execute(f"""update ad_library set {col} = (select o.{col} from ad_library o where o.library_id = ad_library.duplicate_of)
+                  where duplicate_of is not null and promo_key is null""")
 built = {(k, o) for k, o in groups}
 ad_cols = ["library_id", "promo_key", "operator", "started", "category", "discount_pct", "discount_riel", "cap_riel",
            "uses", "days", "tier", "audience", "funded_by", "start_date", "end_date", "notes", "body", "images"]
