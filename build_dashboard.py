@@ -66,8 +66,9 @@ def offer_line(p):
         return PAID[p["promo_key"]]
     if p["promo_key"] in DRAWS:
         return "Prize draw"
-    if p["discount_pct"] == 100 and not p["cap_riel"]:
-        return f"{p['uses']} free rides" if p["uses"] else "Free rides"
+    if p["discount_pct"] == 100:
+        n = f"{p['uses']} free rides" if p["uses"] else "Free rides"
+        return f"{n} · max {num(p['cap_riel'])} each" if p["cap_riel"] else n
     if p["discount_pct"] and p["cap_riel"]:
         return f"{p['discount_pct']:g}% off · max {num(p['cap_riel'])}"
     if p["discount_pct"]:

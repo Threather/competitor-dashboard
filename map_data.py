@@ -335,12 +335,12 @@ def build(promos, today, draws, paid, fmt_date):
                 where = "kind:" + GROUPS[p["place"]]
                 for n, v in PLACES.items():
                     if v.get("kind") == GROUPS[p["place"]]:
-                        pin(n, p, key)
+                        pin(n, p, p["title"] or key)
             elif (p["place"] or "") in EVENT_PLACES or (p["place"] or "") in PLACES:
                 names = EVENT_PLACES.get(p["place"], [p["place"]])
                 where = "names:" + "|".join(names)
                 for n in names:
-                    pin(n, p, key)
+                    pin(n, p, p["title"] or key)
             else:
                 unplaced.append(f"{p['place']} ({op} {key}{'' if live else ', ended'})")
                 continue                       # destination we cannot place

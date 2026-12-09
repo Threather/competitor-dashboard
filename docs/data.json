@@ -1,6 +1,6 @@
 {
- "build": "20261209134121",
- "updated": "9 Dec 2026, 1:41 pm",
+ "build": "20261209134434",
+ "updated": "9 Dec 2026, 1:44 pm",
  "latestPost": "9 Dec",
  "running": 26,
  "strip": {
@@ -966,7 +966,8 @@
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl",
      "tiers": [
-      "all"
+      "tuk-tuk",
+      "car"
      ],
      "ends": "7 Nov",
      "isNew": false,
@@ -1470,16 +1471,16 @@
      "isNew": false,
      "kind": "code-days",
      "when": "Sat–Sun",
-     "who": "Existing riders",
-     "whoLimited": true,
+     "who": "All riders",
+     "whoLimited": false,
      "isAd": false,
      "date": "16 Nov",
      "since": false,
      "sortDate": "2026-11-16",
      "more": [
-      "Uses: 5, max 2 a day",
+      "Uses: 5",
       "Days: weekend",
-      "For: existing riders",
+      "For: all riders",
       "No end date printed · last posted 5 Dec"
      ],
      "scope": "anywhere",
@@ -1493,16 +1494,16 @@
      "stripOk": true
     },
     {
-     "offer": "2 free rides",
-     "name": "New-rider free rides",
+     "offer": "2 free rides · max 3,000 each",
+     "name": "New-rider airport rides",
      "isCode": false,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0HKCwnsyRVb1BPXg9aFPGfdtLCVKAjVid38WmtMeWDPaEzyfXvWB8NTZmarCDPB5gl",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02JDWiLPCJMZTHxTRDBhBvY3eoNrjbGwD9cWrULFG3NkP8dsLM7sADm1fXswbsF1ffl",
      "tiers": [
       "car"
      ],
      "ends": null,
      "isNew": false,
-     "kind": "new",
+     "kind": "destination",
      "when": null,
      "who": "New riders",
      "whoLimited": true,
@@ -1513,16 +1514,16 @@
      "more": [
       "Uses: 2",
       "For: new riders",
-      "No end date printed · last posted 5 Dec"
+      "No end date printed · last posted 16 Nov"
      ],
-     "scope": "anywhere",
-     "place": null,
+     "scope": "destination",
+     "place": "Airports",
      "startISO": "2026-11-16",
-     "endISO": "2027-01-04",
+     "endISO": "2026-12-16",
      "ended": false,
-     "endedOn": "4 Jan 2027",
-     "month": null,
-     "monthHow": null,
+     "endedOn": "16 Dec",
+     "month": 6000,
+     "monthHow": "3,000 × 2 uses",
      "stripOk": false
     },
     {
@@ -6599,7 +6600,7 @@
     ],
     "newOnly": false,
     "where": null,
-    "uses": "5 uses, max 2 a day",
+    "uses": "5 uses",
     "ends": "4 Jan 2027"
    },
    {
@@ -6697,13 +6698,13 @@
      "4W"
     ],
     "pct": 100.0,
-    "cap": null,
+    "cap": 3000,
     "flat": null,
     "days": null,
     "newOnly": true,
-    "where": null,
+    "where": "names:Techo International Airport|Siem Reap-Angkor International Airport",
     "uses": "2 uses",
-    "ends": "4 Jan 2027"
+    "ends": "16 Dec"
    },
    {
     "op": "Grab",
@@ -7475,7 +7476,7 @@
      {
       "op": "Limi",
       "active": false,
-      "text": "Limi LIMI-UMALL · Free rides to UMALL prize booth · ended 7 Nov"
+      "text": "Limi Free rides to UMALL prize booth · Free rides to UMALL prize booth · ended 7 Nov"
      }
     ]
    },
@@ -7533,9 +7534,14 @@
     ],
     "kind": "event",
     "province": false,
-    "active": false,
-    "op": "Grab",
+    "active": true,
+    "op": "TADA",
     "lines": [
+     {
+      "op": "TADA",
+      "active": true,
+      "text": "TADA New-rider airport rides · 100% off, max 3,000 · to 16 Dec"
+     },
      {
       "op": "Grab",
       "active": false,
@@ -7551,9 +7557,14 @@
     ],
     "kind": "event",
     "province": true,
-    "active": false,
-    "op": "Grab",
+    "active": true,
+    "op": "TADA",
     "lines": [
+     {
+      "op": "TADA",
+      "active": true,
+      "text": "TADA New-rider airport rides · 100% off, max 3,000 · to 16 Dec"
+     },
      {
       "op": "Grab",
       "active": false,
@@ -7827,7 +7838,7 @@
      {
       "op": "Limi",
       "active": false,
-      "text": "Limi LIMI-STARBUCKS · Free Starbucks voucher ride · ended 10 Nov"
+      "text": "Limi Free Starbucks voucher ride · Free Starbucks voucher ride · ended 10 Nov"
      }
     ]
    },

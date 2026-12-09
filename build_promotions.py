@@ -36,7 +36,7 @@ KEYLESS = [  # (operator, regex on notes/funded_by/image_text, key)
 ]
 TITLES = {
     "SMARTVIP-GRAB": "SmartVIP Grab code",
-    "TADA-NEWRIDER": "New-rider free rides",
+    "TADA-NEWRIDER": "New-rider airport rides",
     "GRABBIKE-NEW": "GrabBike new-rider offer",
     "PASSAPP-PARTNERS": "Partner locations",
     "LIMI-NEWUSER": "New-user bundle",
@@ -51,9 +51,12 @@ TITLES = {
 # Code-less new-rider offers printed on another code's artwork (found 8 Dec checking the "For"
 # column): key -> (operator, text that marks the artwork, terms). Built like EXTRA_CODES.
 NEW_RIDER = {
-    "TADA-NEWRIDER": ("TADA", "TADACAR80", dict(discount_pct=100, uses="2", tier="car", audience="new riders",
-                      notes="New customers ride free, 2 trips (printed on the TADACAR80 artwork, no code).")),
-    "GRABBIKE-NEW": ("Grab", "GRABBIKE", dict(discount_riel=4000, uses="4", tier="bike", audience="new riders",
+    # marker = text printed on that artwork only (not every image of the main code)
+    "TADA-NEWRIDER": ("TADA", "ជិះឥតគិតថ្លៃចំនួន 2", dict(discount_pct=100, cap_riel=3000, uses="2", tier="car",
+                      audience="new riders",
+                      notes="Airport trips: new customers 2 free car rides to the airport, capped 3,000 riel "
+                            "(TADA post 16 Nov, beside TADACAR80; no code).")),
+    "GRABBIKE-NEW": ("Grab", "4,000៛ x4", dict(discount_riel=4000, uses="4", tier="bike", audience="new riders",
                      end_date="2026-12-31",
                      notes="New customers 4,000 riel off x4 on GrabBike (printed on the GRABBIKE artwork, no code).")),
 }
@@ -84,6 +87,7 @@ SCOPE = {
     ("PassApp", "PASSAPP-PARTNERS"): ("destination", "Partner places"),
     ("PassApp", "LOVESR"): ("province", "Siem Reap"),
     ("TADA", "DDDANCHOR"): ("destination", "Koh Norea"),
+    ("TADA", "TADA-NEWRIDER"): ("destination", "Airports"),
     ("TADA", "GLOWINGNIGHT"): ("province", "Siem Reap"),
     ("TADA", "HELLOBIKE"): ("province", "Siem Reap"),
     ("TADA", "TADA-CAPS"): ("province", "Siem Reap"),
@@ -212,7 +216,7 @@ for (key, op), ads in ad_groups.items():
 
 for key, (op_, mark, terms) in NEW_RIDER.items():
     imgs = [dict(zip(names, r)) for r in c.execute(
-        q.format("r.promo_key = ? and p.competitor = ?"), (mark, op_))]
+        q.format("r.image_text like ? and p.competitor = ?"), (f"%{mark}%", op_))]
     for i in imgs:  # artwork belongs to the main code; take the new-rider terms instead
         for f in FIELDS + ["end_date"]:
             i[f] = None
