@@ -1,8 +1,8 @@
 {
- "build": "20261209134434",
- "updated": "9 Dec 2026, 1:44 pm",
+ "build": "20261209134923",
+ "updated": "9 Dec 2026, 1:49 pm",
  "latestPost": "9 Dec",
- "running": 26,
+ "running": 27,
  "strip": {
   "cells": [
    {
@@ -238,7 +238,7 @@
      "ends": null,
      "isNew": false,
      "kind": "code-days",
-     "when": "Sat–Sun",
+     "when": "Fri–Sun",
      "who": "All riders",
      "whoLimited": false,
      "isAd": false,
@@ -247,7 +247,7 @@
      "sortDate": "2026-11-13",
      "more": [
       "Uses: 2",
-      "Days: Sat-Sun",
+      "Days: Fri-Sun",
       "For: all riders",
       "No end date printed · last posted 13 Nov"
      ],
@@ -361,7 +361,7 @@
      "stripOk": false
     },
     {
-     "offer": "50% off · max 3,000",
+     "offer": "50% off · max 2,000–4,000",
      "name": "Partner locations",
      "isCode": false,
      "link": "https://www.facebook.com/passappkh/posts/pfbid0JSd6f3RKkM5dqqEE3Y2vqmvirQAZ8ebC7ZrHY4UcRYEMpxnkaUhbTKrF9aaUtSy8l",
@@ -1469,8 +1469,8 @@
      ],
      "ends": null,
      "isNew": false,
-     "kind": "code-days",
-     "when": "Sat–Sun",
+     "kind": "code",
+     "when": null,
      "who": "All riders",
      "whoLimited": false,
      "isAd": false,
@@ -1478,8 +1478,7 @@
      "since": false,
      "sortDate": "2026-11-16",
      "more": [
-      "Uses: 5",
-      "Days: weekend",
+      "Uses: 5, max 2 a day",
       "For: all riders",
       "No end date printed · last posted 5 Dec"
      ],
@@ -1494,7 +1493,7 @@
      "stripOk": true
     },
     {
-     "offer": "2 free rides · max 3,000 each",
+     "offer": "70% off · max 10,000",
      "name": "New-rider airport rides",
      "isCode": false,
      "link": "https://www.facebook.com/TADAKHM/posts/pfbid02JDWiLPCJMZTHxTRDBhBvY3eoNrjbGwD9cWrULFG3NkP8dsLM7sADm1fXswbsF1ffl",
@@ -1522,8 +1521,41 @@
      "endISO": "2026-12-16",
      "ended": false,
      "endedOn": "16 Dec",
-     "month": 6000,
-     "monthHow": "3,000 × 2 uses",
+     "month": 20000,
+     "monthHow": "10,000 × 2 uses",
+     "stripOk": false
+    },
+    {
+     "offer": "2 free rides",
+     "name": "New-rider free rides",
+     "isCode": false,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02JDWiLPCJMZTHxTRDBhBvY3eoNrjbGwD9cWrULFG3NkP8dsLM7sADm1fXswbsF1ffl",
+     "tiers": [
+      "car"
+     ],
+     "ends": null,
+     "isNew": false,
+     "kind": "new",
+     "when": null,
+     "who": "New riders",
+     "whoLimited": true,
+     "isAd": false,
+     "date": "16 Nov",
+     "since": false,
+     "sortDate": "2026-11-16",
+     "more": [
+      "Uses: 2",
+      "For: new riders",
+      "No end date printed · last posted 16 Nov"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-11-16",
+     "endISO": "2026-12-16",
+     "ended": false,
+     "endedOn": "16 Dec",
+     "month": null,
+     "monthHow": null,
      "stripOk": false
     },
     {
@@ -6533,6 +6565,41 @@
    {
     "op": "PassApp",
     "code": "Partner locations",
+    "caps": {
+     "The Slay": 3000,
+     "Woodland International School": 3000,
+     "Keang You Boutique Hotel": 3000,
+     "Vue Aston": 2500,
+     "Prasethapheap Hospital": 3000,
+     "Borey Heng Heang City": 3000,
+     "Sokha Beach Sihanouk": 4000,
+     "Era Badminton Club": 3000,
+     "Riverbeach Residential Building": 3000,
+     "Borey Garnet": 3000,
+     "Go Gym Cambodia": 2000,
+     "Vachana Dental Clinic": 3000,
+     "Sai & Su Hotel": 3000,
+     "The Giving Tree International School": 3000,
+     "Woodland International Primary Campus": 3000,
+     "Rokha Spa": 3000,
+     "Grand Residence": 3000,
+     "Khema International Hospital": 3000,
+     "Anina Office and Serviced Apartment": 3000,
+     "Block 21 by VNL": 3000,
+     "Nimith Hotel & Restaurant": 3000,
+     "Monivong Clover Hotel": 3000,
+     "Astro Club": 4000,
+     "Norkor Thom Apartment": 3000,
+     "JD Polman Hotel & Residence": 3000,
+     "Smile Boutique Hotel By EHM": 3000,
+     "Morodok Khmer Apartment": 3000,
+     "BongKe Cafe & Pub": 3000,
+     "7 Days Premium Hotel Phnom Penh": 3000,
+     "Svay Tum": 3000,
+     "Concord Party KTV": 3000,
+     "Grand Phnom Penh Golf Club": 3000,
+     "Savage": 3000
+    },
     "tiers": [
      "3W",
      "4W"
@@ -6549,6 +6616,7 @@
    {
     "op": "Grab",
     "code": "DAYOFF",
+    "caps": null,
     "tiers": [
      "3W"
     ],
@@ -6567,6 +6635,7 @@
    {
     "op": "PassApp",
     "code": "WEEKDAY",
+    "caps": null,
     "tiers": [
      "3W",
      "4W"
@@ -6588,24 +6657,23 @@
    {
     "op": "TADA",
     "code": "TADACAR80",
+    "caps": null,
     "tiers": [
      "4W"
     ],
     "pct": 80.0,
     "cap": 3000,
     "flat": null,
-    "days": [
-     6,
-     0
-    ],
+    "days": null,
     "newOnly": false,
     "where": null,
-    "uses": "5 uses",
+    "uses": "5 uses, max 2 a day",
     "ends": "4 Jan 2027"
    },
    {
     "op": "PassApp",
     "code": "WEEKEND",
+    "caps": null,
     "tiers": [
      "3W",
      "4W"
@@ -6614,6 +6682,7 @@
     "cap": 2000,
     "flat": null,
     "days": [
+     5,
      6,
      0
     ],
@@ -6625,6 +6694,7 @@
    {
     "op": "Grab",
     "code": "GRABXMAS",
+    "caps": null,
     "tiers": [
      "3W"
     ],
@@ -6645,6 +6715,7 @@
    {
     "op": "PassApp",
     "code": "EMART24",
+    "caps": null,
     "tiers": [
      "3W",
      "4W"
@@ -6661,6 +6732,7 @@
    {
     "op": "TADA",
     "code": "DDDANCHOR",
+    "caps": null,
     "tiers": [
      "4W"
     ],
@@ -6678,6 +6750,7 @@
    {
     "op": "Grab",
     "code": "GRABNEW26",
+    "caps": null,
     "tiers": [
      "3W",
      "4W"
@@ -6693,12 +6766,13 @@
    },
    {
     "op": "TADA",
-    "code": "TADA-NEWRIDER",
+    "code": "TADA-NEWRIDER-AIRPORT",
+    "caps": null,
     "tiers": [
      "4W"
     ],
-    "pct": 100.0,
-    "cap": 3000,
+    "pct": 70.0,
+    "cap": 10000,
     "flat": null,
     "days": null,
     "newOnly": true,
@@ -6707,8 +6781,25 @@
     "ends": "16 Dec"
    },
    {
+    "op": "TADA",
+    "code": "TADA-NEWRIDER",
+    "caps": null,
+    "tiers": [
+     "4W"
+    ],
+    "pct": 100.0,
+    "cap": null,
+    "flat": null,
+    "days": null,
+    "newOnly": true,
+    "where": null,
+    "uses": "2 uses",
+    "ends": "16 Dec"
+   },
+   {
     "op": "Grab",
     "code": "GRABFIRST",
+    "caps": null,
     "tiers": [
      "3W",
      "4W"
@@ -7540,7 +7631,7 @@
      {
       "op": "TADA",
       "active": true,
-      "text": "TADA New-rider airport rides · 100% off, max 3,000 · to 16 Dec"
+      "text": "TADA New-rider airport rides · 70% off, max 10,000 · to 16 Dec"
      },
      {
       "op": "Grab",
@@ -7563,7 +7654,7 @@
      {
       "op": "TADA",
       "active": true,
-      "text": "TADA New-rider airport rides · 100% off, max 3,000 · to 16 Dec"
+      "text": "TADA New-rider airport rides · 70% off, max 10,000 · to 16 Dec"
      },
      {
       "op": "Grab",

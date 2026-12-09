@@ -87,8 +87,9 @@ export function PromoMap({ data }: { data: DashboardData }) {
       const price = Math.round((f.base + f.perKm * km) / 100) * 100
       let best: (MapRule & { off: number }) | null = null
       for (const r of m.rules.filter((r) => r.op === op && ok(r))) {
-        const off = Math.min(price, r.flat ?? Math.min((price * (r.pct ?? 0)) / 100, r.cap ?? Infinity))
-        if (!best || off > best.off) best = { ...r, off }
+        const cap = (place && r.caps?.[place.name]) ?? r.cap   // partner places each print their own cap
+        const off = Math.min(price, r.flat ?? Math.min((price * (r.pct ?? 0)) / 100, cap ?? Infinity))
+        if (!best || off > best.off) best = { ...r, cap, off }
       }
       return { op, price, net: price - (best?.off ?? 0), best }
     }).sort((a, b) => a.net - b.net)

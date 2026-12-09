@@ -90,6 +90,7 @@ export interface FareData {
 
 export interface MapRule {
   op: string
+  caps?: Record<string, number> | null
   code: string
   tiers: ("3W" | "4W")[]
   pct: number | null

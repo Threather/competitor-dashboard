@@ -303,6 +303,19 @@ def _off(p):
     return None
 
 
+def partner_caps():
+    """Each PassApp partner's own cap, read off its artwork ("up to 4,000 riel"). Most are 3,000."""
+    import sqlite3
+    c = sqlite3.connect(Path(__file__).parent / "data" / "ci.db")
+    caps = {}
+    for name, txt in c.execute("""select r.funded_by, r.image_text from promotion_images pi join image_reads r using(sha256)
+                                  where pi.promo_key = 'PASSAPP-PARTNERS'"""):
+        m = re.search(r"(?:រហូតដល់|ត្រឹម)\s*([\d,]+)\s*រៀល", txt or "")
+        if name and m:
+            caps[name] = int(m[1].replace(",", ""))
+    return caps
+
+
 def build(promos, today, draws, paid, fmt_date):
     """promos: rows of the promotions table (dicts). Returns the 'map' block of data.json.
     Pins carry every place-limited promotion since history began; ended ones are marked so the
@@ -357,7 +370,8 @@ def build(promos, today, draws, paid, fmt_date):
         t = _tiers(p["tier"])
         if not t:
             continue
-        rules.append({"op": op, "code": key if not p["partners"] else p["title"],
+        caps = partner_caps() if p["partners"] else None
+        rules.append({"op": op, "code": key if not p["partners"] else p["title"], "caps": caps,
                       "tiers": t, "pct": p["discount_pct"], "cap": p["cap_riel"], "flat": p["discount_riel"],
                       "days": _days(p["days"]), "newOnly": "new" in aud and "existing" not in aud,
                       "where": where, "uses": _uses(p["uses"]), "ends": fmt_date(p["end_date"])})

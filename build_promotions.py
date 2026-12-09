@@ -36,7 +36,8 @@ KEYLESS = [  # (operator, regex on notes/funded_by/image_text, key)
 ]
 TITLES = {
     "SMARTVIP-GRAB": "SmartVIP Grab code",
-    "TADA-NEWRIDER": "New-rider airport rides",
+    "TADA-NEWRIDER": "New-rider free rides",
+    "TADA-NEWRIDER-AIRPORT": "New-rider airport rides",
     "GRABBIKE-NEW": "GrabBike new-rider offer",
     "PASSAPP-PARTNERS": "Partner locations",
     "LIMI-NEWUSER": "New-user bundle",
@@ -52,10 +53,15 @@ TITLES = {
 # column): key -> (operator, text that marks the artwork, terms). Built like EXTRA_CODES.
 NEW_RIDER = {
     # marker = text printed on that artwork only (not every image of the main code)
-    "TADA-NEWRIDER": ("TADA", "ជិះឥតគិតថ្លៃចំនួន 2", dict(discount_pct=100, cap_riel=3000, uses="2", tier="car",
-                      audience="new riders",
-                      notes="Airport trips: new customers 2 free car rides to the airport, capped 3,000 riel "
-                            "(TADA post 16 Nov, beside TADACAR80; no code).")),
+    # TADA 16 Nov caption (re-checked 9 Dec): new users 70% off up to 10,000 x2 to/from KTI & SAI
+    # airports; new users 2 free rides to/from any other destination; TADACAR80 for everyone.
+    "TADA-NEWRIDER-AIRPORT": ("TADA", "ជិះឥតគិតថ្លៃចំនួន 2", dict(discount_pct=70, cap_riel=10000, uses="2", tier="car",
+                              audience="new riders",
+                              notes="New users: 70% off up to 10,000 riel, 2 trips to or from Techo (KTI) and "
+                                    "Siem Reap-Angkor (SAI) airports. TADA post 16 Nov, no code.")),
+    "TADA-NEWRIDER": ("TADA", "ជិះឥតគិតថ្លៃចំនួន 2", dict(discount_pct=100, uses="2", tier="car", audience="new riders",
+                      notes="New users: 2 free rides to or from any destination other than the airports. "
+                            "No cap printed. TADA post 16 Nov, no code.")),
     "GRABBIKE-NEW": ("Grab", "4,000៛ x4", dict(discount_riel=4000, uses="4", tier="bike", audience="new riders",
                      end_date="2026-12-31",
                      notes="New customers 4,000 riel off x4 on GrabBike (printed on the GRABBIKE artwork, no code).")),
@@ -87,7 +93,7 @@ SCOPE = {
     ("PassApp", "PASSAPP-PARTNERS"): ("destination", "Partner places"),
     ("PassApp", "LOVESR"): ("province", "Siem Reap"),
     ("TADA", "DDDANCHOR"): ("destination", "Koh Norea"),
-    ("TADA", "TADA-NEWRIDER"): ("destination", "Airports"),
+    ("TADA", "TADA-NEWRIDER-AIRPORT"): ("destination", "Airports"),
     ("TADA", "GLOWINGNIGHT"): ("province", "Siem Reap"),
     ("TADA", "HELLOBIKE"): ("province", "Siem Reap"),
     ("TADA", "TADA-CAPS"): ("province", "Siem Reap"),
@@ -232,6 +238,16 @@ for code, terms in EXTRA_CODES.items():
             i[f] = None
     if imgs:
         build(code, imgs[0]["op"], imgs, terms)
+
+# Corrections from re-reading the artwork and captions (9 Dec). Each says what the source says.
+CORRECTIONS = {
+    ("PassApp", "WEEKEND"): dict(days="Fri-Sun"),        # caption: every Friday, Saturday & Sunday
+    ("TADA", "TADACAR80"): dict(days=None, audience="all riders"),  # 16 Nov: new & existing users, no day limit;
+                                                         # the 5 Dec repost only headlines "weekend"
+}
+for (op, key), fix in CORRECTIONS.items():
+    for f, v in fix.items():
+        c.execute(f"update promotions set {f} = ? where operator = ? and promo_key = ?", (v, op, key))
 
 c.commit()
 today = date.today().isoformat()
