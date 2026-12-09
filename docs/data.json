@@ -1,6 +1,6 @@
 {
- "build": "20261209134923",
- "updated": "9 Dec 2026, 1:49 pm",
+ "build": "20261209135512",
+ "updated": "9 Dec 2026, 1:55 pm",
  "latestPost": "9 Dec",
  "running": 27,
  "strip": {
@@ -966,8 +966,7 @@
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl",
      "tiers": [
-      "tuk-tuk",
-      "car"
+      "all"
      ],
      "ends": "7 Nov",
      "isNew": false,
@@ -1478,7 +1477,7 @@
      "since": false,
      "sortDate": "2026-11-16",
      "more": [
-      "Uses: 5, max 2 a day",
+      "Uses: 5",
       "For: all riders",
       "No end date printed · last posted 5 Dec"
      ],
@@ -1842,8 +1841,7 @@
      "isCode": false,
      "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid0zr3sQ1QTyyrAgbgLu9omYDgk1nyrKBFCCV1yxFwbyD6XbuDaj4tNdmJq2YG216HRl",
      "tiers": [
-      "tuk-tuk",
-      "car"
+      "all"
      ],
      "ends": null,
      "isNew": false,
@@ -6667,7 +6665,7 @@
     "days": null,
     "newOnly": false,
     "where": null,
-    "uses": "5 uses, max 2 a day",
+    "uses": "5 uses",
     "ends": "4 Jan 2027"
    },
    {
