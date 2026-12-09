@@ -12,6 +12,7 @@ export interface Promo {
   isNew: boolean
   isAd: boolean
   kind: string
+  when: string | null
   who: string
   whoLimited: boolean
   date: string

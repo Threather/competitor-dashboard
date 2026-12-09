@@ -135,6 +135,10 @@ def build(key, op, imgs, extra=None):
         vals = [i[f] for i in sorted(imgs, key=lambda i: i["posted"], reverse=True) if i[f] not in (None, "")]
         return max(set(vals), key=vals.count) if vals else None
     rec = {f: pick(f) for f in FIELDS}
+    # days: keep the most detailed version (one WEEKDAY post omits the 6am-10pm hours)
+    dvals = [i["days"] for i in imgs if i["days"]]
+    if dvals:
+        rec["days"] = max(dvals, key=len)
     if extra:
         rec.update({k: v for k, v in extra.items() if k in FIELDS})
     starts = [i["start_date"] for i in imgs if i["start_date"]]

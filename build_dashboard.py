@@ -107,7 +107,7 @@ def who(a):
 
 
 # How the rider gets the discount (Kevin, 9 Dec). Order = order of the sub-headings on the page.
-KINDS = [("code", "Code, anyone"), ("new", "New rider"), ("destination", "Destination"),
+KINDS = [("code", "Code, any day"), ("code-days", "Code, set days or hours"), ("new", "New rider"), ("destination", "Destination"),
          ("payment", "Payment method"), ("loyalty", "Loyalty, other company"), ("signup", "Sign-up or task"),
          ("draw", "Prize draw"), ("pack", "Paid pack")]
 
@@ -130,7 +130,15 @@ def kind(p):
         return "loyalty"
     if "telegram" in a or "register" in a or "survey" in (p["title"] or "").lower() or k.endswith("-SURVEY"):
         return "signup"
-    return "code"
+    return "code-days" if p["days"] else "code"
+
+
+def when(d):
+    """'Mon-Thu 6am-10pm' -> 'Mon–Thu 6am–10pm'; 'weekend' -> 'Sat–Sun'."""
+    if not d:
+        return None
+    d = "Sat-Sun" if d.strip().lower() == "weekend" else d
+    return d.replace("-", "–")
 
 
 def uses_n(u):
@@ -254,6 +262,7 @@ def promo(p):
         "ends": None if p["end_estimated"] else fmt_date(p["end_date"]),
         "isNew": p["first_seen"] >= new_cut,
         "kind": kind(p),
+        "when": when(p["days"]),
         "who": who(p["audience"])[0],
         "whoLimited": who(p["audience"])[1],
         "isAd": "ads/library" in (post_link(p) or ""),   # seen only in the Meta Ad Library

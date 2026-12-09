@@ -49,6 +49,7 @@ export function PromoRow({ p, showDate }: { p: Promo; showDate: boolean }) {
       </span>,
     ),
   )
+  if (p.when) parts.push(<span key="when" className="text-sky-300">{p.when}</span>)
   if (p.ended && !showDate) parts.push(<span key="end" className="text-red-300/80">Ended {p.endedOn}</span>)
   else if (p.ends && !showDate) parts.push(<span key="end">Ends {p.ends}</span>)
 
