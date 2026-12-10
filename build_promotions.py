@@ -247,6 +247,8 @@ CORRECTIONS = {
     ("PassApp", "WEEKEND"): dict(days="Fri-Sun"),        # caption: every Friday, Saturday & Sunday
     ("TADA", "TADACAR80"): dict(days=None, audience="all riders"),
     ("PassApp", "PASSAPPABA"): dict(start_date="2026-10-13", end_date="2027-04-12", end_estimated=0),
+    ("Grab", "LUCKY"): dict(end_date="2026-11-30", end_estimated=0, tier="tuk-tuk, bike, car (SaveLuy)"),
+                                                         # caption 18 Nov: valid until 30 Nov; GrabBike, Standard TukTuk, SaveLuy Car only
                                                          # PassApp's own ad (Ad Library, 4 Dec) prints 13 Oct 2026 - 12 Apr 2027  # 16 Nov: new & existing users, no day limit;
                                                          # the 5 Dec repost only headlines "weekend"
 }
