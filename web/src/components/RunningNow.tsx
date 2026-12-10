@@ -5,6 +5,7 @@ import type { DashboardData, DateRange } from "@/types"
 import { DateFilter, overlaps } from "./DateFilter"
 import { OperatorLists, type TierFilter } from "./OperatorLists"
 import { SavingStrip } from "./SavingStrip"
+import { TypeMatrix } from "./TypeMatrix"
 
 // Running now + Old promotions, sharing one date filter, tier filter and details toggle.
 export function RunningNow({ data }: { data: DashboardData }) {
@@ -39,13 +40,11 @@ export function RunningNow({ data }: { data: DashboardData }) {
           <ToggleGroupItem value="bike">Bike</ToggleGroupItem>
         </ToggleGroup>
       </div>
-      <ToggleGroup type="single" value={kind} onValueChange={(v) => v && setKind(v)} size="sm" className="mt-3 flex-wrap justify-start">
-        <ToggleGroupItem value="all">All types</ToggleGroupItem>
-        {data.kinds.filter((k) => data.operators.some((o) => o.promos.some((p) => p.kind === k.key)))
-          .map((k) => <ToggleGroupItem key={k.key} value={k.key}>{k.label}</ToggleGroupItem>)}
-      </ToggleGroup>
 
-      <div className="mt-8">
+      <div className="mt-8 flex flex-wrap items-start gap-x-14 gap-y-8">
+        <TypeMatrix operators={data.operators} kinds={data.kinds} kind={kind} onKind={setKind}
+          pick={(p) => (range ? overlaps(p, range) : !p.ended) && (tier === "all" || p.tiers.includes(tier) || p.tiers.includes("all"))} />
+
         <SavingStrip operators={data.operators} tier={tier} range={range} />
       </div>
 
