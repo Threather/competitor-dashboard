@@ -44,7 +44,62 @@ export function OperatorLists({
         ))}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 sm:items-start lg:grid-cols-3">
+      {/* Wide screens: each type is one band across three operators, so the rows line up. */}
+      <div className="hidden lg:block">
+        {Array.from({ length: Math.ceil(operators.length / 3) }, (_, i) => operators.slice(i * 3, i * 3 + 3)).map((trio) => {
+          const lists = trio.map((o) => {
+            const all = o.promos.filter(pick)
+            return { o, all, rows: all.filter((p) => match(p.tiers) && (kind === "all" || p.kind === kind)) }
+          })
+          const bands = kinds.filter((k) => lists.some((l) => l.rows.some((p) => p.kind === k.key)))
+          return (
+            <div key={trio[0].name} className="mb-10">
+              <div className="grid grid-cols-3 gap-5">
+                {lists.map(({ o, all }) => (
+                  <h3 key={o.name} className="mb-2.5 flex flex-wrap items-center gap-2 text-[13px] font-medium text-foreground/80">
+                    <OperatorMark logo={o.logo} color={o.color} />
+                    {o.name}
+                    <span className="text-muted-foreground">{all.length}</span>
+                    {o.note && <span className="w-full text-xs font-normal text-muted-foreground">{o.note}</span>}
+                  </h3>
+                ))}
+              </div>
+              {bands.length === 0 && (
+                <div className="grid grid-cols-3 gap-5">
+                  {lists.map(({ o }) => <p key={o.name} className="py-1 text-[13px] text-muted-foreground">{empty}</p>)}
+                </div>
+              )}
+              {showDetails && bands.length > 0 && (
+                <div className="grid grid-cols-3 gap-5">
+                  {lists.map(({ o }) => <div key={o.name} className="rounded-t-lg border border-b-0 bg-card"><ListHeader showDate /></div>)}
+                </div>
+              )}
+              {bands.map((b) => (
+                <div key={b.key}>
+                  {kind === "all" && (
+                    <div className="mt-3 rounded-md bg-zinc-800 px-2.5 py-1.5 text-[12px] font-semibold text-zinc-100">{b.label}</div>
+                  )}
+                  <div className="mt-1.5 grid grid-cols-3 items-start gap-5">
+                    {lists.map(({ o, rows }) => {
+                      const these = rows.filter((p) => p.kind === b.key)
+                      return these.length ? (
+                        <div key={o.name} className="overflow-hidden rounded-lg border bg-card">
+                          {these.map((p) => <PromoRow key={p.name + p.offer + p.sortDate} p={p} showDate={showDetails} />)}
+                        </div>
+                      ) : (
+                        <div key={o.name} className="rounded-lg border border-dashed px-2.5 py-2 text-[12px] text-muted-foreground/60">–</div>
+                      )
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Phones and tablets: one list per operator, as before. */}
+      <div className="grid gap-5 sm:grid-cols-2 sm:items-start lg:hidden">
         {operators.map((o) => {
           const all = o.promos.filter(pick)
           const rows = all.filter((p) => match(p.tiers) && (kind === "all" || p.kind === kind))
