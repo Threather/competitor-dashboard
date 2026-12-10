@@ -82,7 +82,7 @@ def _load_links():
 
 
 GROUPS = {"emart24 stores": "emart24"}   # SCOPE place -> every pin of that kind
-PROVINCES = {"Siem Reap": [13.3633, 103.8564], "Sihanoukville": [10.627, 103.522]}
+PROVINCES = {"Phnom Penh": [11.5564, 104.9282], "Siem Reap": [13.3633, 103.8564], "Sihanoukville": [10.627, 103.522]}
 DAYS = {"mon": 1, "tue": 2, "wed": 3, "thu": 4, "fri": 5, "sat": 6, "sun": 0}
 
 
@@ -363,7 +363,7 @@ def build(promos, today, draws, paid, fmt_date):
             for prov in PROVINCES:
                 if prov in (p["place"] or ""):
                     circles.setdefault(prov, []).append({"op": op, "active": live,
-                        "text": f"{op} {key} · {txt or p['title']} · {'to ' if live else 'ended '}{fmt_date(p['end_date'])}"})
+                        "text": f"{op} {p['title'] or key} · {txt or p['title']} · {'to ' if live else 'ended '}{fmt_date(p['end_date'])}"})
             continue                           # no province prices, so no calculator rule
         if not live or op not in PRICED or not txt or key in draws or key in paid:
             continue

@@ -70,7 +70,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
       const ls = v.promos.filter(keep)
       if (!ls.length) continue
       const on = ls.some((l) => l.active)
-      L.circle(v.ll, { radius: 9000, color: color(lead(ls)), weight: 1.5, opacity: on ? 1 : 0.4, fillOpacity: on ? 0.12 : 0.04 })
+      L.circle(v.ll, { radius: 9000, color: color(lead(ls)), weight: 1.5, dashArray: "6 5", opacity: on ? 0.9 : 0.35, fillOpacity: on ? 0.04 : 0.015 })
         .addTo(layer).bindPopup(`<b>${esc(v.name)}</b> · whole province${ls.map(line).join("")}`)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

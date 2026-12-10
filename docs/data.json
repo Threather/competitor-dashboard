@@ -1,6 +1,6 @@
 {
- "build": "20261210131722",
- "updated": "10 Dec 2026, 1:17 pm",
+ "build": "20261210131950",
+ "updated": "10 Dec 2026, 1:19 pm",
  "latestPost": "10 Dec",
  "running": 28,
  "strip": {
@@ -8057,7 +8057,23 @@
      {
       "op": "Limi",
       "active": true,
-      "text": "Limi LIMI-NEWUSER · 32,000 off · to 27 Dec"
+      "text": "Limi New-user bundle · 32,000 off · to 27 Dec"
+     }
+    ]
+   },
+   {
+    "name": "Phnom Penh",
+    "ll": [
+     11.5564,
+     104.9282
+    ],
+    "active": true,
+    "op": "TADA",
+    "promos": [
+     {
+      "op": "TADA",
+      "active": true,
+      "text": "TADA BIKEDEC · 30% off, max 1,000 · to 31 Dec"
      }
     ]
    },
@@ -8083,7 +8099,7 @@
      {
       "op": "TADA",
       "active": false,
-      "text": "TADA TADA-CAPS · Free TADA cap, Siem Reap · ended 25 Nov"
+      "text": "TADA Free TADA cap, Siem Reap · Free TADA cap, Siem Reap · ended 25 Nov"
      },
      {
       "op": "PassApp",
