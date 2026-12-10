@@ -69,9 +69,16 @@ export function PromoMap({ data }: { data: DashboardData }) {
     for (const v of m.provinces) {
       const ls = v.promos.filter(keep)
       if (!ls.length) continue
-      const on = ls.some((l) => l.active)
-      L.circle(v.ll, { radius: 9000, color: color(lead(ls)), weight: 1.5, dashArray: "6 5", opacity: on ? 0.9 : 0.35, fillOpacity: on ? 0.04 : 0.015 })
-        .addTo(layer).bindPopup(`<b>${esc(v.name)}</b> · whole province${ls.map(line).join("")}`)
+      // a small label instead of a circle: marks the province without covering the pins (Kevin, 10 Dec)
+      const live = ls.filter((l) => l.active)
+      const dots = [...new Set((live.length ? live : ls).map((l) => l.op))]
+        .map((o) => `<i style="background:${color(o)}"></i>`).join("")
+      const n = live.length ? `${live.length} province-wide offer${live.length > 1 ? "s" : ""}` : "ended offers"
+      L.marker(v.ll, {
+        zIndexOffset: 2000,
+        icon: L.divIcon({ className: "", iconSize: undefined, iconAnchor: [0, 34],
+          html: `<div class="prov-tag${live.length ? "" : " off"}">${dots}<b>${esc(v.name)}</b> · ${n}</div>` }),
+      }).addTo(layer).bindPopup(`<b>${esc(v.name)}</b> · whole province${ls.map(line).join("")}`)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [m, show, opsOn])
@@ -123,7 +130,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
             </ToggleGroup>
           </div>
           <div ref={box} className="h-[380px] overflow-hidden rounded-lg border lg:h-[540px]" />
-          <p className="mt-2 text-xs text-muted-foreground">Pin = trips to that place · circle = the whole province · filled = running, ring = ended. Click for the offer.</p>
+          <p className="mt-2 text-xs text-muted-foreground">Pin = trips to that place · label = a whole-province offer · filled = running, ring = ended. Click for the offer.</p>
         </div>
 
         <div className="rounded-lg border p-4">

@@ -150,3 +150,8 @@ body { font-size: 14px; }
 .leaflet-control-attribution { font-size: 9px !important; background: #09090bb3 !important; color: #71717a !important; padding: 0 4px !important; }
 .leaflet-control-attribution a { color: #71717a !important; }
 .map-pin.off { background: #09090b; border: 3px solid; box-shadow: 0 0 0 1px #0009; }
+.prov-tag { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; padding: 3px 8px; border-radius: 999px;
+  background: #18181bee; border: 1px solid #3f3f46; color: #e4e4e7; font-size: 11px; cursor: pointer; }
+.prov-tag b { font-weight: 600; }
+.prov-tag i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.prov-tag.off { opacity: .55; }
