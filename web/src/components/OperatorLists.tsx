@@ -46,7 +46,36 @@ export function OperatorLists({
 
       {/* Wide screens: each type is one band across three operators, so the rows line up. */}
       <div className="hidden lg:block">
-        {Array.from({ length: Math.ceil(operators.length / 3) }, (_, i) => operators.slice(i * 3, i * 3 + 3)).map((trio) => {
+        {Array.from({ length: Math.ceil(operators.length / 3) }, (_, i) => operators.slice(i * 3, i * 3 + 3)).map((trio, ti) => {
+          // bands only for the main three; the small operators (a few offers each) get compact lists
+          if (ti > 0) return (
+            <div key={trio[0].name} className="mb-10 grid grid-cols-3 items-start gap-5">
+              {trio.map((o) => {
+                const all = o.promos.filter(pick)
+                const rows = all.filter((p) => match(p.tiers) && (kind === "all" || p.kind === kind))
+                return (
+                  <div key={o.name}>
+                    <h3 className="mb-2.5 flex flex-wrap items-center gap-2 text-[13px] font-medium text-foreground/80">
+                      <OperatorMark logo={o.logo} color={o.color} />{o.name}
+                      <span className="text-muted-foreground">{all.length}</span>
+                      {o.note && <span className="w-full text-xs font-normal text-muted-foreground">{o.note}</span>}
+                    </h3>
+                    {rows.length ? (
+                      <div className="overflow-hidden rounded-lg border bg-card">
+                        <ListHeader showDate={showDetails} />
+                        {rows.map((p) => (
+                          <div key={p.name + p.offer + p.sortDate}>
+                            {kind === "all" && <div className="border-t bg-zinc-800/70 px-2.5 py-1 text-[11px] font-semibold text-zinc-200 first:border-t-0">{kinds.find((k) => k.key === p.kind)?.label}</div>}
+                            <PromoRow p={p} showDate={showDetails} />
+                          </div>
+                        ))}
+                      </div>
+                    ) : <p className="py-1 text-[13px] text-muted-foreground">{empty}</p>}
+                  </div>
+                )
+              })}
+            </div>
+          )
           const lists = trio.map((o) => {
             const all = o.promos.filter(pick)
             return { o, all, rows: all.filter((p) => match(p.tiers) && (kind === "all" || p.kind === kind)) }
@@ -87,7 +116,7 @@ export function OperatorLists({
                           {these.map((p) => <PromoRow key={p.name + p.offer + p.sortDate} p={p} showDate={showDetails} />)}
                         </div>
                       ) : (
-                        <div key={o.name} className="rounded-lg border border-dashed px-2.5 py-2 text-[12px] text-muted-foreground/60">–</div>
+                        <div key={o.name} className="rounded-lg border border-dashed px-2.5 py-1 text-[11px] text-muted-foreground/50">–</div>
                       )
                     })}
                   </div>
