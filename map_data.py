@@ -274,6 +274,7 @@ VENUES = {
     "Hun Sen Park": [11.55663, 104.936692],
     "Koh Pich Exhibition Center": [11.552344, 104.941851],
     "CJCC": [11.569071, 104.893764],
+    "Koh Pich (Night Runners HQ)": [11.5452, 104.9402],   # island centre; exact HQ not published
     "Techo International Airport": [11.356261, 104.931733],
     "Siem Reap-Angkor International Airport": [13.367825, 104.215507],
     "Royal Gardens, Siem Reap": [13.363172, 103.859114],
@@ -285,6 +286,7 @@ EVENT_PLACES = {
     "Coconut Park, Koh Norea": ["Coconut Park, Koh Norea"],
     "Francophonie venues": ["Hun Sen Park", "Koh Pich Exhibition Center"],
     "Koh Pich expo": ["Koh Pich Exhibition Center"],
+    "Koh Pich (Night Runners HQ)": ["Koh Pich (Night Runners HQ)"],
     "CJCC, Phnom Penh": ["CJCC"],
     "Airports": ["Techo International Airport", "Siem Reap-Angkor International Airport"],
     "Royal Palace park, Siem Reap": ["Royal Gardens, Siem Reap"],
