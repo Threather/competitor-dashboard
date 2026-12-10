@@ -38,6 +38,7 @@ def dot(o):
     return f'<i style="background:{COLOR.get(o, "#85858e")}"></i>'
 DRAWS = {"RIDEWIN", "LUCKY", "TADAWIN2", "XANADU"}
 PAID = {"MOVE-PACK": "$0.99 a month for 20 coupons"}   # bought, not a discount code
+PACK_NAME = {"MOVE-PACK": "Monthly Savings Pack"}       # the pack's own name (Moove artwork); carries the link
 
 c = sqlite3.connect(DATA / "ci.db")
 c.row_factory = sqlite3.Row
@@ -260,7 +261,7 @@ def promo(p):
         more.append("Partners: " + p["partners"].replace("; ", ", "))
     return {
         "offer": offer_line(p),
-        "name": label(p) if p["promo_key"] not in PAID else "",
+        "name": label(p) if p["promo_key"] not in PAID else PACK_NAME.get(p["promo_key"], p["title"]),
         "isCode": p["title"] == p["promo_key"] and p["promo_key"] not in PAID,
         "link": post_link(p),
         "tiers": tiers(p["tier"]),
