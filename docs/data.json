@@ -1,6 +1,6 @@
 {
- "build": "20261211150220",
- "updated": "11 Dec 2026, 3:02 pm",
+ "build": "20261211150610",
+ "updated": "11 Dec 2026, 3:06 pm",
  "latestPost": "11 Dec",
  "running": 29,
  "strip": {
@@ -269,7 +269,7 @@
       "tuk-tuk",
       "car"
      ],
-     "ends": null,
+     "ends": "31 Oct 2028",
      "isNew": false,
      "kind": "destination",
      "when": null,
@@ -281,15 +281,14 @@
      "sortDate": "2026-11-11",
      "more": [
       "Uses: 2",
-      "For: all riders",
-      "No end date printed · last posted 11 Nov"
+      "For: all riders"
      ],
      "scope": "destination",
      "place": "emart24 stores",
      "startISO": "2026-11-11",
-     "endISO": "2026-12-11",
+     "endISO": "2028-10-31",
      "ended": false,
-     "endedOn": "11 Dec",
+     "endedOn": "31 Oct 2028",
      "month": 4000,
      "monthHow": "2,000 × 2 uses",
      "stripOk": false
@@ -1573,7 +1572,7 @@
      "since": false,
      "sortDate": "2026-11-16",
      "more": [
-      "Uses: 5, max 2 a day",
+      "Uses: 5",
       "For: all riders",
       "No end date printed · last posted 5 Dec"
      ],
@@ -1937,8 +1936,7 @@
      "isCode": false,
      "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid0zr3sQ1QTyyrAgbgLu9omYDgk1nyrKBFCCV1yxFwbyD6XbuDaj4tNdmJq2YG216HRl",
      "tiers": [
-      "tuk-tuk",
-      "car"
+      "all"
      ],
      "ends": null,
      "isNew": false,
@@ -6720,7 +6718,7 @@
     "days": null,
     "newOnly": false,
     "where": null,
-    "uses": "5 uses, max 2 a day",
+    "uses": "5 uses",
     "ends": "4 Jan 2027"
    },
    {
@@ -6797,7 +6795,7 @@
     "newOnly": false,
     "where": "kind:emart24",
     "uses": "2 uses",
-    "ends": "11 Dec"
+    "ends": "31 Oct 2028"
    },
    {
     "op": "TADA",
@@ -7765,7 +7763,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7783,7 +7781,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7801,7 +7799,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7819,7 +7817,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7837,7 +7835,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7855,7 +7853,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7873,7 +7871,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7891,7 +7889,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7909,7 +7907,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7927,7 +7925,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7945,7 +7943,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7963,7 +7961,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7981,7 +7979,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
@@ -7999,7 +7997,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp EMART24 · 50% off, max 2,000 · to 11 Dec"
+      "text": "PassApp EMART24 · 50% off, max 2,000 · to 31 Oct 2028"
      }
     ]
    },
