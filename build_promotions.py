@@ -96,6 +96,7 @@ SCOPE = {
     ("PassApp", "LOVESR"): ("province", "Siem Reap"),
     ("TADA", "DDDANCHOR"): ("destination", "Koh Norea"),
     ("Grab", "SKIPTHEJAM"): ("destination", "Koh Pich (Night Runners HQ)"),
+    ("Grab", "TIGERKLAHAN"): ("destination", "Tiger Bridge, Walk Street"),
     ("TADA", "TADA-NEWRIDER-AIRPORT"): ("destination", "Airports"),
     ("TADA", "GLOWINGNIGHT"): ("province", "Siem Reap"),
     ("TADA", "HELLOBIKE"): ("province", "Siem Reap"),
