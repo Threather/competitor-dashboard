@@ -31,9 +31,6 @@ export function TwoWheel({ data }: { data: DashboardData }) {
     <>
       {/* 1. who has it, and where */}
       <section className="mt-11">
-        <h2 className="mb-3 text-[13px] font-medium text-muted-foreground">
-          Who runs a bike service, and where · {withBike.length} of {data.operators.length} operators · checked in the apps {b.date}
-        </h2>
         <div className="overflow-x-auto rounded-lg border">
           <table className="w-full text-sm">
             <thead>
@@ -52,15 +49,15 @@ export function TwoWheel({ data }: { data: DashboardData }) {
                     </span>
                   </td>
                   {r.cells.map((c, i) => <td key={i} className={`px-3 py-2.5 whitespace-nowrap ${CELL[c].cls}`}>{CELL[c].text}</td>)}
-                  <td className="px-3 py-2.5 text-xs text-muted-foreground">{r.note}</td>
+                  <td className="px-3 py-2.5 text-xs text-muted-foreground">
+                    {r.note}
+                    {r.link && <> · <a href={r.link} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">post</a></>}
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          WOWNOW, Moove and Limi: no bike service. Bike promotions below include codes that work on bike and other vehicles.
-        </p>
       </section>
 
       {/* 2. promotions, bike only */}

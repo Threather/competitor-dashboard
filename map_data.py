@@ -407,9 +407,11 @@ ZONES_2W = {
     "rows": [
         {"op": "PassApp", "cells": ["no", "no", "no", "no"], "note": "No bike service"},
         {"op": "Grab", "cells": ["yes", "no", "no", "no"],
-         "note": "Siem Reap launch announced on Facebook 20 Nov, but the app shows no bike there (14 Dec)"},
+         "note": "Siem Reap launch announced on Facebook 20 Nov, but the app shows no bike there (14 Dec)",
+         "link": "https://www.facebook.com/GrabKH/posts/pfbid02QbBw8QyQtHfNKqBejTbog4XoehpeGmvCnrf8xkSgyGCb5Fppq4C5SyydTgadfaQjl"},
         {"op": "TADA", "cells": ["yes", "yes", "nc", "no"],
-         "note": "Siem Reap not collected: the TADA app gives no quote there. TADA Bike launch there posted 2 Nov"},
+         "note": "Siem Reap not collected: the TADA app gives no quote there. TADA Bike launch there posted 2 Nov",
+         "link": "https://www.facebook.com/TADAKHM/posts/pfbid023cG6Y5xk4kGLG2SKawsJfSSEtsAe1CyAvXcrtGbG8Yf6gr6kzJqQj2NG6xadaaJWl"},
     ],
 }
 

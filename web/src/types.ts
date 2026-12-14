@@ -126,7 +126,7 @@ export interface DateRange {
 
 export interface BikeData {
   date: string
-  zones: { cols: string[]; rows: { op: string; cells: ("yes" | "no" | "nc")[]; note: string }[] }
+  zones: { cols: string[]; rows: { op: string; cells: ("yes" | "no" | "nc")[]; note: string; link?: string }[] }
   blocks: {
     code: string
     name: string
