@@ -11,7 +11,7 @@ const DAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "
 const n = (x: number) => Math.round(x).toLocaleString("en-US")
 const ANY = "__anywhere"
 
-export function PromoMap({ data }: { data: DashboardData }) {
+export function PromoMap({ data, mapOnly, title }: { data: DashboardData; mapOnly?: boolean; title?: string }) {
   const m = data.map
   const ops = Object.fromEntries(data.operators.map((o) => [o.name, o]))
   const color = (op: string) => ops[op]?.color ?? "#85858e"
@@ -112,8 +112,8 @@ export function PromoMap({ data }: { data: DashboardData }) {
 
   return (
     <section className="mt-14">
-      <h2 className="mb-3 text-[13px] font-medium text-muted-foreground">Where promotions apply, and who is cheapest if I ride now</h2>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <h2 className="mb-3 text-[13px] font-medium text-muted-foreground">{title ?? "Where promotions apply, and who is cheapest if I ride now"}</h2>
+      <div className={mapOnly ? "" : "grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]"}>
         <div>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <ToggleGroup type="single" size="sm" value={show} onValueChange={(v) => v && setShow(v as typeof show)}>
@@ -133,7 +133,7 @@ export function PromoMap({ data }: { data: DashboardData }) {
           <p className="mt-2 text-xs text-muted-foreground">Pin = trips to that place · label = a whole-province offer · filled = running, ring = ended. Click for the offer.</p>
         </div>
 
-        <div className="rounded-lg border p-4">
+        {!mapOnly && <div className="rounded-lg border p-4">
           <div className="grid gap-3 text-sm">
             <Row label="Vehicle">
               <ToggleGroup type="single" size="sm" value={tier} onValueChange={(v) => v && setTier(v as "3W" | "4W")}>
@@ -192,10 +192,10 @@ export function PromoMap({ data }: { data: DashboardData }) {
           <p className="mt-3 text-xs text-muted-foreground">
             Prices from {Object.values(m.fares[tier])[0]?.src} quotes in Phnom Penh, before discount.
           </p>
-        </div>
+        </div>}
       </div>
 
-      {(m.unmapped.length > 0 || m.unplaced.length > 0) && (
+      {!mapOnly && (m.unmapped.length > 0 || m.unplaced.length > 0) && (
         <details className="mt-3 text-xs text-muted-foreground">
           <summary className="cursor-pointer">Not on the map yet · {m.unmapped.length + m.unplaced.length}</summary>
           <p className="mt-2">PassApp partner places (50% off, max 3,000) still without a location, and other place-limited codes:</p>

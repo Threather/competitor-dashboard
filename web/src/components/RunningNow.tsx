@@ -8,15 +8,16 @@ import { SavingStrip } from "./SavingStrip"
 import { TypeMatrix } from "./TypeMatrix"
 
 // Running now + Old promotions, sharing one date filter, tier filter and details toggle.
-export function RunningNow({ data }: { data: DashboardData }) {
-  const [tier, setTier] = useState<TierFilter>("all")
+export function RunningNow({ data, only }: { data: DashboardData; only?: TierFilter }) {
+  const [tier, setTier] = useState<TierFilter>(only ?? "all")
   const [kind, setKind] = useState("all")
   const [showDetails, setShowDetails] = useState(false)
   const [range, setRange] = useState<DateRange | null>(null)
   const [showOld, setShowOld] = useState(false)
 
+  const fits = (p: { tiers: string[] }) => !only || p.tiers.includes(only) || p.tiers.includes("all")
   const count = (ended: boolean) =>
-    data.operators.reduce((n, o) => n + o.promos.filter((p) => p.ended === ended && overlaps(p, range)).length, 0)
+    data.operators.reduce((n, o) => n + o.promos.filter((p) => p.ended === ended && overlaps(p, range) && fits(p)).length, 0)
   const running = count(false)
   const old = count(true)
   const inRange = running + old
@@ -33,12 +34,12 @@ export function RunningNow({ data }: { data: DashboardData }) {
     <section className="mt-11">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <DateFilter range={range} onChange={setRange} today={data.today} historyFrom={data.historyFrom} />
-        <ToggleGroup type="single" value={tier} onValueChange={(v) => v && setTier(v as TierFilter)} size="sm">
+        {!only && <ToggleGroup type="single" value={tier} onValueChange={(v) => v && setTier(v as TierFilter)} size="sm">
           <ToggleGroupItem value="all">All</ToggleGroupItem>
           <ToggleGroupItem value="tuk-tuk">Tuk-tuk</ToggleGroupItem>
           <ToggleGroupItem value="car">Car</ToggleGroupItem>
           <ToggleGroupItem value="bike">Bike</ToggleGroupItem>
-        </ToggleGroup>
+        </ToggleGroup>}
       </div>
 
       <div className="mt-8 flex flex-wrap items-start gap-x-14 gap-y-8">

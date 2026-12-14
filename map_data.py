@@ -151,8 +151,9 @@ def _copy(src, name):
     return tmp
 
 
-def _long():
-    """Every quote today as rows: op, service, location, route, km, fare."""
+def _long(bikes=False):
+    """Every quote today as rows: op, service, location, route, km, fare. bikes=True: bikes only (2W tab)."""
+    keep = (lambda sv: sv in BIKES) if bikes else (lambda sv: sv not in BIKES)
     v3 = _copy(STUDY, "fare_study_copy.xlsx")
     out, where, kms = [], {}, {}
     for op, sheet in OWN_SHEETS.items():
@@ -161,7 +162,7 @@ def _long():
         where.update(zip(d["route id"], d["Location"]))
         kms.update(zip(d["route id"], d["KM"]))     # fare_combined leaves Distance blank on many routes
         svcs = [c for c in d.columns[list(d.columns).index("KM range") + 1:]
-                if not c.startswith(("Unnamed", "checker", "Remark")) and c not in BIKES]
+                if not c.startswith(("Unnamed", "checker", "Remark")) and keep(c)]
         for _, r in d.iterrows():
             for sv in svcs:
                 f = pd.to_numeric(r[sv], errors="coerce")
@@ -174,7 +175,7 @@ def _long():
         op = FROM_COMBINED.get(r["Company"])
         loc = where.get(r["route_id2"])
         f = pd.to_numeric(r["total_before_discount"], errors="coerce")
-        if op and loc and r["Service"] not in BIKES and f and f > 0:
+        if op and loc and keep(r["Service"]) and f and f > 0:
             out.append((op, r["Service"], loc, r["route_id2"], float(kms[r["route_id2"]]), int(f), day))
     return pd.DataFrame(out, columns=["op", "service", "loc", "route", "km", "fare", "date"]), pd.to_datetime(day)
 
@@ -396,3 +397,49 @@ def build(promos, today, draws, paid, fmt_date):
         "unmapped": [n for n in partners if n not in PLACES],
         "unplaced": unplaced,
     }
+
+
+# ---- 2W tab (Kevin, 14 Dec) ---------------------------------------------------------------
+# Where each operator's bike can be ordered, as checked in the apps by Kevin's team on 14 Dec.
+# "no" = app offers no bike there; "nc" = not collected (app does not work there).
+ZONES_2W = {
+    "cols": ["Phnom Penh", "Airport", "Siem Reap", "Other provinces"],
+    "rows": [
+        {"op": "PassApp", "cells": ["no", "no", "no", "no"], "note": "No bike service"},
+        {"op": "Grab", "cells": ["yes", "no", "no", "no"],
+         "note": "Siem Reap launch announced on Facebook 20 Nov, but the app shows no bike there (14 Dec)"},
+        {"op": "TADA", "cells": ["yes", "yes", "nc", "no"],
+         "note": "Siem Reap not collected: the TADA app gives no quote there. TADA Bike launch there posted 2 Nov"},
+    ],
+}
+
+
+def bike():
+    """Bike fares per location (same model as the Fare tab), the zone table, and today's quotes."""
+    d, day = _long(bikes=True)
+    blocks = []
+    for loc in ["PP", "KTI", "SR", "SHV", "KP", "BTB", "PPT", "BV"]:
+        g = d[d["loc"] == loc]
+        if g.empty:
+            continue
+        rows = []
+        for op in FARE_COLS:
+            t = g[g["op"] == op]
+            short, long = t[t["km"] < 1], t[t["km"] >= 1]
+            if long["km"].nunique() < 2:
+                continue
+            ft = _fit(long, "km", "fare")
+            x, y = long["km"].to_numpy(float), long["fare"].to_numpy(float)
+            pred = ft["perKm"] * x + ft["base"]
+            r2 = 1 - ((y - pred) ** 2).sum() / ((y - y.mean()) ** 2).sum()
+            fee = FEE.get(op, PLATFORM_FEE)
+            rows.append({"op": op, "service": t["service"].iloc[0], "fee": fee,
+                         "min": int(short["fare"].min()) - fee if len(short) else None,
+                         "base": ft["base"] - fee, "perKm": ft["perKm"], "r2": round(float(r2), 3),
+                         "n": int(len(t))})
+        quotes = sorted({(r.route, r.km) for r in g.itertuples()}, key=lambda x: x[1])
+        table = [{"route": rt, "km": km, **{r.op: int(r.fare) for r in g[g["route"] == rt].itertuples()}}
+                 for rt, km in quotes]
+        blocks.append({"code": loc, "name": LOCATIONS.get(loc, loc), "baseOk": bool(g["km"].min() <= 1),
+                       "rows": rows, "quotes": table})
+    return {"date": f"{day.day} {day:%b %Y}", "zones": ZONES_2W, "blocks": blocks}
