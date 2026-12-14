@@ -63,8 +63,6 @@ export function TwoWheel({ data }: { data: DashboardData }) {
       {/* 2. promotions, bike only */}
       <RunningNow data={promoData} only="bike" />
 
-      {/* 3. map, bike offers only */}
-      <PromoMap data={{ ...data, map: b.map }} mapOnly title="Where bike promotions apply" />
 
       {/* 4. price */}
       <section className="mt-14">
@@ -133,6 +131,8 @@ export function TwoWheel({ data }: { data: DashboardData }) {
         </>)}
       </section>
 
+      {/* map, last (Kevin), bike offers only */}
+      <PromoMap data={{ ...data, map: b.map }} mapOnly title="Where bike promotions apply" />
       <footer className="mt-14 text-xs text-muted-foreground">
         Promotions: Facebook posts and Meta ads, terms as printed. Zones: checked in each app by PassApp's team. Fares: one
         day of quotes, so treat base and per km as a first reading.
