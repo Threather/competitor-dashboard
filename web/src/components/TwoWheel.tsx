@@ -22,7 +22,7 @@ export function TwoWheel({ data }: { data: DashboardData }) {
   const promoData = {
     ...data,
     operators: data.operators.filter((o) => withBike.includes(o.name))
-      .map((o) => ({ ...o, promos: o.promos.filter((p) => p.tiers.includes("bike") || p.tiers.includes("all")) })),
+      .map((o) => ({ ...o, promos: o.promos.filter((p) => p.tiers.includes("bike")) /* only offers that name bike (Kevin) */ })),
   }
   const [loc, setLoc] = useState(b.blocks[0]?.code ?? "")
   const block = b.blocks.find((x) => x.code === loc) ?? b.blocks[0]

@@ -33,7 +33,7 @@ export function RunningNow({ data, only }: { data: DashboardData; only?: TierFil
   return (
     <section className="mt-11">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <DateFilter range={range} onChange={setRange} today={data.today} historyFrom={data.historyFrom} />
+        {!only && <DateFilter range={range} onChange={setRange} today={data.today} historyFrom={data.historyFrom} />}
         {!only && <ToggleGroup type="single" value={tier} onValueChange={(v) => v && setTier(v as TierFilter)} size="sm">
           <ToggleGroupItem value="all">All</ToggleGroupItem>
           <ToggleGroupItem value="tuk-tuk">Tuk-tuk</ToggleGroupItem>
@@ -43,8 +43,8 @@ export function RunningNow({ data, only }: { data: DashboardData; only?: TierFil
       </div>
 
       <div className="mt-8 flex flex-wrap items-start gap-x-14 gap-y-8">
-        <TypeMatrix operators={data.operators} kinds={data.kinds} kind={kind} onKind={setKind}
-          pick={(p) => (range ? overlaps(p, range) : !p.ended) && (tier === "all" || p.tiers.includes(tier) || p.tiers.includes("all"))} />
+        {!only && <TypeMatrix operators={data.operators} kinds={data.kinds} kind={kind} onKind={setKind}
+          pick={(p) => (range ? overlaps(p, range) : !p.ended) && (tier === "all" || p.tiers.includes(tier) || p.tiers.includes("all"))} />}
 
         <SavingStrip operators={data.operators} tier={tier} range={range} />
       </div>
