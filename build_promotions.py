@@ -64,6 +64,12 @@ NEW_RIDER = {
     "TADA-NEWRIDER": ("TADA", "ជិះឥតគិតថ្លៃចំនួន 2", dict(discount_pct=100, uses="2", tier="car", audience="new riders",
                       notes="New users: 2 free rides to or from any destination other than the airports. "
                             "No cap printed. TADA post 16 Nov, no code.")),
+    # PassApp's new-rider code, first shown publicly on the MEGA1212 artwork (12 Dec). Terms beyond
+    # "up to 15,000 riel, new customers only" are not printed.
+    "PASSAPP": ("PassApp", "15,000៛ ប្រើកូដ PASSAPP", dict(discount_riel=15000, uses="total", tier="tuk-tuk, car",
+                audience="new riders",
+                notes="Code PASSAPP: up to 15,000 riel for new customers only (MEGA1212 artwork, 12 Dec). "
+                      "Split per ride not printed.")),
     "GRABBIKE-NEW": ("Grab", "4,000៛ x4", dict(discount_riel=4000, uses="4", tier="bike", audience="new riders",
                      end_date="2026-12-31",
                      notes="New customers 4,000 riel off x4 on GrabBike (printed on the GRABBIKE artwork, no code).")),
@@ -97,6 +103,8 @@ SCOPE = {
     ("TADA", "DDDANCHOR"): ("destination", "Koh Norea"),
     ("Grab", "SKIPTHEJAM"): ("destination", "Koh Pich (Night Runners HQ)"),
     ("Grab", "TIGERKLAHAN"): ("destination", "Tiger Bridge, Walk Street"),
+    ("PassApp", "HANUMANXGMZ"): ("destination", "Koh Pich City Hall"),
+    ("PassApp", "KENZ"): ("destination", "Chip Mong 271 Mega Mall"),
     ("TADA", "TADA-NEWRIDER-AIRPORT"): ("destination", "Airports"),
     ("TADA", "GLOWINGNIGHT"): ("province", "Siem Reap"),
     ("TADA", "HELLOBIKE"): ("province", "Siem Reap"),
@@ -253,6 +261,13 @@ CORRECTIONS = {
                                                          # PassApp's own ad (Ad Library, 4 Dec) prints 13 Oct 2026 - 12 Apr 2027  # 16 Nov: new & existing users, no day limit;
                                                          # the 5 Dec repost only headlines "weekend"
 }
+# Standing codes (14 Dec): reposted roughly monthly since August with no end date ever printed,
+# so "30 days after the last post" wrongly ends them. They stay running ("open") until a post or
+# Kevin says they ended. Evidence: WEEKEND ad started 10 Dec; SAFERIDE video 28 Nov; WEEKDAY Aug-Nov.
+STANDING = [("PassApp", "WEEKDAY"), ("PassApp", "WEEKEND"), ("PassApp", "SAFERIDE")]
+for op, key in STANDING:
+    CORRECTIONS.setdefault((op, key), {}).update(end_date="2099-12-31", end_estimated=1)
+
 for (op, key), fix in CORRECTIONS.items():
     for f, v in fix.items():
         c.execute(f"update promotions set {f} = ? where operator = ? and promo_key = ?", (v, op, key))
