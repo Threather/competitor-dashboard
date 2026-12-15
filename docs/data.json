@@ -1,6 +1,6 @@
 {
- "build": "20261215105136",
- "updated": "15 Dec 2026, 10:51 am",
+ "build": "20261215144640",
+ "updated": "15 Dec 2026, 2:46 pm",
  "latestPost": "15 Dec",
  "running": 26,
  "strip": {
@@ -31,7 +31,7 @@
      "offer": "50% off · max 4,000",
      "name": "KENZ",
      "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid0Rqc2fUR4n2QRHpBd6p1fdTxFf8p23WPTL544pjZb2YZ2qT93WZaCvSd7dQzQTU1Dl",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid02Vh3jr9LtdX78c9Cj71QV3KnPWi7iQyQmW6YbbV1xHA3xVcVQwvzw9zR6fRnbrnWql",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -44,7 +44,7 @@
      "whoLimited": false,
      "isAd": false,
      "date": "12 Dec",
-     "since": true,
+     "since": false,
      "sortDate": "2026-12-12",
      "more": [
       "Uses: 2",
@@ -462,7 +462,7 @@
      "offer": "50% off · max 2,000–4,000",
      "name": "Partner locations",
      "isCode": false,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid0JSd6f3RKkM5dqqEE3Y2vqmvirQAZ8ebC7ZrHY4UcRYEMpxnkaUhbTKrF9aaUtSy8l",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0Jj1Vs2fdEfP3XgBwKn7CRS3fVy5qvks5pzAp4Wn96AeXmN3eSCMXHwXkkzdbtXxtl",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -480,7 +480,7 @@
      "more": [
       "Uses: 2",
       "For: all riders",
-      "Partners: 7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Astro Club, Block 21 by VNL, BongKe Cafe & Pub, Borey Garnet, Borey Heng Heang City, Concord Party KTV, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Hanuman Fitness, JD Polman Hotel & Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel & Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai & Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, Svay Tum, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School"
+      "Partners: 7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Astro Club, Block 21 by VNL, BongKe Cafe & Pub, Borey Garnet, Borey Heng Heang City, Cafe Chiet, Cafe Klaing, Coco Park Cafe, Concord Party KTV, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Hanuman Fitness, JD Polman Hotel & Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel & Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai & Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, Svay Tum, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School"
      ],
      "scope": "destination",
      "place": "Partner places",
@@ -733,7 +733,7 @@
      "offer": "50% off · max 3,000",
      "name": "SKIPTHEJAM",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid027JsF1oAoG7TJvywQzNJc1FFNTFkyZcHW6UG9nTDEg4yQtjUeXWmQQzhFoqJUcr8dl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid03mE46dYSQueR1cL762v6yErgnxBh5i5WJowMKZsR7bKP1LLVFbfnVzJXB5f5Bp5ul",
      "tiers": [
       "bike"
      ],
@@ -1194,8 +1194,7 @@
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl",
      "tiers": [
-      "tuk-tuk",
-      "car"
+      "all"
      ],
      "ends": "7 Nov",
      "isNew": false,
@@ -1706,7 +1705,7 @@
      "since": false,
      "sortDate": "2026-11-16",
      "more": [
-      "Uses: 5",
+      "Uses: 5, max 2 a day",
       "For: all riders",
       "No end date printed · last posted 5 Dec"
      ],
@@ -2070,7 +2069,8 @@
      "isCode": false,
      "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid0zr3sQ1QTyyrAgbgLu9omYDgk1nyrKBFCCV1yxFwbyD6XbuDaj4tNdmJq2YG216HRl",
      "tiers": [
-      "all"
+      "tuk-tuk",
+      "car"
      ],
      "ends": null,
      "isNew": false,
@@ -6948,6 +6948,7 @@
      "Riverbeach Residential Building": 3000,
      "Borey Garnet": 3000,
      "Go Gym Cambodia": 2000,
+     "Cafe Chiet": 3000,
      "Vachana Dental Clinic": 3000,
      "Sai & Su Hotel": 3000,
      "The Giving Tree International School": 3000,
@@ -6967,8 +6968,10 @@
      "BongKe Cafe & Pub": 3000,
      "7 Days Premium Hotel Phnom Penh": 3000,
      "Svay Tum": 3000,
+     "Coco Park Cafe": 3000,
      "Concord Party KTV": 3000,
      "Grand Phnom Penh Golf Club": 3000,
+     "Cafe Klaing": 3000,
      "Savage": 3000
     },
     "tiers": [
@@ -7038,7 +7041,7 @@
     "days": null,
     "newOnly": false,
     "where": null,
-    "uses": "5 uses",
+    "uses": "5 uses, max 2 a day",
     "ends": "4 Jan 2027"
    },
    {
@@ -8469,7 +8472,11 @@
     ]
    }
   ],
-  "unmapped": [],
+  "unmapped": [
+   "Cafe Chiet",
+   "Cafe Klaing",
+   "Coco Park Cafe"
+  ],
   "unplaced": [
    "Orchid de Royale (Grab DONATION, ended)",
    "Chip Mong 271 Mega Mall (PassApp KENZ, ended)",
