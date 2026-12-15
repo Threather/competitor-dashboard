@@ -256,6 +256,7 @@ CORRECTIONS = {
     ("PassApp", "WEEKEND"): dict(days="Fri-Sun"),        # caption: every Friday, Saturday & Sunday
     ("TADA", "TADACAR80"): dict(days=None, audience="all riders"),
     ("PassApp", "PASSAPPABA"): dict(start_date="2026-10-13", end_date="2027-04-12", end_estimated=0),
+    ("Grab", "SKIPTHEJAM"): dict(tier="bike", days="Tue 5:30pm-10:30pm"),   # caption 14 Dec: GrabBike, 5:30-10:30pm
     ("PassApp", "PASSAPP"): dict(end_date="2026-12-31", end_estimated=1),   # Kevin 14 Dec: no end printed; 12-13 Dec on the artwork is MEGA1212's. Assume December.
     ("Grab", "LUCKY"): dict(end_date="2026-11-30", end_estimated=0, tier="tuk-tuk, bike, car (SaveLuy)"),
                                                          # caption 18 Nov: valid until 30 Nov; GrabBike, Standard TukTuk, SaveLuy Car only

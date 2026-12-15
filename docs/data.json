@@ -1,8 +1,8 @@
 {
- "build": "20261214160703",
- "updated": "14 Dec 2026, 4:07 pm",
- "latestPost": "14 Dec",
- "running": 27,
+ "build": "20261215105136",
+ "updated": "15 Dec 2026, 10:51 am",
+ "latestPost": "15 Dec",
+ "running": 26,
  "strip": {
   "cells": [
    {
@@ -31,7 +31,7 @@
      "offer": "50% off · max 4,000",
      "name": "KENZ",
      "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid02VPFDae3RdMvyjiWYyJGbtmfKGN8qGQre4e5PygHCzeS9T5UNgHqZnL77a2DCdve1l",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0Rqc2fUR4n2QRHpBd6p1fdTxFf8p23WPTL544pjZb2YZ2qT93WZaCvSd7dQzQTU1Dl",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -64,7 +64,7 @@
      "offer": "70% off · max 4,000",
      "name": "MEGA1212",
      "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid0fCn5p1XNLw98pV76utVXtGLcuSXLLCB94AouGNMJg7w8GGRtG6CAnngx1q1wPhuEl",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid02j4DnzgTCCN4TanQ3536yxVt3GfH9zziPbYbCo5AsoC3aPGBBNHAakkEooWHU8DvWl",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -97,7 +97,7 @@
      "offer": "50% off · max 6,000",
      "name": "HANUMANXGMZ",
      "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid0355zqqRgaMXcdwKk9yJP4S2i9SMQab1mMGFBmuJxo3G4tYFwGv2AZuJ1WJaEuZDRFl",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid021YMevG4DW9Ex9vo6iVjM96L6iTxL9yJqoXTB8LC8wxDbE6tY2Njscd2e9Vn8TFqZl",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -130,7 +130,7 @@
      "offer": "15,000 riel off",
      "name": "PASSAPP",
      "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid0fCn5p1XNLw98pV76utVXtGLcuSXLLCB94AouGNMJg7w8GGRtG6CAnngx1q1wPhuEl",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid02j4DnzgTCCN4TanQ3536yxVt3GfH9zziPbYbCo5AsoC3aPGBBNHAakkEooWHU8DvWl",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -620,7 +620,7 @@
      "place": null,
      "startISO": "2026-09-05",
      "endISO": "2026-12-14",
-     "ended": false,
+     "ended": true,
      "endedOn": "14 Dec",
      "month": 8000,
      "monthHow": "4,000 × 2 uses",
@@ -630,7 +630,7 @@
      "offer": "Prize draw",
      "name": "RIDEWIN",
      "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid02EQNTRT1bMnzrEpNibuXx3YD7yuf8cTokKq2hDjmy676EwcoTTji24A1iBC9tjHAsl",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0ArjGWHPEWa2Pt86FPx5MJR8xPYNbKBYzGkU4xotBK2dHhCEyFwDnUXtV232Jss9gl",
      "tiers": [
       "all"
      ],
@@ -669,7 +669,7 @@
      "offer": "50% off · max 4,000",
      "name": "TIGERKLAHAN",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid029ADkK25FrCQDAtL826UehCJRvKhJPCqbHc8CZTzJRL2P3JLoA3rZyJde1nMcZhdbl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid05caZPrSu132QdQHhJPFGgRKyNiHmCmMEdoNTWvJQLYqoERTVNzBMsmhps8Mf6VYgl",
      "tiers": [
       "all"
      ],
@@ -733,14 +733,14 @@
      "offer": "50% off · max 3,000",
      "name": "SKIPTHEJAM",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid0eHbLPJy8EPANm1ieke1H3ackUyiUdvdMSaRrsRnrcAG9C3yNXca9YGT2Go31c8rhl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid027JsF1oAoG7TJvywQzNJc1FFNTFkyZcHW6UG9nTDEg4yQtjUeXWmQQzhFoqJUcr8dl",
      "tiers": [
-      "all"
+      "bike"
      ],
      "ends": "15 Dec",
      "isNew": true,
      "kind": "destination",
-     "when": null,
+     "when": "Tue 5:30pm–10:30pm",
      "who": "All riders",
      "whoLimited": false,
      "isAd": false,
@@ -749,6 +749,7 @@
      "sortDate": "2026-12-09",
      "more": [
       "Uses: 2",
+      "Days: Tue 5:30pm-10:30pm",
       "For: all riders"
      ],
      "scope": "destination",
@@ -770,7 +771,7 @@
       "all"
      ],
      "ends": null,
-     "isNew": true,
+     "isNew": false,
      "kind": "loyalty",
      "when": null,
      "who": "SmartVIP members",
@@ -1193,7 +1194,8 @@
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl",
      "tiers": [
-      "all"
+      "tuk-tuk",
+      "car"
      ],
      "ends": "7 Nov",
      "isNew": false,
@@ -1822,7 +1824,7 @@
      "offer": "Prize draw",
      "name": "TADAWIN2",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid021ChT9Jvaik1KRN9X2KV2uY9pM3BSjzPh5xm7yVCj9gHgNP2YeLnfHgEcQm1tsetyl",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0z6p15DgdJVsibdf6tkKjwbf5ypCHKkMMLXrgcatt3AySGbQm4CuSDhq1i3wrpMEAl",
      "tiers": [
       "all"
      ],
@@ -1838,14 +1840,14 @@
      "sortDate": "2026-11-07",
      "more": [
       "For: all riders",
-      "No end date printed · last posted 10 Dec"
+      "No end date printed · last posted 15 Dec"
      ],
      "scope": "anywhere",
      "place": null,
      "startISO": "2026-11-07",
-     "endISO": "2027-01-09",
+     "endISO": "2027-01-14",
      "ended": false,
-     "endedOn": "9 Jan 2027",
+     "endedOn": "14 Jan 2027",
      "month": null,
      "monthHow": null,
      "stripOk": false
@@ -2226,7 +2228,7 @@
    ]
   }
  ],
- "today": "2026-12-14",
+ "today": "2026-12-15",
  "kinds": [
   {
    "key": "code",
@@ -2509,9 +2511,30 @@
        {
         "op": "TADA",
         "service": "Car",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 37300
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
         "route": "B1_B3",
         "km": 18.7,
         "fare": 43800
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 43800
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 50600
        },
        {
         "op": "TADA",
@@ -2530,9 +2553,30 @@
        {
         "op": "TADA",
         "service": "Car",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 62900
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
         "route": "B1_B6",
         "km": 27.3,
         "fare": 66800
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 66800
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 34200
        },
        {
         "op": "TADA",
@@ -2551,6 +2595,20 @@
        {
         "op": "TADA",
         "service": "EV Car",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 40100
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 46300
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
         "route": "B1_B4",
         "km": 21.7,
         "fare": 46300
@@ -2561,6 +2619,20 @@
         "route": "B1_B5",
         "km": 24.8,
         "fare": 57400
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 57400
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 61000
        },
        {
         "op": "TADA",
@@ -2579,6 +2651,20 @@
        {
         "op": "TADA",
         "service": "ONiON e-tuktuk",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 19200
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 22400
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
         "route": "B1_B3",
         "km": 18.7,
         "fare": 22400
@@ -2593,9 +2679,30 @@
        {
         "op": "TADA",
         "service": "ONiON e-tuktuk",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 25800
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
         "route": "B1_B5",
         "km": 24.8,
         "fare": 30200
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 30200
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 32300
        },
        {
         "op": "TADA",
@@ -2614,9 +2721,30 @@
        {
         "op": "TADA",
         "service": "Remorque",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 23300
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
         "route": "B1_B3",
         "km": 18.7,
         "fare": 27100
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 27100
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 31100
        },
        {
         "op": "TADA",
@@ -2635,9 +2763,30 @@
        {
         "op": "TADA",
         "service": "Remorque",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 36300
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
         "route": "B1_B6",
         "km": 27.3,
         "fare": 38900
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 38900
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 38100
        },
        {
         "op": "TADA",
@@ -2656,6 +2805,20 @@
        {
         "op": "TADA",
         "service": "SUV",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 44700
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 51700
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
         "route": "B1_B4",
         "km": 21.7,
         "fare": 51700
@@ -2666,6 +2829,20 @@
         "route": "B1_B5",
         "km": 24.8,
         "fare": 64200
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 64200
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 68300
        },
        {
         "op": "TADA",
@@ -2684,9 +2861,30 @@
        {
         "op": "TADA",
         "service": "Tuk Tuk",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 19200
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
         "route": "B1_B3",
         "km": 18.7,
         "fare": 22400
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 22400
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 25800
        },
        {
         "op": "TADA",
@@ -2705,9 +2903,30 @@
        {
         "op": "TADA",
         "service": "Tuk Tuk",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 30200
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
         "route": "B1_B6",
         "km": 27.3,
         "fare": 32300
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 32300
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "B1_B2",
+        "km": 15.7,
+        "fare": 20700
        },
        {
         "op": "TADA",
@@ -2726,6 +2945,20 @@
        {
         "op": "TADA",
         "service": "TukTuk Large",
+        "route": "B1_B3",
+        "km": 18.7,
+        "fare": 24300
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "B1_B4",
+        "km": 21.7,
+        "fare": 28000
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
         "route": "B1_B4",
         "km": 21.7,
         "fare": 28000
@@ -2736,6 +2969,20 @@
         "route": "B1_B5",
         "km": 24.8,
         "fare": 32700
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "B1_B5",
+        "km": 24.8,
+        "fare": 32700
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "B1_B6",
+        "km": 27.3,
+        "fare": 35100
        },
        {
         "op": "TADA",
@@ -2850,7 +3097,7 @@
         {
          "service": "Tuk Tuk",
          "full": "Tuk Tuk",
-         "n": 5,
+         "n": 10,
          "kind": "3W",
          "min": null,
          "base": 830,
@@ -2860,7 +3107,7 @@
         {
          "service": "ONiON e-tuktuk",
          "full": "ONiON T1 (E-tuktuk)",
-         "n": 5,
+         "n": 10,
          "kind": "3W",
          "min": null,
          "base": 830,
@@ -2870,7 +3117,7 @@
         {
          "service": "TukTuk Large",
          "full": "TukTuk Large",
-         "n": 5,
+         "n": 10,
          "kind": "3W",
          "min": null,
          "base": 647,
@@ -2880,7 +3127,7 @@
         {
          "service": "Remorque",
          "full": "Remorque",
-         "n": 5,
+         "n": 10,
          "kind": "3W",
          "min": null,
          "base": 1462,
@@ -2890,7 +3137,7 @@
         {
          "service": "EV Car",
          "full": "EV Car",
-         "n": 5,
+         "n": 10,
          "kind": "4W",
          "min": null,
          "base": -4664,
@@ -2900,7 +3147,7 @@
         {
          "service": "Car",
          "full": "Car",
-         "n": 5,
+         "n": 10,
          "kind": "4W",
          "min": null,
          "base": -5514,
@@ -2910,7 +3157,7 @@
         {
          "service": "SUV",
          "full": "SUV",
-         "n": 5,
+         "n": 10,
          "kind": "4W",
          "min": null,
          "base": -5720,
@@ -3965,9 +4212,30 @@
        {
         "op": "TADA",
         "service": "Car",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 5000
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
         "route": "A1_ppl1.2",
         "km": 2.0,
         "fare": 7500
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 7500
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 9700
        },
        {
         "op": "TADA",
@@ -3986,9 +4254,30 @@
        {
         "op": "TADA",
         "service": "Car",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 11100
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
         "route": "A1_ppl1.3",
         "km": 4.0,
         "fare": 12000
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 12000
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 12600
        },
        {
         "op": "TADA",
@@ -4007,9 +4296,30 @@
        {
         "op": "TADA",
         "service": "Car",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 16200
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
         "route": "A1_A1.1",
         "km": 10.0,
         "fare": 25600
+       },
+       {
+        "op": "TADA",
+        "service": "Car",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 25600
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 4600
        },
        {
         "op": "TADA",
@@ -4028,9 +4338,30 @@
        {
         "op": "TADA",
         "service": "EV Car",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 7100
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
         "route": "OTO2_OTO3",
         "km": 3.0,
         "fare": 9100
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 9100
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 10300
        },
        {
         "op": "TADA",
@@ -4049,6 +4380,20 @@
        {
         "op": "TADA",
         "service": "EV Car",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 11200
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 11800
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
         "route": "OTO1_A1.1",
         "km": 4.4,
         "fare": 11800
@@ -4059,6 +4404,20 @@
         "route": "ITI1_ITI2",
         "km": 6.3,
         "fare": 15000
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 15000
+       },
+       {
+        "op": "TADA",
+        "service": "EV Car",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 23500
        },
        {
         "op": "TADA",
@@ -4077,9 +4436,30 @@
        {
         "op": "TADA",
         "service": "ONiON e-tuktuk",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
         "route": "A1_ppl1.2",
         "km": 2.0,
         "fare": 4000
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 4000
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 5300
        },
        {
         "op": "TADA",
@@ -4098,6 +4478,20 @@
        {
         "op": "TADA",
         "service": "ONiON e-tuktuk",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 5600
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 6900
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
         "route": "A1_ppl1.3",
         "km": 4.0,
         "fare": 6900
@@ -4112,9 +4506,30 @@
        {
         "op": "TADA",
         "service": "ONiON e-tuktuk",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 6800
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
         "route": "ITI1_ITI2",
         "km": 6.3,
         "fare": 9100
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 9100
+       },
+       {
+        "op": "TADA",
+        "service": "ONiON e-tuktuk",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 13200
        },
        {
         "op": "TADA",
@@ -4133,6 +4548,20 @@
        {
         "op": "TADA",
         "service": "Remorque",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3700
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 5400
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
         "route": "A1_ppl1.2",
         "km": 2.0,
         "fare": 5400
@@ -4143,6 +4572,20 @@
         "route": "OTO2_OTO3",
         "km": 3.0,
         "fare": 6900
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 6900
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 7300
        },
        {
         "op": "TADA",
@@ -4161,6 +4604,20 @@
        {
         "op": "TADA",
         "service": "Remorque",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 8800
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 8700
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
         "route": "OTO1_A1.1",
         "km": 4.4,
         "fare": 8700
@@ -4171,6 +4628,20 @@
         "route": "ITI1_ITI2",
         "km": 6.3,
         "fare": 11400
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 11400
+       },
+       {
+        "op": "TADA",
+        "service": "Remorque",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 16200
        },
        {
         "op": "TADA",
@@ -4189,9 +4660,30 @@
        {
         "op": "TADA",
         "service": "SUV",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 5500
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
         "route": "A1_ppl1.2",
         "km": 2.0,
         "fare": 7600
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 7600
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 9800
        },
        {
         "op": "TADA",
@@ -4210,9 +4702,30 @@
        {
         "op": "TADA",
         "service": "SUV",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 11300
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
         "route": "A1_ppl1.3",
         "km": 4.0,
         "fare": 12200
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 12200
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 12900
        },
        {
         "op": "TADA",
@@ -4231,9 +4744,30 @@
        {
         "op": "TADA",
         "service": "SUV",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 16500
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
         "route": "A1_A1.1",
         "km": 10.0,
         "fare": 26100
+       },
+       {
+        "op": "TADA",
+        "service": "SUV",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 26100
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3000
        },
        {
         "op": "TADA",
@@ -4252,9 +4786,30 @@
        {
         "op": "TADA",
         "service": "Tuk Tuk",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 4000
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
         "route": "OTO2_OTO3",
         "km": 3.0,
         "fare": 5300
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 5300
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 5600
        },
        {
         "op": "TADA",
@@ -4273,6 +4828,20 @@
        {
         "op": "TADA",
         "service": "Tuk Tuk",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 6900
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
+        "fare": 6800
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
         "route": "OTO1_A1.1",
         "km": 4.4,
         "fare": 6800
@@ -4283,6 +4852,20 @@
         "route": "ITI1_ITI2",
         "km": 6.3,
         "fare": 9100
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 9100
+       },
+       {
+        "op": "TADA",
+        "service": "Tuk Tuk",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 13200
        },
        {
         "op": "TADA",
@@ -4301,9 +4884,30 @@
        {
         "op": "TADA",
         "service": "TukTuk Large",
+        "route": "A1_ppl1.1",
+        "km": 0.5,
+        "fare": 3000
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
         "route": "A1_ppl1.2",
         "km": 2.0,
         "fare": 4200
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 4200
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "OTO2_OTO3",
+        "km": 3.0,
+        "fare": 5600
        },
        {
         "op": "TADA",
@@ -4322,8 +4926,29 @@
        {
         "op": "TADA",
         "service": "TukTuk Large",
+        "route": "ITI1_ITI3",
+        "km": 3.5,
+        "fare": 6000
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
         "route": "A1_ppl1.3",
         "km": 4.0,
+        "fare": 7300
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "A1_ppl1.3",
+        "km": 4.0,
+        "fare": 7300
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "OTO1_A1.1",
+        "km": 4.4,
         "fare": 7300
        },
        {
@@ -4339,6 +4964,20 @@
         "route": "ITI1_ITI2",
         "km": 6.3,
         "fare": 9700
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "ITI1_ITI2",
+        "km": 6.3,
+        "fare": 9700
+       },
+       {
+        "op": "TADA",
+        "service": "TukTuk Large",
+        "route": "A1_A1.1",
+        "km": 10.0,
+        "fare": 14200
        },
        {
         "op": "TADA",
@@ -4595,7 +5234,7 @@
         {
          "service": "Tuk Tuk",
          "full": "Tuk Tuk",
-         "n": 8,
+         "n": 16,
          "kind": "3W",
          "min": 3000,
          "base": 1853,
@@ -4605,7 +5244,7 @@
         {
          "service": "ONiON e-tuktuk",
          "full": "ONiON T1 (E-tuktuk)",
-         "n": 8,
+         "n": 16,
          "kind": "3W",
          "min": 3000,
          "base": 1853,
@@ -4615,7 +5254,7 @@
         {
          "service": "TukTuk Large",
          "full": "TukTuk Large",
-         "n": 8,
+         "n": 16,
          "kind": "3W",
          "min": 3000,
          "base": 1879,
@@ -4625,7 +5264,7 @@
         {
          "service": "Remorque",
          "full": "Remorque",
-         "n": 8,
+         "n": 16,
          "kind": "3W",
          "min": 3700,
          "base": 2878,
@@ -4635,7 +5274,7 @@
         {
          "service": "EV Car",
          "full": "EV Car",
-         "n": 8,
+         "n": 16,
          "kind": "4W",
          "min": 4600,
          "base": 3006,
@@ -4645,7 +5284,7 @@
         {
          "service": "Car",
          "full": "Car",
-         "n": 8,
+         "n": 16,
          "kind": "4W",
          "min": 5000,
          "base": 2977,
@@ -4655,7 +5294,7 @@
         {
          "service": "SUV",
          "full": "SUV",
-         "n": 8,
+         "n": 16,
          "kind": "4W",
          "min": 5500,
          "base": 2982,
@@ -6425,23 +7064,6 @@
    },
    {
     "op": "Grab",
-    "code": "SKIPTHEJAM",
-    "caps": null,
-    "tiers": [
-     "3W",
-     "4W"
-    ],
-    "pct": 50.0,
-    "cap": 3000,
-    "flat": null,
-    "days": null,
-    "newOnly": false,
-    "where": "names:Koh Pich (Night Runners HQ)",
-    "uses": "2 uses",
-    "ends": "15 Dec"
-   },
-   {
-    "op": "Grab",
     "code": "GRABXMAS",
     "caps": null,
     "tiers": [
@@ -7302,6 +7924,24 @@
     ]
    },
    {
+    "name": "Koh Pich (Night Runners HQ)",
+    "ll": [
+     11.5452,
+     104.9402
+    ],
+    "kind": "event",
+    "province": false,
+    "active": true,
+    "op": "Grab",
+    "lines": [
+     {
+      "op": "Grab",
+      "active": true,
+      "text": "Grab SKIPTHEJAM · 50% off, max 3,000 · to 15 Dec"
+     }
+    ]
+   },
+   {
     "name": "UMALL, Sihanoukville",
     "ll": [
      10.612022,
@@ -7362,24 +8002,6 @@
       "op": "Grab",
       "active": false,
       "text": "Grab CJCC2026 · 4,000 off · ended 18 Nov"
-     }
-    ]
-   },
-   {
-    "name": "Koh Pich (Night Runners HQ)",
-    "ll": [
-     11.5452,
-     104.9402
-    ],
-    "kind": "event",
-    "province": false,
-    "active": true,
-    "op": "Grab",
-    "lines": [
-     {
-      "op": "Grab",
-      "active": true,
-      "text": "Grab SKIPTHEJAM · 50% off, max 3,000 · to 15 Dec"
      }
     ]
    },
@@ -7921,11 +8543,11 @@
       "op": "TADA",
       "service": "TADA Bike",
       "fee": 0,
-      "min": 2200,
-      "base": 1412,
-      "perKm": 784,
-      "r2": 0.996,
-      "n": 8
+      "min": 2000,
+      "base": 1238,
+      "perKm": 721,
+      "r2": 0.961,
+      "n": 16
      }
     ],
     "quotes": [
@@ -7939,25 +8561,25 @@
       "route": "A1_ppl1.2",
       "km": 2.0,
       "Grab": 3000,
-      "TADA": 2900
+      "TADA": 2600
      },
      {
       "route": "OTO2_OTO3",
       "km": 3.0,
       "Grab": 3600,
-      "TADA": 3800
+      "TADA": 3400
      },
      {
       "route": "ITI1_ITI3",
       "km": 3.5,
       "Grab": 4000,
-      "TADA": 4000
+      "TADA": 3600
      },
      {
       "route": "A1_ppl1.3",
       "km": 4.0,
       "Grab": 4500,
-      "TADA": 4800
+      "TADA": 4400
      },
      {
       "route": "OTO1_A1.1",
@@ -7989,10 +8611,10 @@
       "service": "TADA Bike",
       "fee": 0,
       "min": null,
-      "base": 393,
-      "perKm": 824,
-      "r2": 0.996,
-      "n": 5
+      "base": 492,
+      "perKm": 742,
+      "r2": 0.868,
+      "n": 10
      }
     ],
     "quotes": [
@@ -8004,7 +8626,7 @@
      {
       "route": "B1_B3",
       "km": 18.7,
-      "TADA": 15700
+      "TADA": 14300
      },
      {
       "route": "B1_B4",
@@ -8019,7 +8641,7 @@
      {
       "route": "B1_B6",
       "km": 27.3,
-      "TADA": 22700
+      "TADA": 20600
      }
     ]
    }
@@ -8124,7 +8746,26 @@
      "ends": "31 Dec"
     }
    ],
-   "places": [],
+   "places": [
+    {
+     "name": "Koh Pich (Night Runners HQ)",
+     "ll": [
+      11.5452,
+      104.9402
+     ],
+     "kind": "event",
+     "province": false,
+     "active": true,
+     "op": "Grab",
+     "lines": [
+      {
+       "op": "Grab",
+       "active": true,
+       "text": "Grab SKIPTHEJAM · 50% off, max 3,000 · to 15 Dec"
+      }
+     ]
+    }
+   ],
    "provinces": [
     {
      "name": "Phnom Penh",
