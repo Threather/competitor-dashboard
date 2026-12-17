@@ -420,7 +420,7 @@ ZONES_2W = {
 # the 11:00 rows (added 17 Dec for 1/5/7 km) have no or repeated route ids. TADA has two bike tiers
 # in its newer app: Bike Saver and Bike Fast; Kevin (17 Dec): the "TADA Bike" column is Fast.
 BIKE_COLS = [("Grab", "GRAB", "Standard Bike", "GrabBike"),
-             ("TADA", "TADA", "Bike Saver", "Bike Saver"),
+             # ("TADA", "TADA", "Bike Saver", "Bike Saver"),   # removed from the page (Kevin, 17 Dec)
              ("TADA", "TADA", "TADA Bike", "Bike Fast")]
 FIT_TIME = "09:00"   # fit on the full 9:00 route set; other slots are listed, not fitted (Grab ran higher at 11:00 on 17 Dec)
 

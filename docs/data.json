@@ -1,6 +1,6 @@
 {
- "build": "20261217115407",
- "updated": "17 Dec 2026, 11:54 am",
+ "build": "20261217140224",
+ "updated": "17 Dec 2026, 2:02 pm",
  "latestPost": "17 Dec",
  "running": 24,
  "strip": {
@@ -8145,18 +8145,6 @@
      },
      {
       "op": "TADA",
-      "key": "Bike Saver",
-      "service": "Bike Saver",
-      "fee": 0,
-      "time": "11:00",
-      "min": null,
-      "base": 1107,
-      "perKm": 721,
-      "r2": 0.999,
-      "n": 3
-     },
-     {
-      "op": "TADA",
       "key": "Bike Fast",
       "service": "Bike Fast",
       "fee": 0,
@@ -8174,10 +8162,6 @@
       "op": "Grab"
      },
      {
-      "key": "Bike Saver",
-      "op": "TADA"
-     },
-     {
       "key": "Bike Fast",
       "op": "TADA"
      }
@@ -8193,7 +8177,6 @@
       "time": "11:00",
       "km": 1.0,
       "GrabBike": 2600,
-      "Bike Saver": 1800,
       "Bike Fast": 2000
      },
      {
@@ -8230,7 +8213,6 @@
       "time": "11:00",
       "km": 5.0,
       "GrabBike": 6700,
-      "Bike Saver": 4800,
       "Bike Fast": 5000
      },
      {
@@ -8243,7 +8225,6 @@
       "time": "11:00",
       "km": 7.0,
       "GrabBike": 8000,
-      "Bike Saver": 6100,
       "Bike Fast": 6400
      },
      {
