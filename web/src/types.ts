@@ -131,8 +131,10 @@ export interface BikeData {
     code: string
     name: string
     baseOk: boolean
-    rows: { op: string; service: string; fee: number; min: number | null; base: number; perKm: number; r2: number; n: number }[]
-    quotes: ({ route: string; km: number } & Record<string, number>)[]
+    rows: { op: string; key: string; service: string; fee: number; time: string; min: number | null; base: number; perKm: number; r2: number; n: number }[]
+    cols: { key: string; op: string }[]
+    fitTime: string
+    quotes: ({ time: string; km: number } & Record<string, number | string>)[]
   }[]
   map: MapData
 }

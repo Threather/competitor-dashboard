@@ -77,7 +77,7 @@ export function TwoWheel({ data }: { data: DashboardData }) {
         {block && (<>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {block.rows.map((r) => (
-              <div key={r.op} className="rounded-lg border px-4 py-3.5">
+              <div key={r.key} className="rounded-lg border px-4 py-3.5">
                 <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
                   <OperatorMark logo={ops[r.op]?.logo ?? null} color={ops[r.op]?.color ?? "#85858e"} />{r.op} · {r.service}
                 </div>
@@ -90,7 +90,7 @@ export function TwoWheel({ data }: { data: DashboardData }) {
                   ))}
                 </div>
                 <div className="mt-1.5 text-xs text-muted-foreground">
-                  {r.fee ? `Excludes ${n(r.fee)} riel platform fee` : "No platform fee"} · fit on {r.n} quotes, R² {r.r2}
+                  {r.fee ? `Excludes ${n(r.fee)} riel platform fee` : "No platform fee"} · fit on {r.n} quotes at {r.time}, R² {r.r2}
                 </div>
               </div>
             ))}
@@ -98,33 +98,27 @@ export function TwoWheel({ data }: { data: DashboardData }) {
 
           <p className="mt-4 mb-2 text-xs text-muted-foreground">
             The quotes behind it. Fare = larger of (minimum, base + per km × km) + platform fee. Base and per km are a straight line
-            (OLS) through the routes of 1 km and longer; minimum is the under-1 km quote minus the fee.
+            (OLS) through the routes of 1 km and longer, at {block.fitTime} where that slot was collected; quotes from other times are
+            listed but not fitted. Minimum is the under-1 km quote minus the fee.
             {!block.baseOk && " No route under 1 km here, so per km only."}
           </p>
           <div className="overflow-x-auto rounded-lg border">
             <table className="w-full text-sm tabular-nums">
               <thead>
                 <tr className="border-b text-left text-xs text-muted-foreground">
-                  <th className="px-3 py-2 font-normal">Route</th>
+                  <th className="px-3 py-2 font-normal">Time</th>
                   <th className="px-3 py-2 text-right font-normal">km</th>
-                  {block.rows.map((r) => <th key={r.op} className="px-3 py-2 text-right font-normal">{r.op}</th>)}
-                  {block.rows.length === 2 && <th className="px-3 py-2 text-right font-normal">{block.rows[1].op} − {block.rows[0].op}</th>}
+                  {block.cols.map((c) => <th key={c.key} className="px-3 py-2 text-right font-normal">{c.op} {c.key.replace(/^Grab/, "")}</th>)}
                 </tr>
               </thead>
               <tbody>
-                {block.quotes.map((q) => {
-                  const [a, c] = block.rows.map((r) => q[r.op])
-                  return (
-                    <tr key={q.route} className="border-b last:border-0">
-                      <td className="px-3 py-2 text-muted-foreground">{q.route}</td>
-                      <td className="px-3 py-2 text-right">{q.km}</td>
-                      {block.rows.map((r) => <td key={r.op} className="px-3 py-2 text-right">{q[r.op] != null ? n(q[r.op]) : "–"}</td>)}
-                      {block.rows.length === 2 && (
-                        <td className="px-3 py-2 text-right text-muted-foreground">{a != null && c != null ? (c - a > 0 ? "+" : "") + n(c - a) : "–"}</td>
-                      )}
-                    </tr>
-                  )
-                })}
+                {block.quotes.map((q) => (
+                  <tr key={q.time + q.km} className="border-b last:border-0">
+                    <td className="px-3 py-2 text-muted-foreground">{q.time}</td>
+                    <td className="px-3 py-2 text-right">{q.km}</td>
+                    {block.cols.map((c) => <td key={c.key} className="px-3 py-2 text-right">{q[c.key] != null ? n(q[c.key] as number) : "–"}</td>)}
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>

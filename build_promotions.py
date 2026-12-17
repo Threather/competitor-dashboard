@@ -70,6 +70,9 @@ NEW_RIDER = {
                 audience="new riders",
                 notes="Code PASSAPP: up to 15,000 riel for new customers only (MEGA1212 artwork, 12 Dec). "
                       "Split per ride not printed.")),
+    "MOVE-NEWUSER": ("Moove", "កាដូអតិថិជនថ្មី 60% OFF", dict(discount_pct=60, uses="bundle", tier="tuk-tuk, car",
+                     audience="new riders",
+                     notes="Move new-customer coupon bundle, up to 60% off rides on sign-up (16 Dec artwork). Split not printed.")),
     "GRABBIKE-NEW": ("Grab", "4,000៛ x4", dict(discount_riel=4000, uses="4", tier="bike", audience="new riders",
                      end_date="2026-12-31",
                      notes="New customers 4,000 riel off x4 on GrabBike (printed on the GRABBIKE artwork, no code).")),

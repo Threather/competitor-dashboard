@@ -16,7 +16,7 @@ from pathlib import Path
 WF = r"C:\Users\user\OneDrive - PASSAPP TECHNOLOGIES CO LTD\My Files\Working file"
 V2 = WF + r"\Fare Fee Tracking\New search\competitor_fare_collection_v2.xlsx"
 COMBINED = r"C:\Kevin\Connection_working file\fare_combined.xlsx"
-STUDY = WF + r"\Fare Fee Tracking\Fare Study Working V3.xlsx"   # sheet Result = the latest day only (Kevin, 8 Dec)
+STUDY = WF + r"\Fare Fee Tracking\Fare Study Working V4.xlsx"   # sheet Result = the latest day only (Kevin, 8 Dec); V4 from 17 Dec
 SHEET = "Result"
 WINDOW_DAYS = 1                    # latest collection day only (Kevin, 8 Dec)
 PRICED = ["PassApp", "Grab", "TADA"]
@@ -126,7 +126,7 @@ OWN_SHEETS = {"Grab": "GRAB", "WOWNOW": "WOWNOW", "Limi": "Limi"}
 FROM_COMBINED = {"PassApp": "PassApp", "TADA": "TADA"}
 ORDER = {"PassApp": ["Rickshaw", "Rormork", "Economy", "Standard", "Comfort", "Standard XL", "SUV", "Premium"],
          "TADA": ["Tuk Tuk", "TukTuk Large", "ONiON T1 (E-tuktuk)", "Remorque", "Car", "EV Car", "SUV"]}
-BIKES = {"TADA Bike", "Standard Bike"}
+BIKES = {"TADA Bike", "Standard Bike", "Bike Saver", "Motordub"}
 # Kevin, 8 Dec: fare = max(minimum fare, base + per km x km) + platform fee, fee assumed 200 riel for
 # every operator. Minimum = the under-1 km quote minus the fee; base = the line's 0-km price minus the fee. The calculator still uses
 # the full fitted price (fee included), so its totals do not change.
@@ -416,18 +416,47 @@ ZONES_2W = {
 }
 
 
+# Bike vehicles read straight from each operator's V4 sheet. Matched on time + km, not route id:
+# the 11:00 rows (added 17 Dec for 1/5/7 km) have no or repeated route ids. TADA has two bike tiers
+# in its newer app: Bike Saver and Bike Fast; Kevin (17 Dec): the "TADA Bike" column is Fast.
+BIKE_COLS = [("Grab", "GRAB", "Standard Bike", "GrabBike"),
+             ("TADA", "TADA", "Bike Saver", "Bike Saver"),
+             ("TADA", "TADA", "TADA Bike", "Bike Fast")]
+FIT_TIME = "09:00"   # fit on the full 9:00 route set; other slots are listed, not fitted (Grab ran higher at 11:00 on 17 Dec)
+
+
 def bike():
-    """Bike fares per location (same model as the Fare tab), the zone table, and today's quotes."""
-    d, day = _long(bikes=True)
+    """Bike fares per location (same model as the Fare tab), the zone table, and today's quotes by time slot."""
+    v4 = _copy(STUDY, "fare_study_copy.xlsx")
+    rows_ = []
+    for op, sheet, col, label in BIKE_COLS:
+        d = pd.read_excel(v4, sheet_name=sheet)
+        d.columns = [str(c).strip() for c in d.columns]
+        if col not in d.columns:
+            continue
+        for r in d.itertuples(index=False):
+            r = dict(zip(d.columns, r))
+            f = pd.to_numeric(r[col], errors="coerce")
+            if pd.isna(r["Location"]) or pd.isna(f) or f <= 0:
+                continue
+            t = r["Time"].strftime("%H:%M") if hasattr(r["Time"], "strftime") else str(r["Time"])[:5]
+            rows_.append((op, label, r["Location"], float(r["KM"]), t, int(f), pd.to_datetime(r["Date"])))
+    d = pd.DataFrame(rows_, columns=["op", "service", "loc", "km", "time", "fare", "date"])
+    day = d["date"].max()
+    d = d[d["date"] == day]
     blocks = []
     for loc in ["PP", "KTI", "SR", "SHV", "KP", "BTB", "PPT", "BV"]:
         g = d[d["loc"] == loc]
         if g.empty:
             continue
         rows = []
-        for op in FARE_COLS:
-            t = g[g["op"] == op]
-            short, long = t[t["km"] < 1], t[t["km"] >= 1]
+        for op, _, _, label in BIKE_COLS:
+            t = g[g["service"] == label]
+            if t.empty:
+                continue
+            slot = FIT_TIME if (t["time"] == FIT_TIME).any() else t["time"].min()
+            f = t[t["time"] == slot]
+            short, long = f[f["km"] < 1], f[f["km"] >= 1]
             if long["km"].nunique() < 2:
                 continue
             ft = _fit(long, "km", "fare")
@@ -435,13 +464,16 @@ def bike():
             pred = ft["perKm"] * x + ft["base"]
             r2 = 1 - ((y - pred) ** 2).sum() / ((y - y.mean()) ** 2).sum()
             fee = FEE.get(op, PLATFORM_FEE)
-            rows.append({"op": op, "service": t["service"].iloc[0], "fee": fee,
+            rows.append({"op": op, "key": label, "service": label, "fee": fee, "time": slot,
                          "min": int(short["fare"].min()) - fee if len(short) else None,
                          "base": ft["base"] - fee, "perKm": ft["perKm"], "r2": round(float(r2), 3),
-                         "n": int(len(t))})
-        quotes = sorted({(r.route, r.km) for r in g.itertuples()}, key=lambda x: x[1])
-        table = [{"route": rt, "km": km, **{r.op: int(r.fare) for r in g[g["route"] == rt].itertuples()}}
-                 for rt, km in quotes]
+                         "n": int(len(long) + len(short))})
+        keys = [lbl for _, _, _, lbl in BIKE_COLS if (g["service"] == lbl).any()]
+        table = []
+        for (tm, km), q in g.groupby(["time", "km"]):
+            table.append({"time": tm, "km": km, **{r.service: int(r.fare) for r in q.itertuples()}})
+        table.sort(key=lambda r: (r["km"], r["time"]))
         blocks.append({"code": loc, "name": LOCATIONS.get(loc, loc), "baseOk": bool(g["km"].min() <= 1),
-                       "rows": rows, "quotes": table})
+                       "rows": rows, "cols": [{"key": k, "op": next(o for o, _, _, l in BIKE_COLS if l == k)} for k in keys],
+                       "quotes": table, "fitTime": FIT_TIME})
     return {"date": f"{day.day} {day:%b %Y}", "zones": ZONES_2W, "blocks": blocks}
