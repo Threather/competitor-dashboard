@@ -125,8 +125,8 @@ SECTIONS = [("airport", "Airport", ["KTI"]), ("pp", "Phnom Penh", ["PP"]),
 OWN_SHEETS = {"Grab": "GRAB", "WOWNOW": "WOWNOW", "Limi": "Limi"}
 FROM_COMBINED = {"PassApp": "PassApp", "TADA": "TADA"}
 ORDER = {"PassApp": ["Rickshaw", "Rormork", "Economy", "Standard", "Comfort", "Standard XL", "SUV", "Premium"],
-         "TADA": ["Tuk Tuk", "TukTuk Large", "ONiON T1 (E-tuktuk)", "Remorque", "Car", "EV Car", "SUV"]}
-BIKES = {"TADA Bike", "Standard Bike", "Bike Saver", "Motordub"}
+         "TADA": ["Tuk Tuk", "TukTuk", "TukTuk Pro", "TukTuk Large", "ONiON T1 (E-tuktuk)", "Remorque", "Car", "TADA Saver", "TADA Fast", "EV Car", "TADA EV", "SUV"]}
+BIKES = {"TADA Bike", "Standard Bike", "Bike Saver", "Bike Fast", "Motordub"}
 # Kevin, 8 Dec: fare = max(minimum fare, base + per km x km) + platform fee, fee assumed 200 riel for
 # every operator. Minimum = the under-1 km quote minus the fee; base = the line's 0-km price minus the fee. The calculator still uses
 # the full fitted price (fee included), so its totals do not change.
@@ -138,7 +138,7 @@ SHORT = {"Standard Car 4 seater": "Standard 4-seat", "Standard Car 6 seater": "S
          "Premium EV ( Electric Vehicle)": "Premium EV", "Tuk Tuk pet friendly": "Tuk Tuk pet",
          "ONiON T1 (E-tuktuk)": "ONiON e-tuktuk", "Standard XL": "XL"}
 THREE_W = {"Rickshaw", "Rormork", "Tuk Tuk", "Tuk Tuk more space", "Tuk Tuk pet friendly", "TukTuk Large",
-           "ONiON T1 (E-tuktuk)", "Remorque", "Tuktuk"}
+           "ONiON T1 (E-tuktuk)", "Remorque", "Tuktuk", "TukTuk", "TukTuk Pro"}
 
 
 def _copy(src, name):
@@ -171,6 +171,21 @@ def _long(bikes=False):
     day = max(x[6] for x in out)
     c = pd.read_excel(_copy(COMBINED, "fare_combined_copy.xlsx"), sheet_name="Combined")
     c = c[pd.to_datetime(c["Date"]) == pd.to_datetime(day)]
+    if c.empty:
+        # fare_combined not updated for this day (18 Dec): read PassApp and TADA from their own V4 sheets
+        for op, sheet in (("PassApp", "PA"), ("TADA", "TADA")):
+            d = pd.read_excel(v3, sheet_name=sheet)
+            d.columns = [str(c_).strip() for c_ in d.columns]
+            d = d[pd.to_datetime(d["Date"]) == pd.to_datetime(day)]
+            svcs = [c_ for c_ in d.columns[list(d.columns).index("KM range") + 1:]
+                    if not c_.startswith(("Unnamed", "checker", "Remark")) and keep(c_)]
+            for _, r in d.iterrows():
+                if pd.isna(r["Location"]):
+                    continue
+                for sv in svcs:
+                    f = pd.to_numeric(r[sv], errors="coerce")
+                    if f and f > 0:
+                        out.append((op, sv, r["Location"], r["route id"], float(r["KM"]), int(f), r["Date"]))
     for _, r in c.iterrows():
         op = FROM_COMBINED.get(r["Company"])
         loc = where.get(r["route_id2"])
@@ -421,7 +436,7 @@ ZONES_2W = {
 # in its newer app: Bike Saver and Bike Fast; Kevin (17 Dec): the "TADA Bike" column is Fast.
 BIKE_COLS = [("Grab", "GRAB", "Standard Bike", "GrabBike"),
              # ("TADA", "TADA", "Bike Saver", "Bike Saver"),   # removed from the page (Kevin, 17 Dec)
-             ("TADA", "TADA", "TADA Bike", "Bike Fast")]
+             ("TADA", "TADA", ("Bike Fast", "TADA Bike"), "Bike Fast")]   # V4 renamed the column to "Bike Fast" on 18 Dec
 FIT_TIME = "09:00"   # fit on the full 9:00 route set; other slots are listed, not fitted (Grab ran higher at 11:00 on 17 Dec)
 
 
@@ -432,7 +447,8 @@ def bike():
     for op, sheet, col, label in BIKE_COLS:
         d = pd.read_excel(v4, sheet_name=sheet)
         d.columns = [str(c).strip() for c in d.columns]
-        if col not in d.columns:
+        col = next((c for c in (col if isinstance(col, tuple) else (col,)) if c in d.columns), None)
+        if col is None:
             continue
         for r in d.itertuples(index=False):
             r = dict(zip(d.columns, r))
