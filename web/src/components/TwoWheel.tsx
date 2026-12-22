@@ -11,6 +11,7 @@ const n = (x: number) => x.toLocaleString("en-US")
 const CELL = {
   yes: { text: "Yes", cls: "text-green-400" },
   no: { text: "No", cls: "text-muted-foreground" },
+  some: { text: "Some areas", cls: "text-green-400" },
   nc: { text: "Not collected", cls: "text-amber-300/90" },
 }
 

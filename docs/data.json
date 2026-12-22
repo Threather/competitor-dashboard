@@ -1,7 +1,7 @@
 {
- "build": "20261218143359",
- "updated": "18 Dec 2026, 2:33 pm",
- "latestPost": "18 Dec",
+ "build": "20261222104751",
+ "updated": "22 Dec 2026, 10:47 am",
+ "latestPost": "22 Dec",
  "running": 26,
  "strip": {
   "cells": [
@@ -28,6 +28,39 @@
    "note": null,
    "promos": [
     {
+     "offer": "80% off · max 2,500",
+     "name": "GO2SEA",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid06Wtrg3irFAa9M7ADvSMdg2EVUFNDA4HojoMATtgXFKw9J5eezpQ9M6nnPVm52Socl",
+     "tiers": [
+      "tuk-tuk",
+      "car"
+     ],
+     "ends": "20 Dec",
+     "isNew": true,
+     "kind": "code",
+     "when": null,
+     "who": "All riders",
+     "whoLimited": false,
+     "isAd": false,
+     "date": "19 Dec",
+     "since": false,
+     "sortDate": "2026-12-19",
+     "more": [
+      "Uses: 2",
+      "For: all riders"
+     ],
+     "scope": "province",
+     "place": "Sihanoukville",
+     "startISO": "2026-12-19",
+     "endISO": "2026-12-20",
+     "ended": true,
+     "endedOn": "20 Dec",
+     "month": 5000,
+     "monthHow": "2,500 × 2 uses",
+     "stripOk": false
+    },
+    {
      "offer": "50% off · max 4,000",
      "name": "KENZ",
      "isCode": true,
@@ -37,7 +70,7 @@
       "car"
      ],
      "ends": "13 Dec",
-     "isNew": true,
+     "isNew": false,
      "kind": "destination",
      "when": null,
      "who": "All riders",
@@ -70,7 +103,7 @@
       "car"
      ],
      "ends": "13 Dec",
-     "isNew": true,
+     "isNew": false,
      "kind": "code",
      "when": null,
      "who": "All riders",
@@ -103,7 +136,7 @@
       "car"
      ],
      "ends": "12 Dec",
-     "isNew": true,
+     "isNew": false,
      "kind": "destination",
      "when": null,
      "who": "All riders",
@@ -136,7 +169,7 @@
       "car"
      ],
      "ends": null,
-     "isNew": true,
+     "isNew": false,
      "kind": "new",
      "when": null,
      "who": "New riders",
@@ -462,7 +495,7 @@
      "offer": "50% off · max 2,000–4,000",
      "name": "Partner locations",
      "isCode": false,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid02ZnN2RUwZLT5iYvRv9jAP5T4wmC9QZmUh4VdkgPHKA5HPZv1ktxsoovP4a3YRor7hl",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid0u24EN6miMHZTBifW9omUSYfJomrNrduD8wR9YhY1oXPwgi8N3yAg2sABoxb6ir5il",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -480,7 +513,7 @@
      "more": [
       "Uses: 2",
       "For: all riders",
-      "Partners: 7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Astro Club, Block 21 by VNL, BongKe Cafe & Pub, Borey Garnet, Borey Heng Heang City, Cafe Chiet, Cafe Klaing, Coco Coffee, Coco Park Cafe, Concord Party KTV, Damnak Brasit, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Hanuman Fitness, JD Polman Hotel & Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Lazé cafe, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel & Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai & Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, Svay Tum, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School"
+      "Partners: 7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Astro Club, Block 21 by VNL, BongKe Cafe & Pub, Borey Garnet, Borey Heng Heang City, Bro&Sis Eatery, Cafe Chiet, Cafe Klaing, Chillyard, Coco Coffee, Coco Park Cafe, Concord Party KTV, Damnak Brasit, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Haha Camping, Hanuman Fitness, JD Polman Hotel & Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Lazé cafe, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel & Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai & Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, Svay Tum, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School"
      ],
      "scope": "destination",
      "place": "Partner places",
@@ -630,7 +663,7 @@
      "offer": "Prize draw",
      "name": "RIDEWIN",
      "isCode": true,
-     "link": "https://www.facebook.com/passappkh/posts/pfbid02a6bov6LpXpJ547f58PhzqHFCxCCvak6JHpHVpk7RUaLwsjLhtVh9oNfmjbsnishPl",
+     "link": "https://www.facebook.com/passappkh/posts/pfbid02ZkHoKooLtnpQ64cMUybTNQvmJz7QDcP7HXk1vP2VvJVeprJMqzcNPQeppYmHJuW1l",
      "tiers": [
       "all"
      ],
@@ -666,6 +699,38 @@
    "note": null,
    "promos": [
     {
+     "offer": "40% off · max 4,000",
+     "name": "GOGREEN",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0321fN4pbcikXNgQY3hKSsAv4SADm8oWLJFtTw7vR1YC88JdqCuSLeVLk9DfRVrSthl",
+     "tiers": [
+      "car"
+     ],
+     "ends": "31 Dec",
+     "isNew": true,
+     "kind": "code",
+     "when": null,
+     "who": "All riders",
+     "whoLimited": false,
+     "isAd": false,
+     "date": "16 Dec",
+     "since": false,
+     "sortDate": "2026-12-16",
+     "more": [
+      "Uses: 4",
+      "For: all riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-12-16",
+     "endISO": "2026-12-31",
+     "ended": false,
+     "endedOn": "31 Dec",
+     "month": 16000,
+     "monthHow": "4,000 × 4 uses",
+     "stripOk": true
+    },
+    {
      "offer": "50% off · max 4,000",
      "name": "TIGERKLAHAN",
      "isCode": true,
@@ -674,7 +739,7 @@
       "all"
      ],
      "ends": "13 Dec",
-     "isNew": true,
+     "isNew": false,
      "kind": "destination",
      "when": null,
      "who": "All riders",
@@ -733,7 +798,7 @@
      "offer": "50% off · max 3,000",
      "name": "SKIPTHEJAM",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid0YfPDgt8iYooF1ZH8R5f7NdAixNXGmhjepStyuQLvXwrVzT6biFoMU8wbPBkif7BGl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0Yo2jfFASjVp14tG2yN2FiK9tzuLHQWGd6ebBXZjnk8i3YmkiCgeSkUsXVMx7o1Dvl",
      "tiers": [
       "bike"
      ],
@@ -1194,7 +1259,8 @@
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl",
      "tiers": [
-      "all"
+      "tuk-tuk",
+      "car"
      ],
      "ends": "7 Nov",
      "isNew": false,
@@ -1425,10 +1491,73 @@
    "note": null,
    "promos": [
     {
+     "offer": "12,000 riel off",
+     "name": "FLYTADA",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0N3DtWqksivAHzpN5KwdhwqiwsdA12mGiGYGDEKBc1DcPXpkHi1rtdSc1Bqqfknu6l",
+     "tiers": [
+      "car"
+     ],
+     "ends": "10 Jan 2027",
+     "isNew": true,
+     "kind": "destination",
+     "when": null,
+     "who": "All riders",
+     "whoLimited": false,
+     "isAd": false,
+     "date": "21 Dec",
+     "since": false,
+     "sortDate": "2026-12-21",
+     "more": [
+      "For: all riders"
+     ],
+     "scope": "destination",
+     "place": "3 airports",
+     "startISO": "2026-12-21",
+     "endISO": "2027-01-10",
+     "ended": false,
+     "endedOn": "10 Jan 2027",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
+    },
+    {
+     "offer": "70% off · max 2,000",
+     "name": "SEAFEST",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0vqzPggs6sEq2LUCCCB8dyM6BRytrDq4YkGwrzrycRnosq5xR134q6dJpvvkB8xMWl",
+     "tiers": [
+      "tuk-tuk"
+     ],
+     "ends": "21 Dec",
+     "isNew": true,
+     "kind": "code",
+     "when": null,
+     "who": "All riders",
+     "whoLimited": false,
+     "isAd": false,
+     "date": "18 Dec",
+     "since": false,
+     "sortDate": "2026-12-18",
+     "more": [
+      "Uses: 4",
+      "For: all riders"
+     ],
+     "scope": "province",
+     "place": "Sihanoukville",
+     "startISO": "2026-12-18",
+     "endISO": "2026-12-21",
+     "ended": true,
+     "endedOn": "21 Dec",
+     "month": 8000,
+     "monthHow": "2,000 × 4 uses",
+     "stripOk": false
+    },
+    {
      "offer": "50% off · max 1,500",
      "name": "MIDDEC",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02HYkft5ciwAXktaNh1hMQyRGxbEyUbHt4asXus21yQ64Dx4qckh59zMZKf8RSxqC2l",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02HgQBrSeT7gedcdBdf9Wz3smREDRYG3Tj6F3ymMauYyTkWb1mePsM6pZQSdHDmoLel",
      "tiers": [
       "all"
      ],
@@ -1451,42 +1580,10 @@
      "place": null,
      "startISO": "2026-12-18",
      "endISO": "2026-12-18",
-     "ended": false,
+     "ended": true,
      "endedOn": "18 Dec",
      "month": 3000,
      "monthHow": "1,500 × 2 uses",
-     "stripOk": false
-    },
-    {
-     "offer": "70% off · max 2,000",
-     "name": "SEAFEST",
-     "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02zZnatzmCY4wgqZpYawEYotNujWa26pZ8Fs776oUyynL66zc6U27egEUy14sSZdQBl",
-     "tiers": [
-      "tuk-tuk"
-     ],
-     "ends": "21 Dec",
-     "isNew": true,
-     "kind": "code",
-     "when": null,
-     "who": "All riders",
-     "whoLimited": false,
-     "isAd": false,
-     "date": "17 Dec",
-     "since": false,
-     "sortDate": "2026-12-17",
-     "more": [
-      "Uses: 4",
-      "For: all riders"
-     ],
-     "scope": "province",
-     "place": "Sihanoukville",
-     "startISO": "2026-12-17",
-     "endISO": "2026-12-21",
-     "ended": false,
-     "endedOn": "21 Dec",
-     "month": 8000,
-     "monthHow": "2,000 × 4 uses",
      "stripOk": false
     },
     {
@@ -1888,7 +1985,7 @@
      "offer": "Prize draw",
      "name": "TADAWIN2",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid033n6hxkLiLFctFtfvsfnsr9mpTR9TBG7QR6GEU2gTxMoLhhuzQa52boi7hEyuyKCdl",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid033ukDw7NSX3FmR8AZVLP6292UNEnLBcufMjA5EDHWHYWfHhMNJY4RY8WtnH7JsW4Yl",
      "tiers": [
       "all"
      ],
@@ -2098,7 +2195,7 @@
      "offer": "60% off",
      "name": "MOVE-NEWUSER",
      "isCode": true,
-     "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid05XtHg5YzSMqHY83MQJxPM7Yti9L1UAV43hkfeeKRs5aqAWjTf3rh9MLa8i17cpaol",
+     "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid05fXoeSaiczQpX8knU6bjMtNwoKMFc2aLLZk4byPtCnKGzTJ6CbWa5Q6Pxh7BWEvwl",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -2132,7 +2229,7 @@
      "offer": "10% off",
      "name": "Telegram sign-up",
      "isCode": false,
-     "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid05XtHg5YzSMqHY83MQJxPM7Yti9L1UAV43hkfeeKRs5aqAWjTf3rh9MLa8i17cpaol",
+     "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid05fXoeSaiczQpX8knU6bjMtNwoKMFc2aLLZk4byPtCnKGzTJ6CbWa5Q6Pxh7BWEvwl",
      "tiers": [
       "tuk-tuk",
       "car"
@@ -2326,7 +2423,7 @@
    ]
   }
  ],
- "today": "2026-12-18",
+ "today": "2026-12-22",
  "kinds": [
   {
    "key": "code",
@@ -2367,7 +2464,7 @@
  ],
  "historyFrom": "2026-09-05",
  "fare": {
-  "date": "18 Dec 2026",
+  "date": "22 Dec 2026",
   "operators": [
    "PassApp",
    "Grab",
@@ -3860,7 +3957,7 @@
         "service": "Eco-friendly",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 9800
+        "fare": 10300
        },
        {
         "op": "Grab",
@@ -3888,7 +3985,7 @@
         "service": "Eco-friendly",
         "route": "A1_A1.1",
         "km": 10.0,
-        "fare": 24400
+        "fare": 24000
        },
        {
         "op": "Grab",
@@ -3916,7 +4013,7 @@
         "service": "Premium 4-seat",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 17000
+        "fare": 17800
        },
        {
         "op": "Grab",
@@ -3944,7 +4041,7 @@
         "service": "Premium 4-seat",
         "route": "A1_A1.1",
         "km": 10.0,
-        "fare": 42800
+        "fare": 42100
        },
        {
         "op": "Grab",
@@ -3972,7 +4069,7 @@
         "service": "Premium Executive",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 69900
+        "fare": 72800
        },
        {
         "op": "Grab",
@@ -3994,13 +4091,6 @@
         "route": "ITI1_ITI2",
         "km": 6.3,
         "fare": 106100
-       },
-       {
-        "op": "Grab",
-        "service": "Premium Executive",
-        "route": "A1_A1.1",
-        "km": 10.0,
-        "fare": 164800
        },
        {
         "op": "Grab",
@@ -4028,7 +4118,7 @@
         "service": "SUV",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 12400
+        "fare": 13000
        },
        {
         "op": "Grab",
@@ -4056,7 +4146,7 @@
         "service": "SUV",
         "route": "A1_A1.1",
         "km": 10.0,
-        "fare": 30800
+        "fare": 30300
        },
        {
         "op": "Grab",
@@ -4084,7 +4174,7 @@
         "service": "SaveLuy Car",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 8300
+        "fare": 8700
        },
        {
         "op": "Grab",
@@ -4112,7 +4202,7 @@
         "service": "SaveLuy Car",
         "route": "A1_A1.1",
         "km": 10.0,
-        "fare": 20600
+        "fare": 20200
        },
        {
         "op": "Grab",
@@ -4140,7 +4230,7 @@
         "service": "Standard 4-seat",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 10300
+        "fare": 10800
        },
        {
         "op": "Grab",
@@ -4168,7 +4258,7 @@
         "service": "Standard 4-seat",
         "route": "A1_A1.1",
         "km": 10.0,
-        "fare": 25700
+        "fare": 25200
        },
        {
         "op": "Grab",
@@ -4196,7 +4286,7 @@
         "service": "Standard 6-seat",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 15000
+        "fare": 15700
        },
        {
         "op": "Grab",
@@ -4224,7 +4314,7 @@
         "service": "Standard 6-seat",
         "route": "A1_A1.1",
         "km": 10.0,
-        "fare": 37200
+        "fare": 36600
        },
        {
         "op": "Grab",
@@ -4252,7 +4342,7 @@
         "service": "Tuk Tuk",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 5800
+        "fare": 6000
        },
        {
         "op": "Grab",
@@ -4308,7 +4398,7 @@
         "service": "Tuk Tuk more space",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 6600
+        "fare": 6800
        },
        {
         "op": "Grab",
@@ -4364,7 +4454,7 @@
         "service": "Tuk Tuk pet",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 9800
+        "fare": 10000
        },
        {
         "op": "Grab",
@@ -5027,8 +5117,8 @@
          "n": 8,
          "kind": "3W",
          "min": 3000,
-         "base": 1771,
-         "perKm": 1334,
+         "base": 1827,
+         "perKm": 1329,
          "fee": 200
         },
         {
@@ -5037,8 +5127,8 @@
          "n": 8,
          "kind": "3W",
          "min": 3000,
-         "base": 1788,
-         "perKm": 1114,
+         "base": 1844,
+         "perKm": 1108,
          "fee": 200
         },
         {
@@ -5047,8 +5137,8 @@
          "n": 8,
          "kind": "3W",
          "min": 7000,
-         "base": 5788,
-         "perKm": 1114,
+         "base": 5844,
+         "perKm": 1108,
          "fee": 200
         },
         {
@@ -5057,8 +5147,8 @@
          "n": 8,
          "kind": "4W",
          "min": 4000,
-         "base": 1737,
-         "perKm": 1848,
+         "base": 2025,
+         "perKm": 1787,
          "fee": 200
         },
         {
@@ -5067,8 +5157,8 @@
          "n": 8,
          "kind": "4W",
          "min": 4800,
-         "base": 2078,
-         "perKm": 2191,
+         "base": 2394,
+         "perKm": 2128,
          "fee": 200
         },
         {
@@ -5077,8 +5167,8 @@
          "n": 8,
          "kind": "4W",
          "min": 5000,
-         "base": 2232,
-         "perKm": 2303,
+         "base": 2592,
+         "perKm": 2228,
          "fee": 200
         },
         {
@@ -5087,8 +5177,8 @@
          "n": 8,
          "kind": "4W",
          "min": 5300,
-         "base": 2704,
-         "perKm": 2761,
+         "base": 3092,
+         "perKm": 2682,
          "fee": 200
         },
         {
@@ -5097,8 +5187,8 @@
          "n": 8,
          "kind": "4W",
          "min": 7400,
-         "base": 3327,
-         "perKm": 3335,
+         "base": 3787,
+         "perKm": 3241,
          "fee": 200
         },
         {
@@ -5107,18 +5197,18 @@
          "n": 8,
          "kind": "4W",
          "min": 8000,
-         "base": 3564,
-         "perKm": 3863,
+         "base": 4095,
+         "perKm": 3754,
          "fee": 200
         },
         {
          "service": "Premium Executive",
          "full": "Premium Car Executive",
-         "n": 8,
+         "n": 7,
          "kind": "4W",
          "min": 34800,
-         "base": 20768,
-         "perKm": 14236,
+         "base": 24697,
+         "perKm": 13281,
          "fee": 200
         }
        ],
@@ -5402,7 +5492,7 @@
         "service": "Standard 6-seat",
         "route": "A2_srl1.3",
         "km": 4.0,
-        "fare": 23500
+        "fare": 23600
        },
        {
         "op": "Grab",
@@ -5550,8 +5640,8 @@
          "n": 4,
          "kind": "4W",
          "min": 5000,
-         "base": 5171,
-         "perKm": 4371,
+         "base": 5179,
+         "perKm": 4379,
          "fee": 200
         }
        ],
@@ -5727,7 +5817,7 @@
         "service": "Premium 4-seat",
         "route": "A3_shvl1.3",
         "km": 4.0,
-        "fare": 15400
+        "fare": 15300
        },
        {
         "op": "Grab",
@@ -5755,7 +5845,7 @@
         "service": "Standard 4-seat",
         "route": "A3_shvl1.3",
         "km": 4.0,
-        "fare": 9700
+        "fare": 9600
        },
        {
         "op": "Grab",
@@ -5790,7 +5880,7 @@
         "service": "Tuk Tuk",
         "route": "A3_A3.1",
         "km": 5.0,
-        "fare": 8400
+        "fare": 8200
        },
        {
         "op": "Grab",
@@ -5818,7 +5908,7 @@
         "service": "Tuk Tuk more space",
         "route": "A3_A3.1",
         "km": 5.0,
-        "fare": 9600
+        "fare": 9500
        },
        {
         "op": "Limi",
@@ -5939,8 +6029,8 @@
          "n": 4,
          "kind": "3W",
          "min": 3000,
-         "base": 1850,
-         "perKm": 1250,
+         "base": 1993,
+         "perKm": 1193,
          "fee": 200
         },
         {
@@ -5949,8 +6039,8 @@
          "n": 4,
          "kind": "3W",
          "min": 3500,
-         "base": 2214,
-         "perKm": 1414,
+         "base": 2286,
+         "perKm": 1386,
          "fee": 200
         },
         {
@@ -5959,8 +6049,8 @@
          "n": 4,
          "kind": "4W",
          "min": 4000,
-         "base": 2721,
-         "perKm": 1721,
+         "base": 2714,
+         "perKm": 1714,
          "fee": 200
         },
         {
@@ -5969,8 +6059,8 @@
          "n": 4,
          "kind": "4W",
          "min": 6600,
-         "base": 4371,
-         "perKm": 2771,
+         "base": 4364,
+         "perKm": 2764,
          "fee": 200
         }
        ],
@@ -6809,34 +6899,34 @@
     "PassApp": {
      "base": 2275,
      "perKm": 1077,
-     "src": "18 Dec"
+     "src": "22 Dec"
     },
     "Grab": {
-     "base": 2245,
-     "perKm": 1072,
-     "src": "18 Dec"
+     "base": 2280,
+     "perKm": 1070,
+     "src": "22 Dec"
     },
     "TADA": {
      "base": 2079,
      "perKm": 1106,
-     "src": "18 Dec"
+     "src": "22 Dec"
     }
    },
    "4W": {
     "PassApp": {
      "base": 3416,
      "perKm": 2121,
-     "src": "18 Dec"
+     "src": "22 Dec"
     },
     "Grab": {
-     "base": 3066,
-     "perKm": 2201,
-     "src": "18 Dec"
+     "base": 3299,
+     "perKm": 2146,
+     "src": "22 Dec"
     },
     "TADA": {
      "base": 3334,
      "perKm": 2167,
-     "src": "18 Dec"
+     "src": "22 Dec"
     }
    },
    "km": [
@@ -6862,17 +6952,20 @@
      "Borey Garnet": 3000,
      "Go Gym Cambodia": 2000,
      "Cafe Chiet": 3000,
+     "Chillyard": 4000,
      "Vachana Dental Clinic": 3000,
      "Sai & Su Hotel": 3000,
      "The Giving Tree International School": 3000,
      "Woodland International Primary Campus": 3000,
      "Rokha Spa": 3000,
      "Lazé cafe": 3000,
+     "Bro&Sis Eatery": 3000,
      "Grand Residence": 3000,
      "Khema International Hospital": 3000,
      "Anina Office and Serviced Apartment": 3000,
      "Block 21 by VNL": 3000,
      "Nimith Hotel & Restaurant": 3000,
+     "Haha Camping": 3000,
      "Monivong Clover Hotel": 3000,
      "Astro Club": 4000,
      "Norkor Thom Apartment": 3000,
@@ -6901,6 +6994,22 @@
     "where": "kind:partner",
     "uses": "2 uses",
     "ends": "31 Dec"
+   },
+   {
+    "op": "TADA",
+    "code": "FLYTADA",
+    "caps": null,
+    "tiers": [
+     "4W"
+    ],
+    "pct": null,
+    "cap": null,
+    "flat": 12000,
+    "days": null,
+    "newOnly": false,
+    "where": "names:Techo International Airport|Siem Reap-Angkor International Airport|Sihanouk International Airport",
+    "uses": "",
+    "ends": "10 Jan 2027"
    },
    {
     "op": "Grab",
@@ -6942,6 +7051,22 @@
     "where": null,
     "uses": "2 a week",
     "ends": "31 Dec 2099"
+   },
+   {
+    "op": "Grab",
+    "code": "GOGREEN",
+    "caps": null,
+    "tiers": [
+     "4W"
+    ],
+    "pct": 40.0,
+    "cap": 4000,
+    "flat": null,
+    "days": null,
+    "newOnly": false,
+    "where": null,
+    "uses": "4 uses",
+    "ends": "31 Dec"
    },
    {
     "op": "TADA",
@@ -7017,25 +7142,6 @@
     "where": "kind:emart24",
     "uses": "2 uses",
     "ends": "31 Oct 2028"
-   },
-   {
-    "op": "TADA",
-    "code": "MIDDEC",
-    "caps": null,
-    "tiers": [
-     "3W",
-     "4W"
-    ],
-    "pct": 50.0,
-    "cap": 1500,
-    "flat": null,
-    "days": [
-     5
-    ],
-    "newOnly": false,
-    "where": null,
-    "uses": "2 uses",
-    "ends": "18 Dec"
    },
    {
     "op": "Grab",
@@ -7829,6 +7935,80 @@
     ]
    },
    {
+    "name": "Techo International Airport",
+    "ll": [
+     11.356261,
+     104.931733
+    ],
+    "kind": "event",
+    "province": false,
+    "active": true,
+    "op": "TADA",
+    "lines": [
+     {
+      "op": "TADA",
+      "active": true,
+      "text": "TADA FLYTADA · 12,000 off · to 10 Jan 2027"
+     },
+     {
+      "op": "Grab",
+      "active": false,
+      "text": "Grab WELCOMEKH · 50% off, max 20,000 · ended 20 Nov"
+     },
+     {
+      "op": "TADA",
+      "active": false,
+      "text": "TADA New-rider airport rides · 70% off, max 10,000 · ended 16 Dec"
+     }
+    ]
+   },
+   {
+    "name": "Siem Reap-Angkor International Airport",
+    "ll": [
+     13.367825,
+     104.215507
+    ],
+    "kind": "event",
+    "province": true,
+    "active": true,
+    "op": "TADA",
+    "lines": [
+     {
+      "op": "TADA",
+      "active": true,
+      "text": "TADA FLYTADA · 12,000 off · to 10 Jan 2027"
+     },
+     {
+      "op": "Grab",
+      "active": false,
+      "text": "Grab WELCOMEKH · 50% off, max 20,000 · ended 20 Nov"
+     },
+     {
+      "op": "TADA",
+      "active": false,
+      "text": "TADA New-rider airport rides · 70% off, max 10,000 · ended 16 Dec"
+     }
+    ]
+   },
+   {
+    "name": "Sihanouk International Airport",
+    "ll": [
+     10.5797,
+     103.6368
+    ],
+    "kind": "event",
+    "province": true,
+    "active": true,
+    "op": "TADA",
+    "lines": [
+     {
+      "op": "TADA",
+      "active": true,
+      "text": "TADA FLYTADA · 12,000 off · to 10 Jan 2027"
+     }
+    ]
+   },
+   {
     "name": "Koh Pich (Night Runners HQ)",
     "ll": [
      11.5452,
@@ -7907,52 +8087,6 @@
       "op": "Grab",
       "active": false,
       "text": "Grab CJCC2026 · 4,000 off · ended 18 Nov"
-     }
-    ]
-   },
-   {
-    "name": "Techo International Airport",
-    "ll": [
-     11.356261,
-     104.931733
-    ],
-    "kind": "event",
-    "province": false,
-    "active": false,
-    "op": "Grab",
-    "lines": [
-     {
-      "op": "Grab",
-      "active": false,
-      "text": "Grab WELCOMEKH · 50% off, max 20,000 · ended 20 Nov"
-     },
-     {
-      "op": "TADA",
-      "active": false,
-      "text": "TADA New-rider airport rides · 70% off, max 10,000 · ended 16 Dec"
-     }
-    ]
-   },
-   {
-    "name": "Siem Reap-Angkor International Airport",
-    "ll": [
-     13.367825,
-     104.215507
-    ],
-    "kind": "event",
-    "province": true,
-    "active": false,
-    "op": "Grab",
-    "lines": [
-     {
-      "op": "Grab",
-      "active": false,
-      "text": "Grab WELCOMEKH · 50% off, max 20,000 · ended 20 Nov"
-     },
-     {
-      "op": "TADA",
-      "active": false,
-      "text": "TADA New-rider airport rides · 70% off, max 10,000 · ended 16 Dec"
      }
     ]
    },
@@ -8316,8 +8450,13 @@
      },
      {
       "op": "TADA",
-      "active": true,
-      "text": "TADA SEAFEST · 70% off, max 2,000 · to 21 Dec"
+      "active": false,
+      "text": "TADA SEAFEST · 70% off, max 2,000 · ended 21 Dec"
+     },
+     {
+      "op": "PassApp",
+      "active": false,
+      "text": "PassApp GO2SEA · 80% off, max 2,500 · ended 20 Dec"
      }
     ]
    },
@@ -8380,11 +8519,14 @@
    }
   ],
   "unmapped": [
+   "Bro&Sis Eatery",
    "Cafe Chiet",
    "Cafe Klaing",
+   "Chillyard",
    "Coco Coffee",
    "Coco Park Cafe",
    "Damnak Brasit",
+   "Haha Camping",
    "Lazé cafe"
   ],
   "unplaced": [
@@ -8397,7 +8539,7 @@
   ]
  },
  "bike": {
-  "date": "18 Dec 2026",
+  "date": "22 Dec 2026",
   "zones": {
    "cols": [
     "Phnom Penh",
@@ -8421,10 +8563,10 @@
      "cells": [
       "yes",
       "no",
-      "no",
+      "some",
       "no"
      ],
-     "note": "Siem Reap launch announced on Facebook 20 Nov, but the app shows no bike there (14 Dec)",
+     "note": "Siem Reap: offered in some areas only (seen in the app 17 Dec). Launch announced on Facebook 20 Nov",
      "link": "https://www.facebook.com/GrabKH/posts/pfbid02QbBw8QyQtHfNKqBejTbog4XoehpeGmvCnrf8xkSgyGCb5Fppq4C5SyydTgadfaQjl"
     },
     {
@@ -8464,10 +8606,10 @@
       "service": "Bike Fast",
       "fee": 0,
       "time": "09:00",
-      "min": 2200,
-      "base": 1763,
-      "perKm": 686,
-      "r2": 0.984,
+      "min": 2000,
+      "base": 869,
+      "perKm": 841,
+      "r2": 0.995,
       "n": 8
      }
     ],
@@ -8486,37 +8628,37 @@
       "time": "09:00",
       "km": 0.5,
       "GrabBike": 2200,
-      "Bike Fast": 2200
+      "Bike Fast": 2000
      },
      {
       "time": "09:00",
       "km": 2.0,
       "GrabBike": 2900,
-      "Bike Fast": 2900
+      "Bike Fast": 2600
      },
      {
       "time": "09:00",
       "km": 3.0,
       "GrabBike": 3600,
-      "Bike Fast": 3800
+      "Bike Fast": 3400
      },
      {
       "time": "09:00",
       "km": 3.5,
       "GrabBike": 4100,
-      "Bike Fast": 4000
+      "Bike Fast": 3600
      },
      {
       "time": "09:00",
       "km": 4.0,
       "GrabBike": 4400,
-      "Bike Fast": 4800
+      "Bike Fast": 4400
      },
      {
       "time": "09:00",
       "km": 4.4,
       "GrabBike": 5000,
-      "Bike Fast": 4800
+      "Bike Fast": 4400
      },
      {
       "time": "09:00",
@@ -8528,7 +8670,7 @@
       "time": "09:00",
       "km": 10.0,
       "GrabBike": 9000,
-      "Bike Fast": 8400
+      "Bike Fast": 9200
      }
     ],
     "fitTime": "09:00"
@@ -8545,9 +8687,9 @@
       "fee": 0,
       "time": "09:00",
       "min": null,
-      "base": -385,
-      "perKm": 816,
-      "r2": 0.928,
+      "base": 393,
+      "perKm": 824,
+      "r2": 0.996,
       "n": 5
      }
     ],
@@ -8561,12 +8703,12 @@
      {
       "time": "09:00",
       "km": 15.7,
-      "Bike Fast": 12200
+      "Bike Fast": 13400
      },
      {
       "time": "09:00",
       "km": 18.7,
-      "Bike Fast": 14300
+      "Bike Fast": 15700
      },
      {
       "time": "09:00",
@@ -8581,7 +8723,7 @@
      {
       "time": "09:00",
       "km": 27.3,
-      "Bike Fast": 20600
+      "Bike Fast": 22700
      }
     ],
     "fitTime": "09:00"
@@ -8593,34 +8735,34 @@
      "PassApp": {
       "base": 2275,
       "perKm": 1077,
-      "src": "18 Dec"
+      "src": "22 Dec"
      },
      "Grab": {
-      "base": 2245,
-      "perKm": 1072,
-      "src": "18 Dec"
+      "base": 2280,
+      "perKm": 1070,
+      "src": "22 Dec"
      },
      "TADA": {
       "base": 2079,
       "perKm": 1106,
-      "src": "18 Dec"
+      "src": "22 Dec"
      }
     },
     "4W": {
      "PassApp": {
       "base": 3416,
       "perKm": 2121,
-      "src": "18 Dec"
+      "src": "22 Dec"
      },
      "Grab": {
-      "base": 3066,
-      "perKm": 2201,
-      "src": "18 Dec"
+      "base": 3299,
+      "perKm": 2146,
+      "src": "22 Dec"
      },
      "TADA": {
       "base": 3334,
       "perKm": 2167,
-      "src": "18 Dec"
+      "src": "22 Dec"
      }
     },
     "km": [

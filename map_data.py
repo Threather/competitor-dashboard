@@ -192,7 +192,21 @@ def _long(bikes=False):
         f = pd.to_numeric(r["total_before_discount"], errors="coerce")
         if op and loc and keep(r["Service"]) and f and f > 0:
             out.append((op, r["Service"], loc, r["route_id2"], float(kms[r["route_id2"]]), int(f), day))
-    return pd.DataFrame(out, columns=["op", "service", "loc", "route", "km", "fare", "date"]), pd.to_datetime(day)
+    df = pd.DataFrame(out, columns=["op", "service", "loc", "route", "km", "fare", "date"])
+    return _drop_typos(df), pd.to_datetime(day)
+
+
+def _drop_typos(df):
+    """Leave out a quote under half the price of a shorter trip in the same vehicle and place: a typing
+    slip (22 Dec: Premium Executive 10 km = 16,200 while 6.3 km = 106,100). Printed so it gets fixed in V4."""
+    bad = []
+    for _, g in df.groupby(["op", "service", "loc"]):
+        for r in g.itertuples():
+            shorter = g[g["km"] < r.km]["fare"]
+            if len(shorter) and r.fare < shorter.max() * 0.5 and r.fare < shorter.median():
+                bad.append(r.Index)
+                print(f"WARNING fare left out, check V4: {r.op} {r.service} {r.loc} {r.km} km = {r.fare:,}")
+    return df.drop(index=bad)
 
 
 def fare_rates():
@@ -294,6 +308,7 @@ VENUES = {
     "Koh Pich (Night Runners HQ)": [11.5452, 104.9402],   # island centre; exact HQ not published
     "Techo International Airport": [11.356261, 104.931733],
     "Siem Reap-Angkor International Airport": [13.367825, 104.215507],
+    "Sihanouk International Airport": [10.5797, 103.6368],
     "Royal Gardens, Siem Reap": [13.363172, 103.859114],
     "UMALL, Sihanoukville": [10.612022, 103.515688],
     "Independence Beach, Sihanoukville": [10.61478, 103.497625],
@@ -307,6 +322,7 @@ EVENT_PLACES = {
     "Koh Pich City Hall": ["Koh Pich City Hall"],
     "CJCC, Phnom Penh": ["CJCC"],
     "Airports": ["Techo International Airport", "Siem Reap-Angkor International Airport"],
+    "3 airports": ["Techo International Airport", "Siem Reap-Angkor International Airport", "Sihanouk International Airport"],
     "Royal Palace park, Siem Reap": ["Royal Gardens, Siem Reap"],
     "UMALL, Sihanoukville": ["UMALL, Sihanoukville"],
     "Starbucks, Sihanoukville": ["Independence Beach, Sihanoukville"],
@@ -421,8 +437,8 @@ ZONES_2W = {
     "cols": ["Phnom Penh", "Airport", "Siem Reap", "Other provinces"],
     "rows": [
         {"op": "PassApp", "cells": ["no", "no", "no", "no"], "note": "No bike service"},
-        {"op": "Grab", "cells": ["yes", "no", "no", "no"],
-         "note": "Siem Reap launch announced on Facebook 20 Nov, but the app shows no bike there (14 Dec)",
+        {"op": "Grab", "cells": ["yes", "no", "some", "no"],
+         "note": "Siem Reap: offered in some areas only (seen in the app 17 Dec). Launch announced on Facebook 20 Nov",
          "link": "https://www.facebook.com/GrabKH/posts/pfbid02QbBw8QyQtHfNKqBejTbog4XoehpeGmvCnrf8xkSgyGCb5Fppq4C5SyydTgadfaQjl"},
         {"op": "TADA", "cells": ["yes", "yes", "nc", "no"],
          "note": "Siem Reap not collected: the TADA app gives no quote there. TADA Bike launch there posted 2 Nov",

@@ -181,8 +181,8 @@ function Method({ b, date, fee: feeAll, all }: { b: FareBlock; date: string; fee
 // Price by distance, one line per operator. Real quotes as dots, joined in km order.
 // Each operator's main tier: tuk-tuk, or its standard 4-seat car.
 const MAIN = {
-  "3W": { PassApp: "Rickshaw", Grab: "Tuk Tuk", TADA: "Tuk Tuk", WOWNOW: "Tuktuk", Limi: "Tuktuk" },
-  "4W": { PassApp: "Standard", Grab: "Standard 4-seat", TADA: "Car", WOWNOW: "", Limi: "Standard" },
+  "3W": { PassApp: "Rickshaw", Grab: "Tuk Tuk", TADA: "TukTuk", WOWNOW: "Tuktuk", Limi: "Tuktuk" },
+  "4W": { PassApp: "Standard", Grab: "Standard 4-seat", TADA: "TADA Fast", WOWNOW: "", Limi: "Standard" },
 } as Record<"3W" | "4W", Record<string, string>>
 
 function FareChart({ b, cols, ops }: {
