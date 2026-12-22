@@ -1,6 +1,6 @@
 {
- "build": "20261222133524",
- "updated": "22 Dec 2026, 1:35 pm",
+ "build": "20261222142947",
+ "updated": "22 Dec 2026, 2:29 pm",
  "latestPost": "22 Dec",
  "running": 26,
  "strip": {
@@ -6912,6 +6912,2334 @@
       }
      }
     ]
+   }
+  ]
+ },
+ "sticker": {
+  "to": "22 Dec 2026",
+  "ops": [
+   "PassApp",
+   "Grab",
+   "TADA",
+   "No sticker"
+  ],
+  "months": [
+   {
+    "key": "2025-11",
+    "label": "Nov",
+    "name": "November",
+    "year": 2025,
+    "period": "from 18 November 2025",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 211,
+      "counts": {
+       "PassApp": 94,
+       "Grab": 32,
+       "TADA": 3,
+       "No sticker": 80,
+       "Other": 2
+      },
+      "share": {
+       "PassApp": 44.5,
+       "Grab": 15.2,
+       "TADA": 1.4,
+       "No sticker": 37.9,
+       "Other": 0.9
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 128,
+      "counts": {
+       "PassApp": 67,
+       "Grab": 2,
+       "TADA": 0,
+       "No sticker": 59,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 52.3,
+       "Grab": 1.6,
+       "TADA": 0.0,
+       "No sticker": 46.1,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 307,
+      "counts": {
+       "PassApp": 198,
+       "Grab": 3,
+       "TADA": 0,
+       "No sticker": 106,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 64.5,
+       "Grab": 1.0,
+       "TADA": 0.0,
+       "No sticker": 34.5,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 175,
+      "counts": {
+       "PassApp": 119,
+       "Grab": 9,
+       "TADA": 0,
+       "No sticker": 47,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 68.0,
+       "Grab": 5.1,
+       "TADA": 0.0,
+       "No sticker": 26.9,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 122,
+      "counts": {
+       "PassApp": 29,
+       "Grab": 1,
+       "TADA": 0,
+       "No sticker": 90,
+       "Other": 2
+      },
+      "share": {
+       "PassApp": 23.8,
+       "Grab": 0.8,
+       "TADA": 0.0,
+       "No sticker": 73.8,
+       "Other": 1.6
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 113,
+      "counts": {
+       "PassApp": 66,
+       "Grab": 0,
+       "TADA": 1,
+       "No sticker": 46,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 58.4,
+       "Grab": 0.0,
+       "TADA": 0.9,
+       "No sticker": 40.7,
+       "Other": 0.0
+      }
+     }
+    ],
+    "missing": [
+     "Battambang"
+    ],
+    "n": 339,
+    "counts": {
+     "PassApp": 161,
+     "Grab": 34,
+     "TADA": 3,
+     "No sticker": 139,
+     "Other": 2
+    },
+    "share": {
+     "PassApp": 47.5,
+     "Grab": 10.0,
+     "TADA": 0.9,
+     "No sticker": 41.0,
+     "Other": 0.6
+    }
+   },
+   {
+    "key": "2025-12",
+    "label": "Dec",
+    "name": "December",
+    "year": 2025,
+    "period": "December 2025",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 1354,
+      "counts": {
+       "PassApp": 604,
+       "Grab": 212,
+       "TADA": 21,
+       "No sticker": 510,
+       "Other": 7
+      },
+      "share": {
+       "PassApp": 44.6,
+       "Grab": 15.7,
+       "TADA": 1.6,
+       "No sticker": 37.7,
+       "Other": 0.5
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 1225,
+      "counts": {
+       "PassApp": 606,
+       "Grab": 83,
+       "TADA": 29,
+       "No sticker": 507,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 49.5,
+       "Grab": 6.8,
+       "TADA": 2.4,
+       "No sticker": 41.4,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 347,
+      "counts": {
+       "PassApp": 241,
+       "Grab": 5,
+       "TADA": 1,
+       "No sticker": 100,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 69.5,
+       "Grab": 1.4,
+       "TADA": 0.3,
+       "No sticker": 28.8,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 38,
+      "counts": {
+       "PassApp": 18,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 20,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 47.4,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 52.6,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 93,
+      "counts": {
+       "PassApp": 48,
+       "Grab": 1,
+       "TADA": 0,
+       "No sticker": 44,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 51.6,
+       "Grab": 1.1,
+       "TADA": 0.0,
+       "No sticker": 47.3,
+       "Other": 0.0
+      }
+     }
+    ],
+    "missing": [
+     "Poipet",
+     "Battambang"
+    ],
+    "n": 2579,
+    "counts": {
+     "PassApp": 1210,
+     "Grab": 295,
+     "TADA": 50,
+     "No sticker": 1017,
+     "Other": 7
+    },
+    "share": {
+     "PassApp": 46.9,
+     "Grab": 11.4,
+     "TADA": 1.9,
+     "No sticker": 39.4,
+     "Other": 0.3
+    }
+   },
+   {
+    "key": "2026-01",
+    "label": "Jan",
+    "name": "January",
+    "year": 2026,
+    "period": "January 2026",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 1013,
+      "counts": {
+       "PassApp": 477,
+       "Grab": 177,
+       "TADA": 10,
+       "No sticker": 342,
+       "Other": 7
+      },
+      "share": {
+       "PassApp": 47.1,
+       "Grab": 17.5,
+       "TADA": 1.0,
+       "No sticker": 33.8,
+       "Other": 0.7
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 946,
+      "counts": {
+       "PassApp": 521,
+       "Grab": 82,
+       "TADA": 17,
+       "No sticker": 312,
+       "Other": 14
+      },
+      "share": {
+       "PassApp": 55.1,
+       "Grab": 8.7,
+       "TADA": 1.8,
+       "No sticker": 33.0,
+       "Other": 1.5
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 271,
+      "counts": {
+       "PassApp": 175,
+       "Grab": 2,
+       "TADA": 0,
+       "No sticker": 94,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 64.6,
+       "Grab": 0.7,
+       "TADA": 0.0,
+       "No sticker": 34.7,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 139,
+      "counts": {
+       "PassApp": 96,
+       "Grab": 2,
+       "TADA": 0,
+       "No sticker": 39,
+       "Other": 2
+      },
+      "share": {
+       "PassApp": 69.1,
+       "Grab": 1.4,
+       "TADA": 0.0,
+       "No sticker": 28.1,
+       "Other": 1.4
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 170,
+      "counts": {
+       "PassApp": 96,
+       "Grab": 0,
+       "TADA": 1,
+       "No sticker": 73,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 56.5,
+       "Grab": 0.0,
+       "TADA": 0.6,
+       "No sticker": 42.9,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 108,
+      "counts": {
+       "PassApp": 59,
+       "Grab": 1,
+       "TADA": 1,
+       "No sticker": 47,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 54.6,
+       "Grab": 0.9,
+       "TADA": 0.9,
+       "No sticker": 43.5,
+       "Other": 0.0
+      }
+     }
+    ],
+    "missing": [
+     "Battambang"
+    ],
+    "n": 1959,
+    "counts": {
+     "PassApp": 998,
+     "Grab": 259,
+     "TADA": 27,
+     "No sticker": 654,
+     "Other": 21
+    },
+    "share": {
+     "PassApp": 50.9,
+     "Grab": 13.2,
+     "TADA": 1.4,
+     "No sticker": 33.4,
+     "Other": 1.1
+    }
+   },
+   {
+    "key": "2026-02",
+    "label": "Feb",
+    "name": "February",
+    "year": 2026,
+    "period": "February 2026",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 1055,
+      "counts": {
+       "PassApp": 468,
+       "Grab": 169,
+       "TADA": 10,
+       "No sticker": 398,
+       "Other": 10
+      },
+      "share": {
+       "PassApp": 44.4,
+       "Grab": 16.0,
+       "TADA": 0.9,
+       "No sticker": 37.7,
+       "Other": 0.9
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 1030,
+      "counts": {
+       "PassApp": 536,
+       "Grab": 76,
+       "TADA": 21,
+       "No sticker": 393,
+       "Other": 4
+      },
+      "share": {
+       "PassApp": 52.0,
+       "Grab": 7.4,
+       "TADA": 2.0,
+       "No sticker": 38.2,
+       "Other": 0.4
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 268,
+      "counts": {
+       "PassApp": 157,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 111,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 58.6,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 41.4,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 153,
+      "counts": {
+       "PassApp": 96,
+       "Grab": 4,
+       "TADA": 0,
+       "No sticker": 53,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 62.7,
+       "Grab": 2.6,
+       "TADA": 0.0,
+       "No sticker": 34.6,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 200,
+      "counts": {
+       "PassApp": 96,
+       "Grab": 1,
+       "TADA": 0,
+       "No sticker": 103,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 48.0,
+       "Grab": 0.5,
+       "TADA": 0.0,
+       "No sticker": 51.5,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 121,
+      "counts": {
+       "PassApp": 37,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 84,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 30.6,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 69.4,
+       "Other": 0.0
+      }
+     }
+    ],
+    "missing": [
+     "Battambang"
+    ],
+    "n": 2085,
+    "counts": {
+     "PassApp": 1004,
+     "Grab": 245,
+     "TADA": 31,
+     "No sticker": 791,
+     "Other": 14
+    },
+    "share": {
+     "PassApp": 48.2,
+     "Grab": 11.8,
+     "TADA": 1.5,
+     "No sticker": 37.9,
+     "Other": 0.7
+    }
+   },
+   {
+    "key": "2026-03",
+    "label": "Mar",
+    "name": "March",
+    "year": 2026,
+    "period": "March 2026",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 1106,
+      "counts": {
+       "PassApp": 461,
+       "Grab": 149,
+       "TADA": 8,
+       "No sticker": 483,
+       "Other": 5
+      },
+      "share": {
+       "PassApp": 41.7,
+       "Grab": 13.5,
+       "TADA": 0.7,
+       "No sticker": 43.7,
+       "Other": 0.5
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 945,
+      "counts": {
+       "PassApp": 475,
+       "Grab": 65,
+       "TADA": 11,
+       "No sticker": 390,
+       "Other": 4
+      },
+      "share": {
+       "PassApp": 50.3,
+       "Grab": 6.9,
+       "TADA": 1.2,
+       "No sticker": 41.3,
+       "Other": 0.4
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 293,
+      "counts": {
+       "PassApp": 142,
+       "Grab": 4,
+       "TADA": 0,
+       "No sticker": 147,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 48.5,
+       "Grab": 1.4,
+       "TADA": 0.0,
+       "No sticker": 50.2,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 176,
+      "counts": {
+       "PassApp": 124,
+       "Grab": 7,
+       "TADA": 0,
+       "No sticker": 45,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 70.5,
+       "Grab": 4.0,
+       "TADA": 0.0,
+       "No sticker": 25.6,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 186,
+      "counts": {
+       "PassApp": 84,
+       "Grab": 1,
+       "TADA": 0,
+       "No sticker": 101,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 45.2,
+       "Grab": 0.5,
+       "TADA": 0.0,
+       "No sticker": 54.3,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 106,
+      "counts": {
+       "PassApp": 46,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 60,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 43.4,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 56.6,
+       "Other": 0.0
+      }
+     }
+    ],
+    "missing": [
+     "Battambang"
+    ],
+    "n": 2051,
+    "counts": {
+     "PassApp": 936,
+     "Grab": 214,
+     "TADA": 19,
+     "No sticker": 873,
+     "Other": 9
+    },
+    "share": {
+     "PassApp": 45.6,
+     "Grab": 10.4,
+     "TADA": 0.9,
+     "No sticker": 42.6,
+     "Other": 0.4
+    }
+   },
+   {
+    "key": "2026-04",
+    "label": "Apr",
+    "name": "April",
+    "year": 2026,
+    "period": "April 2026",
+    "partial": false,
+    "places": [],
+    "missing": [],
+    "n": 0,
+    "counts": null,
+    "share": null
+   },
+   {
+    "key": "2026-05",
+    "label": "May",
+    "name": "May",
+    "year": 2026,
+    "period": "May 2026",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 1814,
+      "counts": {
+       "PassApp": 1019,
+       "Grab": 319,
+       "TADA": 51,
+       "No sticker": 408,
+       "Other": 17
+      },
+      "share": {
+       "PassApp": 56.2,
+       "Grab": 17.6,
+       "TADA": 2.8,
+       "No sticker": 22.5,
+       "Other": 0.9
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 1234,
+      "counts": {
+       "PassApp": 700,
+       "Grab": 139,
+       "TADA": 36,
+       "No sticker": 353,
+       "Other": 6
+      },
+      "share": {
+       "PassApp": 56.7,
+       "Grab": 11.3,
+       "TADA": 2.9,
+       "No sticker": 28.6,
+       "Other": 0.5
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 251,
+      "counts": {
+       "PassApp": 180,
+       "Grab": 6,
+       "TADA": 0,
+       "No sticker": 64,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 71.7,
+       "Grab": 2.4,
+       "TADA": 0.0,
+       "No sticker": 25.5,
+       "Other": 0.4
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 113,
+      "counts": {
+       "PassApp": 102,
+       "Grab": 3,
+       "TADA": 0,
+       "No sticker": 8,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 90.3,
+       "Grab": 2.7,
+       "TADA": 0.0,
+       "No sticker": 7.1,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 137,
+      "counts": {
+       "PassApp": 77,
+       "Grab": 3,
+       "TADA": 0,
+       "No sticker": 57,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 56.2,
+       "Grab": 2.2,
+       "TADA": 0.0,
+       "No sticker": 41.6,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 72,
+      "counts": {
+       "PassApp": 44,
+       "Grab": 0,
+       "TADA": 1,
+       "No sticker": 27,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 61.1,
+       "Grab": 0.0,
+       "TADA": 1.4,
+       "No sticker": 37.5,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Market",
+      "city": "Battambang",
+      "ll": [
+       13.103581,
+       103.197802
+      ],
+      "n": 104,
+      "counts": {
+       "PassApp": 64,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 39,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 61.5,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 37.5,
+       "Other": 1.0
+      }
+     }
+    ],
+    "missing": [],
+    "n": 3048,
+    "counts": {
+     "PassApp": 1719,
+     "Grab": 458,
+     "TADA": 87,
+     "No sticker": 761,
+     "Other": 23
+    },
+    "share": {
+     "PassApp": 56.4,
+     "Grab": 15.0,
+     "TADA": 2.9,
+     "No sticker": 25.0,
+     "Other": 0.8
+    }
+   },
+   {
+    "key": "2026-06",
+    "label": "Jun",
+    "name": "June",
+    "year": 2026,
+    "period": "June 2026",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 1389,
+      "counts": {
+       "PassApp": 698,
+       "Grab": 283,
+       "TADA": 67,
+       "No sticker": 334,
+       "Other": 7
+      },
+      "share": {
+       "PassApp": 50.3,
+       "Grab": 20.4,
+       "TADA": 4.8,
+       "No sticker": 24.0,
+       "Other": 0.5
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 900,
+      "counts": {
+       "PassApp": 442,
+       "Grab": 111,
+       "TADA": 32,
+       "No sticker": 309,
+       "Other": 6
+      },
+      "share": {
+       "PassApp": 49.1,
+       "Grab": 12.3,
+       "TADA": 3.6,
+       "No sticker": 34.3,
+       "Other": 0.7
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 223,
+      "counts": {
+       "PassApp": 153,
+       "Grab": 6,
+       "TADA": 0,
+       "No sticker": 63,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 68.6,
+       "Grab": 2.7,
+       "TADA": 0.0,
+       "No sticker": 28.3,
+       "Other": 0.4
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 95,
+      "counts": {
+       "PassApp": 77,
+       "Grab": 2,
+       "TADA": 0,
+       "No sticker": 16,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 81.1,
+       "Grab": 2.1,
+       "TADA": 0.0,
+       "No sticker": 16.8,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 107,
+      "counts": {
+       "PassApp": 71,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 36,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 66.4,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 33.6,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 74,
+      "counts": {
+       "PassApp": 32,
+       "Grab": 1,
+       "TADA": 0,
+       "No sticker": 41,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 43.2,
+       "Grab": 1.4,
+       "TADA": 0.0,
+       "No sticker": 55.4,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Market",
+      "city": "Battambang",
+      "ll": [
+       13.103581,
+       103.197802
+      ],
+      "n": 96,
+      "counts": {
+       "PassApp": 49,
+       "Grab": 1,
+       "TADA": 0,
+       "No sticker": 45,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 51.0,
+       "Grab": 1.0,
+       "TADA": 0.0,
+       "No sticker": 46.9,
+       "Other": 1.0
+      }
+     }
+    ],
+    "missing": [],
+    "n": 2289,
+    "counts": {
+     "PassApp": 1140,
+     "Grab": 394,
+     "TADA": 99,
+     "No sticker": 643,
+     "Other": 13
+    },
+    "share": {
+     "PassApp": 49.8,
+     "Grab": 17.2,
+     "TADA": 4.3,
+     "No sticker": 28.1,
+     "Other": 0.6
+    }
+   },
+   {
+    "key": "2026-07",
+    "label": "Jul",
+    "name": "July",
+    "year": 2026,
+    "period": "July 2026",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 1461,
+      "counts": {
+       "PassApp": 720,
+       "Grab": 376,
+       "TADA": 69,
+       "No sticker": 271,
+       "Other": 25
+      },
+      "share": {
+       "PassApp": 49.3,
+       "Grab": 25.7,
+       "TADA": 4.7,
+       "No sticker": 18.5,
+       "Other": 1.7
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 1056,
+      "counts": {
+       "PassApp": 525,
+       "Grab": 111,
+       "TADA": 35,
+       "No sticker": 385,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 49.7,
+       "Grab": 10.5,
+       "TADA": 3.3,
+       "No sticker": 36.5,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 193,
+      "counts": {
+       "PassApp": 137,
+       "Grab": 5,
+       "TADA": 0,
+       "No sticker": 49,
+       "Other": 2
+      },
+      "share": {
+       "PassApp": 71.0,
+       "Grab": 2.6,
+       "TADA": 0.0,
+       "No sticker": 25.4,
+       "Other": 1.0
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 102,
+      "counts": {
+       "PassApp": 77,
+       "Grab": 5,
+       "TADA": 2,
+       "No sticker": 18,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 75.5,
+       "Grab": 4.9,
+       "TADA": 2.0,
+       "No sticker": 17.6,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 86,
+      "counts": {
+       "PassApp": 52,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 34,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 60.5,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 39.5,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 95,
+      "counts": {
+       "PassApp": 32,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 63,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 33.7,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 66.3,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Market",
+      "city": "Battambang",
+      "ll": [
+       13.103581,
+       103.197802
+      ],
+      "n": 93,
+      "counts": {
+       "PassApp": 53,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 37,
+       "Other": 3
+      },
+      "share": {
+       "PassApp": 57.0,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 39.8,
+       "Other": 3.2
+      }
+     }
+    ],
+    "missing": [],
+    "n": 2517,
+    "counts": {
+     "PassApp": 1245,
+     "Grab": 487,
+     "TADA": 104,
+     "No sticker": 656,
+     "Other": 25
+    },
+    "share": {
+     "PassApp": 49.5,
+     "Grab": 19.3,
+     "TADA": 4.1,
+     "No sticker": 26.1,
+     "Other": 1.0
+    }
+   },
+   {
+    "key": "2026-08",
+    "label": "Aug",
+    "name": "August",
+    "year": 2026,
+    "period": "August 2026",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 826,
+      "counts": {
+       "PassApp": 419,
+       "Grab": 188,
+       "TADA": 62,
+       "No sticker": 150,
+       "Other": 7
+      },
+      "share": {
+       "PassApp": 50.7,
+       "Grab": 22.8,
+       "TADA": 7.5,
+       "No sticker": 18.2,
+       "Other": 0.8
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 660,
+      "counts": {
+       "PassApp": 319,
+       "Grab": 68,
+       "TADA": 21,
+       "No sticker": 251,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 48.3,
+       "Grab": 10.3,
+       "TADA": 3.2,
+       "No sticker": 38.0,
+       "Other": 0.2
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 167,
+      "counts": {
+       "PassApp": 129,
+       "Grab": 2,
+       "TADA": 0,
+       "No sticker": 35,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 77.2,
+       "Grab": 1.2,
+       "TADA": 0.0,
+       "No sticker": 21.0,
+       "Other": 0.6
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 87,
+      "counts": {
+       "PassApp": 68,
+       "Grab": 5,
+       "TADA": 0,
+       "No sticker": 14,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 78.2,
+       "Grab": 5.7,
+       "TADA": 0.0,
+       "No sticker": 16.1,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 117,
+      "counts": {
+       "PassApp": 67,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 50,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 57.3,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 42.7,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 89,
+      "counts": {
+       "PassApp": 56,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 33,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 62.9,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 37.1,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Market",
+      "city": "Battambang",
+      "ll": [
+       13.103581,
+       103.197802
+      ],
+      "n": 88,
+      "counts": {
+       "PassApp": 47,
+       "Grab": 2,
+       "TADA": 0,
+       "No sticker": 37,
+       "Other": 2
+      },
+      "share": {
+       "PassApp": 53.4,
+       "Grab": 2.3,
+       "TADA": 0.0,
+       "No sticker": 42.0,
+       "Other": 2.3
+      }
+     }
+    ],
+    "missing": [],
+    "n": 1486,
+    "counts": {
+     "PassApp": 738,
+     "Grab": 256,
+     "TADA": 83,
+     "No sticker": 401,
+     "Other": 8
+    },
+    "share": {
+     "PassApp": 49.7,
+     "Grab": 17.2,
+     "TADA": 5.6,
+     "No sticker": 27.0,
+     "Other": 0.5
+    }
+   },
+   {
+    "key": "2026-09",
+    "label": "Sep",
+    "name": "September",
+    "year": 2026,
+    "period": "September 2026",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 742,
+      "counts": {
+       "PassApp": 352,
+       "Grab": 190,
+       "TADA": 38,
+       "No sticker": 150,
+       "Other": 12
+      },
+      "share": {
+       "PassApp": 47.4,
+       "Grab": 25.6,
+       "TADA": 5.1,
+       "No sticker": 20.2,
+       "Other": 1.6
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 627,
+      "counts": {
+       "PassApp": 310,
+       "Grab": 57,
+       "TADA": 25,
+       "No sticker": 233,
+       "Other": 2
+      },
+      "share": {
+       "PassApp": 49.4,
+       "Grab": 9.1,
+       "TADA": 4.0,
+       "No sticker": 37.2,
+       "Other": 0.3
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 260,
+      "counts": {
+       "PassApp": 186,
+       "Grab": 7,
+       "TADA": 1,
+       "No sticker": 66,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 71.5,
+       "Grab": 2.7,
+       "TADA": 0.4,
+       "No sticker": 25.4,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 83,
+      "counts": {
+       "PassApp": 62,
+       "Grab": 3,
+       "TADA": 2,
+       "No sticker": 15,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 74.7,
+       "Grab": 3.6,
+       "TADA": 2.4,
+       "No sticker": 18.1,
+       "Other": 1.2
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 105,
+      "counts": {
+       "PassApp": 50,
+       "Grab": 1,
+       "TADA": 1,
+       "No sticker": 53,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 47.6,
+       "Grab": 1.0,
+       "TADA": 1.0,
+       "No sticker": 50.5,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 64,
+      "counts": {
+       "PassApp": 31,
+       "Grab": 1,
+       "TADA": 0,
+       "No sticker": 32,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 48.4,
+       "Grab": 1.6,
+       "TADA": 0.0,
+       "No sticker": 50.0,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Market",
+      "city": "Battambang",
+      "ll": [
+       13.103581,
+       103.197802
+      ],
+      "n": 75,
+      "counts": {
+       "PassApp": 39,
+       "Grab": 0,
+       "TADA": 0,
+       "No sticker": 36,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 52.0,
+       "Grab": 0.0,
+       "TADA": 0.0,
+       "No sticker": 48.0,
+       "Other": 0.0
+      }
+     }
+    ],
+    "missing": [],
+    "n": 1369,
+    "counts": {
+     "PassApp": 662,
+     "Grab": 247,
+     "TADA": 63,
+     "No sticker": 383,
+     "Other": 14
+    },
+    "share": {
+     "PassApp": 48.4,
+     "Grab": 18.0,
+     "TADA": 4.6,
+     "No sticker": 28.0,
+     "Other": 1.0
+    }
+   },
+   {
+    "key": "2026-10",
+    "label": "Oct",
+    "name": "October",
+    "year": 2026,
+    "period": "October 2026",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 754,
+      "counts": {
+       "PassApp": 392,
+       "Grab": 142,
+       "TADA": 19,
+       "No sticker": 194,
+       "Other": 7
+      },
+      "share": {
+       "PassApp": 52.0,
+       "Grab": 18.8,
+       "TADA": 2.5,
+       "No sticker": 25.7,
+       "Other": 0.9
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 597,
+      "counts": {
+       "PassApp": 311,
+       "Grab": 42,
+       "TADA": 11,
+       "No sticker": 232,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 52.1,
+       "Grab": 7.0,
+       "TADA": 1.8,
+       "No sticker": 38.9,
+       "Other": 0.2
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 93,
+      "counts": {
+       "PassApp": 62,
+       "Grab": 5,
+       "TADA": 2,
+       "No sticker": 24,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 66.7,
+       "Grab": 5.4,
+       "TADA": 2.2,
+       "No sticker": 25.8,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 126,
+      "counts": {
+       "PassApp": 98,
+       "Grab": 12,
+       "TADA": 3,
+       "No sticker": 12,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 77.8,
+       "Grab": 9.5,
+       "TADA": 2.4,
+       "No sticker": 9.5,
+       "Other": 0.8
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 106,
+      "counts": {
+       "PassApp": 59,
+       "Grab": 2,
+       "TADA": 0,
+       "No sticker": 45,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 55.7,
+       "Grab": 1.9,
+       "TADA": 0.0,
+       "No sticker": 42.5,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 64,
+      "counts": {
+       "PassApp": 37,
+       "Grab": 1,
+       "TADA": 0,
+       "No sticker": 25,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 57.8,
+       "Grab": 1.6,
+       "TADA": 0.0,
+       "No sticker": 39.1,
+       "Other": 1.6
+      }
+     },
+     {
+      "name": "Market",
+      "city": "Battambang",
+      "ll": [
+       13.103581,
+       103.197802
+      ],
+      "n": 81,
+      "counts": {
+       "PassApp": 44,
+       "Grab": 1,
+       "TADA": 0,
+       "No sticker": 35,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 54.3,
+       "Grab": 1.2,
+       "TADA": 0.0,
+       "No sticker": 43.2,
+       "Other": 1.2
+      }
+     }
+    ],
+    "missing": [],
+    "n": 1351,
+    "counts": {
+     "PassApp": 703,
+     "Grab": 184,
+     "TADA": 30,
+     "No sticker": 426,
+     "Other": 8
+    },
+    "share": {
+     "PassApp": 52.0,
+     "Grab": 13.6,
+     "TADA": 2.2,
+     "No sticker": 31.5,
+     "Other": 0.6
+    }
+   },
+   {
+    "key": "2026-11",
+    "label": "Nov",
+    "name": "November",
+    "year": 2026,
+    "period": "November 2026",
+    "partial": false,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 750,
+      "counts": {
+       "PassApp": 415,
+       "Grab": 139,
+       "TADA": 23,
+       "No sticker": 169,
+       "Other": 4
+      },
+      "share": {
+       "PassApp": 55.3,
+       "Grab": 18.5,
+       "TADA": 3.1,
+       "No sticker": 22.5,
+       "Other": 0.5
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 529,
+      "counts": {
+       "PassApp": 258,
+       "Grab": 62,
+       "TADA": 11,
+       "No sticker": 195,
+       "Other": 3
+      },
+      "share": {
+       "PassApp": 48.8,
+       "Grab": 11.7,
+       "TADA": 2.1,
+       "No sticker": 36.9,
+       "Other": 0.6
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 150,
+      "counts": {
+       "PassApp": 106,
+       "Grab": 6,
+       "TADA": 0,
+       "No sticker": 37,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 70.7,
+       "Grab": 4.0,
+       "TADA": 0.0,
+       "No sticker": 24.7,
+       "Other": 0.7
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 128,
+      "counts": {
+       "PassApp": 104,
+       "Grab": 12,
+       "TADA": 1,
+       "No sticker": 10,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 81.2,
+       "Grab": 9.4,
+       "TADA": 0.8,
+       "No sticker": 7.8,
+       "Other": 0.8
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 56,
+      "counts": {
+       "PassApp": 28,
+       "Grab": 2,
+       "TADA": 0,
+       "No sticker": 26,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 50.0,
+       "Grab": 3.6,
+       "TADA": 0.0,
+       "No sticker": 46.4,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 74,
+      "counts": {
+       "PassApp": 47,
+       "Grab": 2,
+       "TADA": 1,
+       "No sticker": 22,
+       "Other": 2
+      },
+      "share": {
+       "PassApp": 63.5,
+       "Grab": 2.7,
+       "TADA": 1.4,
+       "No sticker": 29.7,
+       "Other": 2.7
+      }
+     },
+     {
+      "name": "Market",
+      "city": "Battambang",
+      "ll": [
+       13.103581,
+       103.197802
+      ],
+      "n": 88,
+      "counts": {
+       "PassApp": 54,
+       "Grab": 1,
+       "TADA": 0,
+       "No sticker": 33,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 61.4,
+       "Grab": 1.1,
+       "TADA": 0.0,
+       "No sticker": 37.5,
+       "Other": 0.0
+      }
+     }
+    ],
+    "missing": [],
+    "n": 1279,
+    "counts": {
+     "PassApp": 673,
+     "Grab": 201,
+     "TADA": 34,
+     "No sticker": 364,
+     "Other": 7
+    },
+    "share": {
+     "PassApp": 52.6,
+     "Grab": 15.7,
+     "TADA": 2.7,
+     "No sticker": 28.5,
+     "Other": 0.5
+    }
+   },
+   {
+    "key": "2026-12",
+    "label": "Dec",
+    "name": "December",
+    "year": 2026,
+    "period": "1–22 December 2026",
+    "partial": true,
+    "places": [
+     {
+      "name": "Independence Monument",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55269,
+       104.928762
+      ],
+      "n": 504,
+      "counts": {
+       "PassApp": 262,
+       "Grab": 109,
+       "TADA": 18,
+       "No sticker": 113,
+       "Other": 2
+      },
+      "share": {
+       "PassApp": 52.0,
+       "Grab": 21.6,
+       "TADA": 3.6,
+       "No sticker": 22.4,
+       "Other": 0.4
+      }
+     },
+     {
+      "name": "Pochentong Airport",
+      "city": "Phnom Penh",
+      "ll": [
+       11.55726,
+       104.84862
+      ],
+      "n": 365,
+      "counts": {
+       "PassApp": 214,
+       "Grab": 26,
+       "TADA": 9,
+       "No sticker": 116,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 58.6,
+       "Grab": 7.1,
+       "TADA": 2.5,
+       "No sticker": 31.8,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Phsa Lue Market",
+      "city": "Sihanoukville",
+      "ll": [
+       10.623001,
+       103.529372
+      ],
+      "n": 131,
+      "counts": {
+       "PassApp": 101,
+       "Grab": 3,
+       "TADA": 0,
+       "No sticker": 27,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 77.1,
+       "Grab": 2.3,
+       "TADA": 0.0,
+       "No sticker": 20.6,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Old Market",
+      "city": "Siem Reap",
+      "ll": [
+       13.353527,
+       103.855955
+      ],
+      "n": 133,
+      "counts": {
+       "PassApp": 88,
+       "Grab": 32,
+       "TADA": 1,
+       "No sticker": 11,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 66.2,
+       "Grab": 24.1,
+       "TADA": 0.8,
+       "No sticker": 8.3,
+       "Other": 0.8
+      }
+     },
+     {
+      "name": "National Road 5",
+      "city": "Poipet",
+      "ll": [
+       13.655874,
+       102.559128
+      ],
+      "n": 78,
+      "counts": {
+       "PassApp": 43,
+       "Grab": 2,
+       "TADA": 0,
+       "No sticker": 33,
+       "Other": 0
+      },
+      "share": {
+       "PassApp": 55.1,
+       "Grab": 2.6,
+       "TADA": 0.0,
+       "No sticker": 42.3,
+       "Other": 0.0
+      }
+     },
+     {
+      "name": "Durian Circle",
+      "city": "Kampot",
+      "ll": [
+       10.610977,
+       104.181463
+      ],
+      "n": 80,
+      "counts": {
+       "PassApp": 42,
+       "Grab": 3,
+       "TADA": 3,
+       "No sticker": 31,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 52.5,
+       "Grab": 3.8,
+       "TADA": 3.8,
+       "No sticker": 38.8,
+       "Other": 1.2
+      }
+     },
+     {
+      "name": "Market",
+      "city": "Battambang",
+      "ll": [
+       13.103581,
+       103.197802
+      ],
+      "n": 45,
+      "counts": {
+       "PassApp": 25,
+       "Grab": 1,
+       "TADA": 0,
+       "No sticker": 18,
+       "Other": 1
+      },
+      "share": {
+       "PassApp": 55.6,
+       "Grab": 2.2,
+       "TADA": 0.0,
+       "No sticker": 40.0,
+       "Other": 2.2
+      }
+     }
+    ],
+    "missing": [],
+    "n": 869,
+    "counts": {
+     "PassApp": 476,
+     "Grab": 135,
+     "TADA": 27,
+     "No sticker": 229,
+     "Other": 2
+    },
+    "share": {
+     "PassApp": 54.8,
+     "Grab": 15.5,
+     "TADA": 3.1,
+     "No sticker": 26.4,
+     "Other": 0.2
+    }
    }
   ]
  },

@@ -58,6 +58,7 @@ export interface DashboardData {
   footer: string
   map: MapData
   fare: FareData
+  sticker?: StickerData   // only present once it may be shown
 }
 
 export interface FareCell {
@@ -121,4 +122,30 @@ export interface MapData {
 export interface DateRange {
   from: string
   to: string
+}
+
+export interface StickerSplit {
+  n: number
+  counts: Record<string, number>
+  share: Record<string, number>
+}
+
+export interface StickerMonth {
+  key: string
+  label: string
+  name: string
+  year: number
+  period: string      // "1–22 December 2026" while the month is running
+  partial: boolean
+  n: number
+  counts: Record<string, number> | null   // Phnom Penh; null = nothing collected
+  share: Record<string, number> | null
+  places: (StickerSplit & { name: string; city: string; ll: [number, number] })[]
+  missing: string[]
+}
+
+export interface StickerData {
+  to: string
+  ops: string[]
+  months: StickerMonth[]
 }

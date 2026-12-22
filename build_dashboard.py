@@ -12,6 +12,7 @@ Minimal layout: tuk-tuk strip -> running now (cards) -> ended without a replacem
 """
 import html, json, re, sqlite3, sys
 import map_data
+import sticker_data
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -355,6 +356,16 @@ for o in ops:
 res = [(p, *successor(p)) for p in ended]
 gaps = sorted([p for p, k, _ in res if k == "gap"], key=lambda p: (ORDER.index(p["operator"]), p["end_date"]))
 
+def sticker():
+    """Sticker survey totals; if the Google Sheet can't be read, keep the last ones and say so."""
+    try:
+        return sticker_data.build()
+    except Exception as e:
+        print(f"WARNING: sticker sheet not read, keeping the previous totals ({type(e).__name__}: {e})")
+        old = OUT / "data.json"
+        return json.loads(old.read_text(encoding="utf-8")).get("sticker") if old.exists() else None
+
+
 data = {
     "build": BUILD,
     "updated": (lambda n: f"{n.day} {n.strftime('%b %Y')}, {n.strftime('%I:%M %p').lstrip('0').lower()}")(datetime.now()),
@@ -366,6 +377,7 @@ data = {
     "kinds": [{"key": k, "label": l} for k, l in KINDS],
     "historyFrom": min(p["first_seen"] for p in promos),
     "fare": map_data.fare_rates(),
+    "sticker": sticker(),
     "map": map_data.build(promos, TODAY.isoformat(), DRAWS, PAID, fmt_date),
     "footer": ("Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since "
                "1 Nov, when collection of the artwork began. Codes with no printed end date stay listed "

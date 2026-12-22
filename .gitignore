@@ -8,6 +8,7 @@
 !build_promotions.py
 !export_excel.py
 !map_data.py
+!sticker_data.py
 # React app (Vite + shadcn/ui): source in, packages and dev copy of data out
 !web/
 !web/**
