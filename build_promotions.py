@@ -283,7 +283,7 @@ CORRECTIONS = {
     ("TADA", "TADAWIN2"): dict(start_date="2026-10-14"),
     # Limi: every sign-up post since 16 Dec offers a $9.50 coupon in food adverts; the ride bundle was last posted 1 Dec
     ("Limi", "LIMI-NEWUSER"): dict(last_seen="2026-12-01", end_date="2026-12-15", end_estimated=1),
-    ("PassApp", "SAFERIDE"): dict(days="Fri-Sun nights"),   # posts disagree: 5pm-6am (1, 14 Nov) / 8pm-5am (Oct, 28 Nov)
+    ("PassApp", "SAFERIDE"): dict(days="Fri-Sun 8pm-5am"),   # Kevin 22 Dec: use the latest post (28 Nov reel, 8pm-5am); 14 Nov said 5pm-6am
     ("Grab", "LUCKY"): dict(end_date="2026-11-30", end_estimated=0, tier="tuk-tuk, bike, car (SaveLuy)"),
                                                          # caption 18 Nov: valid until 30 Nov; GrabBike, Standard TukTuk, SaveLuy Car only
                                                          # PassApp's own ad (Ad Library, 4 Dec) prints 13 Oct 2026 - 12 Apr 2027  # 16 Nov: new & existing users, no day limit;

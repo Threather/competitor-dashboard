@@ -80,7 +80,7 @@ EXTRA = {
     "ORIENTAL": ["6 rides and 5 food orders per person"],
     "SMARTVIP-GRAB": ["Costs SmartVIP points; membership needs a $6 top-up a month", "Works on food or rides"],
     "GRABXABA": ["One use in total across rides, food, delivery and mart", "Also enters a $2,500 draw"],
-    "SAFERIDE": ["Hours differ between posts: 5pm–6am (14 Nov) and 8pm–5am (28 Nov)"],
+    "SAFERIDE": ["Hours from the latest post, 28 Nov (14 Nov post said 5pm–6am)"],
     "WEEKEND": ["31 Oct artwork also printed 6am–8pm; later posts print no hours"],
     "FLYTADA": ["To or from Techo, Siem Reap-Angkor and Sihanoukville airports", "Number of uses not printed"],
     "TADAWIN2": ["Final month, per 10 Dec post", "Car trip = 2 entries, bike or tuk-tuk = 1"],
@@ -96,6 +96,7 @@ EXTRA = {
 # Best post to open when the newest one carries narrower terms (e.g. GRABBIKE's 6 Dec post is Siem Reap only).
 _G = "https://www.facebook.com/GrabKH/posts/"
 LINK = {
+    "SAFERIDE": "https://www.facebook.com/reel/1511581407495574/",   # 28 Nov, the latest hours
     "GRABFIRST": _G + "pfbid02qeT5HVRsu4XC9t8htS1SNzwmWq2zrTMiVHXBJukChcu7FpbQXGh32B7Bhjrdn1aLl",
     "GRABBIKE": _G + "pfbid0xcCkA9nLiD6aq5gkMqPDV7Tt21MUWSC4EC6xXFfggG6WaAu1v9qYQyf4RrrVtajQl",
     "GRABBIKE-NEW": _G + "pfbid0xcCkA9nLiD6aq5gkMqPDV7Tt21MUWSC4EC6xXFfggG6WaAu1v9qYQyf4RrrVtajQl",
