@@ -90,7 +90,7 @@ export interface FareData {
 
 export interface MapRule {
   op: string
-  caps?: Record<string, number> | null
+  byPlace?: Record<string, { pct: number; cap: number; uses: number }> | null   // partners: own terms each
   code: string
   tiers: ("3W" | "4W")[]
   pct: number | null
@@ -100,7 +100,7 @@ export interface MapRule {
   newOnly: boolean
   where: string | null
   uses: string
-  ends: string
+  ends: string | null   // null = no end date printed
 }
 
 export interface MapLine {

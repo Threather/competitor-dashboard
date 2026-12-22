@@ -31,7 +31,7 @@ export function PromoMap({ data, mapOnly, title }: { data: DashboardData; mapOnl
   const [show, setShow] = useState<"running" | "ended" | "all">("all")
   const [opsOn, setOpsOn] = useState<string[]>(mapOps)
 
-  const cityPlaces = m.places.filter((p) => p.active && !p.province)
+  const cityPlaces = m.places.filter((p) => p.active && !p.province && !/Airport/.test(p.name))   // airports are beyond the measured 10 km
 
   useEffect(() => {
     if (!box.current || mapRef.current) return
@@ -64,7 +64,7 @@ export function PromoMap({ data, mapOnly, title }: { data: DashboardData; mapOnl
         zIndexOffset: p.active ? 1000 : 0,
         icon: L.divIcon({ className: "", html: p.active ? `<div class="map-pin" style="background:${color(lead(p.lines))}"></div>` : `<div class="map-pin off" style="border-color:${color(lead(p.lines))}"></div>`, iconSize: [16, 16], iconAnchor: [8, 8] }),
       }).addTo(layer).bindPopup(`<b>${esc(p.name)}</b>${p.lines.map(line).join("")}`)
-        .on("click", () => p.active && !p.province && setDest(p.name))
+        .on("click", () => p.active && !p.province && !/Airport/.test(p.name) && setDest(p.name))
     }
     for (const v of m.provinces) {
       const ls = v.promos.filter(keep)
@@ -94,9 +94,11 @@ export function PromoMap({ data, mapOnly, title }: { data: DashboardData; mapOnl
       const price = Math.round((f.base + f.perKm * km) / 100) * 100
       let best: (MapRule & { off: number }) | null = null
       for (const r of m.rules.filter((r) => r.op === op && ok(r))) {
-        const cap = (place && r.caps?.[place.name]) ?? r.cap   // partner places each print their own cap
-        const off = Math.min(price, r.flat ?? Math.min((price * (r.pct ?? 0)) / 100, cap ?? Infinity))
-        if (!best || off > best.off) best = { ...r, cap, off }
+        const own = place && r.byPlace?.[place.name]   // partner places each print their own terms
+        const cap = own ? own.cap : r.cap
+        const pct = own ? own.pct : r.pct
+        const off = Math.min(price, r.flat ?? Math.min((price * (pct ?? 0)) / 100, cap ?? Infinity))
+        if (!best || off > best.off) best = { ...r, cap, pct, uses: own ? `${own.uses} uses` : r.uses, off }
       }
       return { op, price, net: price - (best?.off ?? 0), best }
     }).sort((a, b) => a.net - b.net)
@@ -178,7 +180,7 @@ export function PromoMap({ data, mapOnly, title }: { data: DashboardData; mapOnl
                 {r.price != null && (<>
                   <div className="text-xs text-muted-foreground">
                     {r.best
-                      ? `${r.best.code} · ${r.best.flat ? n(r.best.flat) + " off" : `${r.best.pct}% off, max ${n(r.best.cap ?? 0)}`} · ${r.best.uses} · ends ${r.best.ends}`
+                      ? `${r.best.code} · ${r.best.flat ? n(r.best.flat) + " off" : `${r.best.pct}% off, max ${n(r.best.cap ?? 0)}`} ${r.best.uses ? ` · ${r.best.uses}` : ""} · ${r.best.ends ? `ends ${r.best.ends}` : "no end date printed"}`
                       : "No promotion for this trip"}
                   </div>
                   <div className="text-right text-xs whitespace-nowrap text-muted-foreground">
@@ -198,7 +200,7 @@ export function PromoMap({ data, mapOnly, title }: { data: DashboardData; mapOnl
       {!mapOnly && (m.unmapped.length > 0 || m.unplaced.length > 0) && (
         <details className="mt-3 text-xs text-muted-foreground">
           <summary className="cursor-pointer">Not on the map yet · {m.unmapped.length + m.unplaced.length}</summary>
-          <p className="mt-2">PassApp partner places (50% off, max 3,000) still without a location, and other place-limited codes:</p>
+          <p className="mt-2">PassApp partner places still without a location, and other place-limited codes:</p>
           <div className="mt-1 columns-1 gap-6 sm:columns-3">
             {[...m.unmapped, ...m.unplaced].map((x) => <div key={x}>{x}</div>)}
           </div>

@@ -62,7 +62,50 @@ def label(p):
     return p["promo_key"] if p["title"] == p["promo_key"] else p["title"]
 
 
+# Offers whose printed wording the plain "% off" / "riel off" line would get wrong.
+OFFER_TEXT = {"PASSAPP": "Up to 15,000 riel off",                    # total, split per ride not printed
+              "MOVE-TELEGRAM": "10% off tuk-tuk · 20% off car",
+              "MOVE-NEWUSER": "Up to 60% off, coupon bundle",
+              "GOGREEN": "40% off · max 4,000 · Eco-Friendly only",
+              "SAFERIDE": "50% off · max 3,000 · Comfort only",
+              "ORIENTAL": "8,000 riel off · fares from 12,000",
+              "FLYTADA": "$3 off",
+              "WOWDAY11": "Up to 60% off · max 2,500",
+              "LIMI-NEWUSER": "Up to 32,000 riel off",
+              "LIMI-UMALL": "Free rides",
+              "LIMI-STARBUCKS": "Free or half-price drink",
+              "TADA-CAPS": "Free cap, 50 to win"}
+# Conditions printed on the post that the fields cannot hold (22 Dec audit). Shown under "···".
+EXTRA = {
+    "ORIENTAL": ["6 rides and 5 food orders per person"],
+    "SMARTVIP-GRAB": ["Costs SmartVIP points; membership needs a $6 top-up a month", "Works on food or rides"],
+    "GRABXABA": ["One use in total across rides, food, delivery and mart", "Also enters a $2,500 draw"],
+    "SAFERIDE": ["Hours differ between posts: 5pm–6am (14 Nov) and 8pm–5am (28 Nov)"],
+    "WEEKEND": ["31 Oct artwork also printed 6am–8pm; later posts print no hours"],
+    "FLYTADA": ["To or from Techo, Siem Reap-Angkor and Sihanoukville airports", "Number of uses not printed"],
+    "TADAWIN2": ["Final month, per 10 Dec post", "Car trip = 2 entries, bike or tuk-tuk = 1"],
+    "MOVE-NEWUSER": ["No code: coupons arrive on sign-up", "Number of coupons and cap not printed"],
+    "MOVE-TELEGRAM": ["No limit on rides or on the discount"],
+    "PASSAPP": ["Total for new customers; the amount per ride is not printed"],
+    "TADA-SURVEY": ["Voucher after completing the survey; phone number must be registered in the TADA app"],
+    "LIMI-NEWUSER": ["Last posted 1 Dec. Since 16 Dec Limi offers a $9.50 sign-up coupon in food posts instead; it does not say if rides count"],
+    "WOWNOW-NEWRIDER": ["2 × 3,000 off, 1 × 70% and 3 × 30%, each max 3,000"],
+    "LIMI-STARBUCKS": ["100 free-drink and 400 half-price vouchers for riding there"],
+    "MANULIFE": ["Artwork says 4 rides, caption says 2"],
+}
+# Best post to open when the newest one carries narrower terms (e.g. GRABBIKE's 6 Dec post is Siem Reap only).
+_G = "https://www.facebook.com/GrabKH/posts/"
+LINK = {
+    "GRABFIRST": _G + "pfbid02qeT5HVRsu4XC9t8htS1SNzwmWq2zrTMiVHXBJukChcu7FpbQXGh32B7Bhjrdn1aLl",
+    "GRABBIKE": _G + "pfbid0xcCkA9nLiD6aq5gkMqPDV7Tt21MUWSC4EC6xXFfggG6WaAu1v9qYQyf4RrrVtajQl",
+    "GRABBIKE-NEW": _G + "pfbid0xcCkA9nLiD6aq5gkMqPDV7Tt21MUWSC4EC6xXFfggG6WaAu1v9qYQyf4RrrVtajQl",
+    "GRABNEW26": _G + "pfbid0XQK7289GzsXWy54nUanrsvBo3cba8bUeSrtTNKMexLpjVkMwAwdhBrdtNb5EHViml",   # posted 16 Oct, so not "ad only"
+}
+
+
 def offer_line(p):
+    if p["promo_key"] in OFFER_TEXT:
+        return OFFER_TEXT[p["promo_key"]]
     if p["promo_key"] in PAID:
         return PAID[p["promo_key"]]
     if p["promo_key"] in DRAWS:
@@ -71,9 +114,9 @@ def offer_line(p):
         n = f"{p['uses']} free rides" if p["uses"] else "Free rides"
         return f"{n} · max {num(p['cap_riel'])} each" if p["cap_riel"] else n
     if p["partners"]:
-        caps = sorted(set(map_data.partner_caps().values()))
-        if len(caps) > 1:
-            return f"{p['discount_pct']:g}% off · max {num(caps[0])}–{num(caps[-1])}"
+        t = map_data.partner_terms().values()
+        pcts, caps = sorted({x["pct"] for x in t}), sorted({x["cap"] for x in t})
+        return f"{pcts[0]:g}–{pcts[-1]:g}% off · max {num(caps[0])}–{num(caps[-1])}"
     if p["discount_pct"] and p["cap_riel"]:
         return f"{p['discount_pct']:g}% off · max {num(p['cap_riel'])}"
     if p["discount_pct"]:
@@ -169,6 +212,8 @@ def rider_value(p):
 
 
 def post_link(p):
+    if p["promo_key"] in LINK:
+        return LINK[p["promo_key"]]
     r = c.execute("""select po.post_url from promotion_images pi join post_media pm using(sha256)
                      join posts po using(post_uid) where pi.promo_key=? and pi.operator=?
                      order by po.posted_date desc limit 1""", (p["promo_key"], p["operator"])).fetchone()
@@ -225,6 +270,8 @@ def is_event(p):
 def monthly(p):
     """Most one rider can save with this code in a month: (riel, sum as text) or None.
     Weekly limits are multiplied by 4 weeks and the sum says so."""
+    if p["partners"]:
+        return None                   # every place has its own cap and uses
     per = p["cap_riel"] or (p["discount_riel"] if not p["discount_pct"] else None)
     n = uses_n(p["uses"])
     if not per or not n:
@@ -254,11 +301,15 @@ strip_note = " · ".join(x for x in (
 
 def promo(p):
     since = bool(p["start_date"] and p["start_date"] < p["first_seen"])
-    more = [x for x in (p["uses"] and f"Uses: {p['uses']}", p["days"] and f"Days: {p['days']}",
+    more = [x for x in (p["uses"] and p["uses"] not in ("total", "bundle") and f"Uses: {p['uses']}", p["days"] and f"Days: {p['days']}",
                         p["audience"] and f"For: {p['audience']}",
                         p["end_estimated"] and f"No end date printed · last posted {fmt_date(p['last_seen'])}") if x]
+    more += EXTRA.get(p["promo_key"], [])
     if p["partners"]:
-        more.append("Partners: " + p["partners"].replace("; ", ", "))
+        t = map_data.partner_terms(); usual = (50, 3000, 2)
+        odd = [f"{n} {x['pct']:g}% ×{x['uses']} max {num(x['cap'])}" for n, x in sorted(t.items()) if (x["pct"], x["cap"], x["uses"]) != usual]
+        more = [m for m in more if not m.startswith("Uses")] + [f"Most places: 50%, max 3,000, 2 uses", "Different: " + " · ".join(odd)]
+        more.append("All partners: " + p["partners"].replace("; ", ", "))
     return {
         "offer": offer_line(p),
         "name": label(p) if p["promo_key"] not in PAID else PACK_NAME.get(p["promo_key"], p["title"]),

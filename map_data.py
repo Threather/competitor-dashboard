@@ -20,6 +20,10 @@ STUDY = WF + r"\Fare Fee Tracking\Fare Study Working V4.xlsx"   # sheet Result =
 SHEET = "Result"
 WINDOW_DAYS = 1                    # latest collection day only (Kevin, 8 Dec)
 PRICED = ["PassApp", "Grab", "TADA"]
+# Real offers the calculator must not use, because its price is a normal tuk-tuk / standard car, 0.5-10 km:
+NO_CALC = {"GOGREEN",   # GrabCar Eco-Friendly only, a different price from Grab Standard
+           "PASSAPP",   # "up to 15,000" in total; the amount per ride is not printed
+           "FLYTADA"}   # airport trips are longer than the distances measured
 
 # Pins. Coordinates from OpenStreetMap; add partner places here as they are located.
 PLACES = {
@@ -339,17 +343,13 @@ def _off(p):
     return None
 
 
-def partner_caps():
-    """Each PassApp partner's own cap, read off its artwork ("up to 4,000 riel"). Most are 3,000."""
+def partner_terms():
+    """Each PassApp partner's own %, cap and uses, as read off its artwork (they are not all 50% x2)."""
     import sqlite3
     c = sqlite3.connect(Path(__file__).parent / "data" / "ci.db")
-    caps = {}
-    for name, txt in c.execute("""select r.funded_by, r.image_text from promotion_images pi join image_reads r using(sha256)
-                                  where pi.promo_key = 'PASSAPP-PARTNERS'"""):
-        m = re.search(r"(?:រហូតដល់|ត្រឹម)\s*([\d,]+)\s*រៀល", txt or "")
-        if name and m:
-            caps[name] = int(m[1].replace(",", ""))
-    return caps
+    return {n: {"pct": pct, "cap": cap, "uses": int(u)} for n, pct, cap, u in c.execute(
+        """select funded_by, discount_pct, cap_riel, uses from promotion_images join image_reads r using(sha256)
+           where promotion_images.promo_key = 'PASSAPP-PARTNERS' and funded_by is not null""")}
 
 
 def build(promos, today, draws, paid, fmt_date):
@@ -361,12 +361,13 @@ def build(promos, today, draws, paid, fmt_date):
         PLACES.setdefault(n, dict(ll=ll, kind="event", province=ll[0] < 11.3 or ll[0] > 11.8))
     started = [p for p in promos if (p["start_date"] or p["first_seen"]) <= today]
     rules, pins, circles, unplaced = [], {}, {}, []
+    own = {n: f"{t['pct']:g}% off ×{t['uses']}, max {t['cap']:,}" for n, t in partner_terms().items()}
 
     def pin(name, p, label):
         active = p["end_date"] >= today
-        when = f"to {fmt_date(p['end_date'])}" if active else f"ended {fmt_date(p['end_date'])}"
+        when = ("no end date printed" if p["end_estimated"] else f"to {fmt_date(p['end_date'])}") if active else f"ended {fmt_date(p['end_date'])}"
         pins.setdefault(name, []).append({"op": p["operator"], "active": active,
-                                          "text": f"{p['operator']} {label} · {_off(p) or p['title']} · {when}"})
+                                          "text": f"{p['operator']} {label} · {own.get(name) or _off(p) or p['title']} · {when}"})
 
     for p in started:
         op, key = p["operator"], p["promo_key"]
@@ -397,20 +398,19 @@ def build(promos, today, draws, paid, fmt_date):
             for prov in PROVINCES:
                 if prov in (p["place"] or ""):
                     circles.setdefault(prov, []).append({"op": op, "active": live,
-                        "text": f"{op} {p['title'] or key} · {txt or p['title']} · {'to ' if live else 'ended '}{fmt_date(p['end_date'])}"})
+                        "text": f"{op} {p['title'] or key} · {txt or p['title']} · {('no end date printed' if p['end_estimated'] else 'to ' + fmt_date(p['end_date'])) if live else 'ended ' + fmt_date(p['end_date'])}"})
             continue                           # no province prices, so no calculator rule
-        if not live or op not in PRICED or not txt or key in draws or key in paid:
+        if not live or op not in PRICED or not txt or key in draws or key in paid or key in NO_CALC:
             continue
         if not (aud.startswith("all") or aud.startswith("existing") or ("new" in aud and "existing" not in aud)):
             continue                           # card holders, Telegram sign-ups...
         t = _tiers(p["tier"])
         if not t:
             continue
-        caps = partner_caps() if p["partners"] else None
-        rules.append({"op": op, "code": key if not p["partners"] else p["title"], "caps": caps,
+        rules.append({"op": op, "code": key if not p["partners"] else p["title"], "byPlace": partner_terms() if p["partners"] else None,
                       "tiers": t, "pct": p["discount_pct"], "cap": p["cap_riel"], "flat": p["discount_riel"],
                       "days": _days(p["days"]), "newOnly": "new" in aud and "existing" not in aud,
-                      "where": where, "uses": _uses(p["uses"]), "ends": fmt_date(p["end_date"])})
+                      "where": where, "uses": _uses(p["uses"]), "ends": None if p["end_estimated"] else fmt_date(p["end_date"])})
 
     def lead(lines):                           # colour = an operator with something running, else the first
         act = [l for l in lines if l["active"]]

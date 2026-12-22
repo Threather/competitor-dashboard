@@ -1,6 +1,6 @@
 {
- "build": "20261222111446",
- "updated": "22 Dec 2026, 11:14 am",
+ "build": "20261222133310",
+ "updated": "22 Dec 2026, 1:33 pm",
  "latestPost": "22 Dec",
  "running": 26,
  "strip": {
@@ -18,7 +18,7 @@
     "how": "3,000 × 10 uses"
    }
   ],
-  "note": "No standing tuk-tuk code: TADA, WOWNOW, Limi · Cap not printed: Moove (Telegram sign-up, 10% off) · Event codes of a week or less are left out"
+  "note": "No standing tuk-tuk code: TADA, WOWNOW, Limi · Cap not printed: Moove (Telegram sign-up, 10% off tuk-tuk · 20% off car) · Event codes of a week or less are left out"
  },
  "operators": [
   {
@@ -160,7 +160,7 @@
      "stripOk": false
     },
     {
-     "offer": "15,000 riel off",
+     "offer": "Up to 15,000 riel off",
      "name": "PASSAPP",
      "isCode": true,
      "link": "https://www.facebook.com/passappkh/posts/pfbid02j4DnzgTCCN4TanQ3536yxVt3GfH9zziPbYbCo5AsoC3aPGBBNHAakkEooWHU8DvWl",
@@ -179,9 +179,9 @@
      "since": false,
      "sortDate": "2026-12-12",
      "more": [
-      "Uses: total",
       "For: new riders",
-      "No end date printed · last posted 12 Dec"
+      "No end date printed · last posted 12 Dec",
+      "Total for new customers; the amount per ride is not printed"
      ],
      "scope": "anywhere",
      "place": null,
@@ -292,7 +292,7 @@
      "stripOk": false
     },
     {
-     "offer": "50% off · max 3,000",
+     "offer": "50% off · max 3,000 · Comfort only",
      "name": "SAFERIDE",
      "isCode": true,
      "link": "https://www.facebook.com/passappkh/posts/pfbid0H6kboRY7GGgseBsQwdf6dkGQfzpqqSsNqrhm9e5NiwhohQa3TCNk1N1qwaVUgNBnl",
@@ -302,7 +302,7 @@
      "ends": null,
      "isNew": false,
      "kind": "code-days",
-     "when": "Fri–Sun 5pm–6am",
+     "when": "Fri–Sun nights",
      "who": "All riders",
      "whoLimited": false,
      "isAd": false,
@@ -311,9 +311,10 @@
      "sortDate": "2026-11-14",
      "more": [
       "Uses: 2",
-      "Days: Fri-Sun 5pm-6am",
+      "Days: Fri-Sun nights",
       "For: all riders",
-      "No end date printed · last posted 14 Nov"
+      "No end date printed · last posted 28 Nov",
+      "Hours differ between posts: 5pm–6am (14 Nov) and 8pm–5am (28 Nov)"
      ],
      "scope": "anywhere",
      "place": null,
@@ -381,7 +382,8 @@
       "Uses: 2",
       "Days: Fri-Sun",
       "For: all riders",
-      "No end date printed · last posted 13 Nov"
+      "No end date printed · last posted 13 Nov",
+      "31 Oct artwork also printed 6am–8pm; later posts print no hours"
      ],
      "scope": "anywhere",
      "place": null,
@@ -492,7 +494,7 @@
      "stripOk": false
     },
     {
-     "offer": "50% off · max 2,000–4,000",
+     "offer": "30–50% off · max 2,000–4,000",
      "name": "Partner locations",
      "isCode": false,
      "link": "https://www.facebook.com/passappkh/posts/pfbid0u24EN6miMHZTBifW9omUSYfJomrNrduD8wR9YhY1oXPwgi8N3yAg2sABoxb6ir5il",
@@ -511,9 +513,10 @@
      "since": false,
      "sortDate": "2026-11-05",
      "more": [
-      "Uses: 2",
       "For: all riders",
-      "Partners: 7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Astro Club, Block 21 by VNL, BongKe Cafe & Pub, Borey Garnet, Borey Heng Heang City, Bro&Sis Eatery, Cafe Chiet, Cafe Klaing, Chillyard, Coco Coffee, Coco Park Cafe, Concord Party KTV, Damnak Brasit, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Haha Camping, Hanuman Fitness, JD Polman Hotel & Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Lazé cafe, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel & Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai & Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, Svay Tum, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School"
+      "Most places: 50%, max 3,000, 2 uses",
+      "Different: Astro Club 50% ×2 max 4,000 · Chillyard 50% ×2 max 4,000 · Go Gym Cambodia 30% ×10 max 2,000 · Grand Residence 50% ×5 max 3,000 · My Gym Fitness 50% ×2 max 4,000 · Nimith Hotel & Restaurant 50% ×3 max 3,000 · One Fitness 50% ×3 max 3,000 · Relax Gym 50% ×3 max 3,000 · Sai & Su Hotel 50% ×4 max 3,000 · Sokha Beach Sihanouk 50% ×4 max 4,000 · Vue Aston 50% ×4 max 2,500",
+      "All partners: 7 Days Premium Hotel Phnom Penh, Anina Office and Serviced Apartment, Astro Club, Block 21 by VNL, BongKe Cafe & Pub, Borey Garnet, Borey Heng Heang City, Bro&Sis Eatery, Cafe Chiet, Cafe Klaing, Chillyard, Coco Coffee, Coco Park Cafe, Concord Party KTV, Damnak Brasit, Era Badminton Club, Go Gym Cambodia, Grand Phnom Penh Golf Club, Grand Residence, Haha Camping, Hanuman Fitness, JD Polman Hotel & Residence, Jumpzilla, Keang You Boutique Hotel, Khema International Hospital, Lazé cafe, Monivong Clover Hotel, Morodok Khmer Apartment, My Gym Fitness, Nimith Hotel & Restaurant, Norkor Thom Apartment, One Fitness, Prasethapheap Hospital, Relax Gym, Riverbeach Residential Building, Rokha Spa, Royal Phnom Penh Golf Club, SNV Badminton, Sai & Su Hotel, Savage, Smile Boutique Hotel By EHM, Sokha Beach Sihanouk, Svay Tum, The Giving Tree International School, The Slay, Vachana Dental Clinic, Vue Aston, Woodland International Primary Campus, Woodland International School"
      ],
      "scope": "destination",
      "place": "Partner places",
@@ -521,8 +524,8 @@
      "endISO": "2026-12-31",
      "ended": false,
      "endedOn": "31 Dec",
-     "month": 6000,
-     "monthHow": "3,000 × 2 uses",
+     "month": null,
+     "monthHow": null,
      "stripOk": false
     },
     {
@@ -699,7 +702,7 @@
    "note": null,
    "promos": [
     {
-     "offer": "40% off · max 4,000",
+     "offer": "40% off · max 4,000 · Eco-Friendly only",
      "name": "GOGREEN",
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid0321fN4pbcikXNgQY3hKSsAv4SADm8oWLJFtTw7vR1YC88JdqCuSLeVLk9DfRVrSthl",
@@ -763,38 +766,6 @@
      "stripOk": false
     },
     {
-     "offer": "80% off · max 8,000",
-     "name": "GRABXABA",
-     "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid024KSXgj1bAnGPgj2VtzVZURQLCwMvVmnAL8HkE9YjNkmSBFh55dk9foHe42ZJcv6Sl",
-     "tiers": [
-      "all"
-     ],
-     "ends": "31 Dec",
-     "isNew": false,
-     "kind": "payment",
-     "when": null,
-     "who": "First ABA PAY payment on Grab",
-     "whoLimited": true,
-     "isAd": false,
-     "date": "9 Dec",
-     "since": false,
-     "sortDate": "2026-12-09",
-     "more": [
-      "Uses: 1",
-      "For: first ABA PAY payment on Grab"
-     ],
-     "scope": "anywhere",
-     "place": null,
-     "startISO": "2026-12-09",
-     "endISO": "2026-12-31",
-     "ended": false,
-     "endedOn": "31 Dec",
-     "month": 8000,
-     "monthHow": "8,000 × 1 uses",
-     "stripOk": false
-    },
-    {
      "offer": "50% off · max 3,000",
      "name": "SKIPTHEJAM",
      "isCode": true,
@@ -847,7 +818,9 @@
      "sortDate": "2026-12-07",
      "more": [
       "For: SmartVIP members",
-      "No end date printed · last posted 8 Dec"
+      "No end date printed · last posted 8 Dec",
+      "Costs SmartVIP points; membership needs a $6 top-up a month",
+      "Works on food or rides"
      ],
      "scope": "anywhere",
      "place": null,
@@ -880,7 +853,8 @@
      "sortDate": "2026-12-04",
      "more": [
       "Uses: 4",
-      "For: all riders"
+      "For: all riders",
+      "Artwork says 4 rides, caption says 2"
      ],
      "scope": "destination",
      "place": "Royal Palace park, Siem Reap",
@@ -945,7 +919,7 @@
      "since": false,
      "sortDate": "2026-12-01",
      "more": [
-      "Uses: 10 per month",
+      "Uses: 10",
       "Days: Mon-Thu",
       "For: existing riders"
      ],
@@ -958,38 +932,6 @@
      "month": 30000,
      "monthHow": "3,000 × 10 uses",
      "stripOk": true
-    },
-    {
-     "offer": "70% off · max 7,000",
-     "name": "GRABNEW26",
-     "isCode": true,
-     "link": "https://www.facebook.com/ads/library/?id=1075109448932662",
-     "tiers": [
-      "all"
-     ],
-     "ends": "31 Dec",
-     "isNew": false,
-     "kind": "new",
-     "when": null,
-     "who": "New riders",
-     "whoLimited": true,
-     "isAd": true,
-     "date": "1 Dec",
-     "since": false,
-     "sortDate": "2026-12-01",
-     "more": [
-      "Uses: 2",
-      "For: new riders"
-     ],
-     "scope": "anywhere",
-     "place": null,
-     "startISO": "2026-12-01",
-     "endISO": "2026-12-31",
-     "ended": false,
-     "endedOn": "31 Dec",
-     "month": 14000,
-     "monthHow": "7,000 × 2 uses",
-     "stripOk": false
     },
     {
      "offer": "50% off · max 4,000",
@@ -1032,7 +974,7 @@
       "tuk-tuk",
       "car"
      ],
-     "ends": "20 Nov",
+     "ends": "21 Nov",
      "isNew": false,
      "kind": "destination",
      "when": null,
@@ -1049,9 +991,9 @@
      "scope": "destination",
      "place": "WEE-DC",
      "startISO": "2026-11-21",
-     "endISO": "2026-11-20",
+     "endISO": "2026-11-21",
      "ended": true,
-     "endedOn": "20 Nov",
+     "endedOn": "21 Nov",
      "month": 8000,
      "monthHow": "4,000 × 2 uses",
      "stripOk": false
@@ -1222,7 +1164,7 @@
      "stripOk": false
     },
     {
-     "offer": "8,000 riel off",
+     "offer": "8,000 riel off · fares from 12,000",
      "name": "ORIENTAL",
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid021pBciwhXL1GxU951hEqYS9CtqprFYfQ4tjSTd1LWppTeoSxasMUaWnWs5DSC4oLxl",
@@ -1241,7 +1183,9 @@
      "since": true,
      "sortDate": "2026-11-10",
      "more": [
-      "For: Oriental Bank Mastercard holders"
+      "Uses: 6",
+      "For: Oriental Bank Mastercard holders",
+      "6 rides and 5 food orders per person"
      ],
      "scope": "anywhere",
      "place": null,
@@ -1249,8 +1193,8 @@
      "endISO": "2027-02-10",
      "ended": false,
      "endedOn": "10 Feb 2027",
-     "month": null,
-     "monthHow": null,
+     "month": 48000,
+     "monthHow": "8,000 × 6 uses",
      "stripOk": false
     },
     {
@@ -1259,8 +1203,7 @@
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid034Mj3RXSt83ttBArcVqNKCWybixRdLUVC48ptTnJcWDmYMAKVFgCubu2QdcfrczCXl",
      "tiers": [
-      "tuk-tuk",
-      "car"
+      "all"
      ],
      "ends": "7 Nov",
      "isNew": false,
@@ -1319,12 +1262,13 @@
      "stripOk": true
     },
     {
-     "offer": "50% off",
+     "offer": "50% off · max 5,000",
      "name": "IFLF2026",
      "isCode": true,
      "link": "https://www.facebook.com/GrabKH/posts/pfbid0drMfh2UGpg7MBYXvLBRc9gVnmEwCLkdpcbesxz1v9vD5DW9Pg7txFeqrdR3zPPs2l",
      "tiers": [
-      "all"
+      "tuk-tuk",
+      "car"
      ],
      "ends": "8 Nov",
      "isNew": false,
@@ -1346,8 +1290,8 @@
      "endISO": "2026-11-08",
      "ended": true,
      "endedOn": "8 Nov",
-     "month": null,
-     "monthHow": null,
+     "month": 20000,
+     "monthHow": "5,000 × 4 uses",
      "stripOk": false
     },
     {
@@ -1388,7 +1332,7 @@
      "offer": "70% off · max 7,000",
      "name": "GRABFIRST",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid0v9ggU98esDBtKqiNU6zRmaEjvxizg4YKJvu2AsoffRquVKQKjSAGnSquVA6GVxEel",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02qeT5HVRsu4XC9t8htS1SNzwmWq2zrTMiVHXBJukChcu7FpbQXGh32B7Bhjrdn1aLl",
      "tiers": [
       "tuk-tuk",
       "car",
@@ -1422,7 +1366,7 @@
      "offer": "70% off · max 3,000",
      "name": "GRABBIKE",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid02bRb91PPpoDTiURN2uUVVdWgb9sufKYVJdkFe85n6VCDFMA2ie24FssmX6EfMH6kMl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0xcCkA9nLiD6aq5gkMqPDV7Tt21MUWSC4EC6xXFfggG6WaAu1v9qYQyf4RrrVtajQl",
      "tiers": [
       "bike"
      ],
@@ -1454,7 +1398,7 @@
      "offer": "4,000 riel off",
      "name": "GrabBike new-rider offer",
      "isCode": false,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid02bRb91PPpoDTiURN2uUVVdWgb9sufKYVJdkFe85n6VCDFMA2ie24FssmX6EfMH6kMl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0xcCkA9nLiD6aq5gkMqPDV7Tt21MUWSC4EC6xXFfggG6WaAu1v9qYQyf4RrrVtajQl",
      "tiers": [
       "bike"
      ],
@@ -1481,6 +1425,72 @@
      "month": 16000,
      "monthHow": "4,000 × 4 uses",
      "stripOk": false
+    },
+    {
+     "offer": "70% off · max 7,000",
+     "name": "GRABNEW26",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0XQK7289GzsXWy54nUanrsvBo3cba8bUeSrtTNKMexLpjVkMwAwdhBrdtNb5EHViml",
+     "tiers": [
+      "all"
+     ],
+     "ends": "31 Dec",
+     "isNew": false,
+     "kind": "new",
+     "when": null,
+     "who": "New riders",
+     "whoLimited": true,
+     "isAd": false,
+     "date": "16 Oct",
+     "since": true,
+     "sortDate": "2026-10-16",
+     "more": [
+      "Uses: 2",
+      "For: new riders"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-10-16",
+     "endISO": "2026-12-31",
+     "ended": false,
+     "endedOn": "31 Dec",
+     "month": 14000,
+     "monthHow": "7,000 × 2 uses",
+     "stripOk": false
+    },
+    {
+     "offer": "80% off · max 8,000",
+     "name": "GRABXABA",
+     "isCode": true,
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid024KSXgj1bAnGPgj2VtzVZURQLCwMvVmnAL8HkE9YjNkmSBFh55dk9foHe42ZJcv6Sl",
+     "tiers": [
+      "all"
+     ],
+     "ends": "31 Dec",
+     "isNew": false,
+     "kind": "payment",
+     "when": null,
+     "who": "First ABA PAY payment on Grab",
+     "whoLimited": true,
+     "isAd": false,
+     "date": "4 Aug",
+     "since": true,
+     "sortDate": "2026-08-04",
+     "more": [
+      "Uses: 1",
+      "For: first ABA PAY payment on Grab",
+      "One use in total across rides, food, delivery and mart",
+      "Also enters a $2,500 draw"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-08-04",
+     "endISO": "2026-12-31",
+     "ended": false,
+     "endedOn": "31 Dec",
+     "month": 8000,
+     "monthHow": "8,000 × 1 uses",
+     "stripOk": false
     }
    ]
   },
@@ -1491,7 +1501,7 @@
    "note": null,
    "promos": [
     {
-     "offer": "12,000 riel off",
+     "offer": "$3 off",
      "name": "FLYTADA",
      "isCode": true,
      "link": "https://www.facebook.com/TADAKHM/posts/pfbid0N3DtWqksivAHzpN5KwdhwqiwsdA12mGiGYGDEKBc1DcPXpkHi1rtdSc1Bqqfknu6l",
@@ -1509,7 +1519,9 @@
      "since": false,
      "sortDate": "2026-12-21",
      "more": [
-      "For: all riders"
+      "For: all riders",
+      "To or from Techo, Siem Reap-Angkor and Sihanoukville airports",
+      "Number of uses not printed"
      ],
      "scope": "destination",
      "place": "3 airports",
@@ -1737,7 +1749,8 @@
      "since": false,
      "sortDate": "2026-11-30",
      "more": [
-      "No end date printed · last posted 30 Nov"
+      "No end date printed · last posted 30 Nov",
+      "Voucher after completing the survey; phone number must be registered in the TADA app"
      ],
      "scope": "anywhere",
      "place": null,
@@ -1784,12 +1797,12 @@
      "stripOk": false
     },
     {
-     "offer": "Terms not published",
+     "offer": "Free cap, 50 to win",
      "name": "Free TADA cap, Siem Reap",
      "isCode": false,
      "link": "https://www.facebook.com/TADAKHM/posts/pfbid02gqEbmPgFAHXJNUa5DUJY6YUxW9H6Pdbi5x6GDNDrEQGJcNVTkbZ1duLuttJVwWq5l",
      "tiers": [
-      "all"
+      "bike"
      ],
      "ends": "25 Nov",
      "isNew": false,
@@ -1867,7 +1880,7 @@
      "since": false,
      "sortDate": "2026-11-16",
      "more": [
-      "Uses: 5",
+      "Uses: 5, max 2 a day",
       "For: all riders",
       "No end date printed · last posted 5 Dec"
      ],
@@ -1957,7 +1970,7 @@
      ],
      "ends": null,
      "isNew": false,
-     "kind": "destination",
+     "kind": "code-days",
      "when": "Fri",
      "who": "All riders",
      "whoLimited": false,
@@ -1971,46 +1984,14 @@
       "For: all riders",
       "No end date printed · last posted 13 Nov"
      ],
-     "scope": "destination",
-     "place": "Koh Norea",
+     "scope": "anywhere",
+     "place": null,
      "startISO": "2026-11-13",
      "endISO": "2026-12-13",
      "ended": true,
      "endedOn": "13 Dec",
      "month": 6000,
      "monthHow": "3,000 × 2 uses",
-     "stripOk": false
-    },
-    {
-     "offer": "Prize draw",
-     "name": "TADAWIN2",
-     "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid033ukDw7NSX3FmR8AZVLP6292UNEnLBcufMjA5EDHWHYWfHhMNJY4RY8WtnH7JsW4Yl",
-     "tiers": [
-      "all"
-     ],
-     "ends": null,
-     "isNew": false,
-     "kind": "draw",
-     "when": null,
-     "who": "All riders",
-     "whoLimited": false,
-     "isAd": false,
-     "date": "7 Nov",
-     "since": false,
-     "sortDate": "2026-11-07",
-     "more": [
-      "For: all riders",
-      "No end date printed · last posted 15 Dec"
-     ],
-     "scope": "anywhere",
-     "place": null,
-     "startISO": "2026-11-07",
-     "endISO": "2027-01-14",
-     "ended": false,
-     "endedOn": "14 Jan 2027",
-     "month": null,
-     "monthHow": null,
      "stripOk": false
     },
     {
@@ -2035,14 +2016,14 @@
       "Uses: 3 a week",
       "Days: Fri-Sun",
       "For: all riders",
-      "No end date printed · last posted 5 Nov"
+      "No end date printed · last posted 4 Dec"
      ],
      "scope": "province",
      "place": "Siem Reap",
      "startISO": "2026-11-05",
-     "endISO": "2026-12-05",
-     "ended": true,
-     "endedOn": "5 Dec",
+     "endISO": "2027-01-03",
+     "ended": false,
+     "endedOn": "3 Jan 2027",
      "month": 36000,
      "monthHow": "3,000 × 3 a week × 4 weeks",
      "stripOk": false
@@ -2078,6 +2059,40 @@
      "month": 10000,
      "monthHow": "1,000 × 10 uses",
      "stripOk": true
+    },
+    {
+     "offer": "Prize draw",
+     "name": "TADAWIN2",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid033ukDw7NSX3FmR8AZVLP6292UNEnLBcufMjA5EDHWHYWfHhMNJY4RY8WtnH7JsW4Yl",
+     "tiers": [
+      "all"
+     ],
+     "ends": null,
+     "isNew": false,
+     "kind": "draw",
+     "when": null,
+     "who": "All riders",
+     "whoLimited": false,
+     "isAd": false,
+     "date": "14 Oct",
+     "since": true,
+     "sortDate": "2026-10-14",
+     "more": [
+      "For: all riders",
+      "No end date printed · last posted 15 Dec",
+      "Final month, per 10 Dec post",
+      "Car trip = 2 entries, bike or tuk-tuk = 1"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-10-14",
+     "endISO": "2027-01-14",
+     "ended": false,
+     "endedOn": "14 Jan 2027",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
     }
    ]
   },
@@ -2088,7 +2103,7 @@
    "note": null,
    "promos": [
     {
-     "offer": "60% off · max 2,500",
+     "offer": "Up to 60% off · max 2,500",
      "name": "WOWDAY11",
      "isCode": true,
      "link": "https://www.facebook.com/wownowtaxiapp/posts/pfbid0f4aXQ78Fvkjwad598JLoVbAKdSs4A4vnNnQkLub6Drz1CALThmLAENNmm8yFZUo2l",
@@ -2098,7 +2113,7 @@
      "ends": "30 Nov",
      "isNew": false,
      "kind": "code-days",
-     "when": "11am–7pm daily",
+     "when": "Mon–Fri 11am–7pm",
      "who": "All riders",
      "whoLimited": false,
      "isAd": false,
@@ -2106,7 +2121,8 @@
      "since": false,
      "sortDate": "2026-11-04",
      "more": [
-      "Days: 11am-7pm daily",
+      "Uses: once a day",
+      "Days: Mon-Fri 11am-7pm",
       "For: all riders"
      ],
      "scope": "anywhere",
@@ -2170,8 +2186,9 @@
      "since": true,
      "sortDate": "2026-11-01",
      "more": [
-      "Uses: 6 coupons",
-      "For: new riders"
+      "Uses: 1 pack of 6 coupons",
+      "For: new riders",
+      "2 × 3,000 off, 1 × 70% and 3 × 30%, each max 3,000"
      ],
      "scope": "anywhere",
      "place": null,
@@ -2179,8 +2196,8 @@
      "endISO": "2026-11-30",
      "ended": true,
      "endedOn": "30 Nov",
-     "month": 108000,
-     "monthHow": "18,000 × 6 uses",
+     "month": 18000,
+     "monthHow": "18,000 × 1 uses",
      "stripOk": false
     }
    ]
@@ -2192,9 +2209,9 @@
    "note": null,
    "promos": [
     {
-     "offer": "60% off",
-     "name": "MOVE-NEWUSER",
-     "isCode": true,
+     "offer": "Up to 60% off, coupon bundle",
+     "name": "New-customer coupons",
+     "isCode": false,
      "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid05fXoeSaiczQpX8knU6bjMtNwoKMFc2aLLZk4byPtCnKGzTJ6CbWa5Q6Pxh7BWEvwl",
      "tiers": [
       "tuk-tuk",
@@ -2211,9 +2228,10 @@
      "since": false,
      "sortDate": "2026-12-16",
      "more": [
-      "Uses: bundle",
       "For: new riders",
-      "No end date printed · last posted 16 Dec"
+      "No end date printed · last posted 16 Dec",
+      "No code: coupons arrive on sign-up",
+      "Number of coupons and cap not printed"
      ],
      "scope": "anywhere",
      "place": null,
@@ -2226,7 +2244,7 @@
      "stripOk": false
     },
     {
-     "offer": "10% off",
+     "offer": "10% off tuk-tuk · 20% off car",
      "name": "Telegram sign-up",
      "isCode": false,
      "link": "https://www.facebook.com/MoveTaxiCambodia/posts/pfbid05fXoeSaiczQpX8knU6bjMtNwoKMFc2aLLZk4byPtCnKGzTJ6CbWa5Q6Pxh7BWEvwl",
@@ -2247,10 +2265,11 @@
      "more": [
       "Uses: unlimited",
       "For: riders who register on Telegram",
-      "No end date printed · last posted 16 Dec"
+      "No end date printed · last posted 16 Dec",
+      "No limit on rides or on the discount"
      ],
-     "scope": "anywhere",
-     "place": null,
+     "scope": "province",
+     "place": "Phnom Penh",
      "startISO": "2026-11-30",
      "endISO": "2027-01-15",
      "ended": false,
@@ -2299,7 +2318,7 @@
      "tiers": [
       "all"
      ],
-     "ends": "24 Nov",
+     "ends": "22 Nov",
      "isNew": false,
      "kind": "draw",
      "when": null,
@@ -2315,9 +2334,9 @@
      "scope": "anywhere",
      "place": null,
      "startISO": "2026-11-01",
-     "endISO": "2026-11-24",
+     "endISO": "2026-11-22",
      "ended": true,
-     "endedOn": "24 Nov",
+     "endedOn": "22 Nov",
      "month": null,
      "monthHow": null,
      "stripOk": false
@@ -2331,37 +2350,8 @@
    "note": "Sihanoukville only",
    "promos": [
     {
-     "offer": "Terms not published",
-     "name": "Free rides to UMALL prize booth",
-     "isCode": false,
-     "link": "https://www.facebook.com/limicambodia/posts/pfbid02Mj5dtA2CqMEB4eNPAZxSXTt5ZA3ZWgj81S5ix79mR4yXf1ChG29qD4hQ16MHPPV9l",
-     "tiers": [
-      "all"
-     ],
-     "ends": "7 Nov",
-     "isNew": false,
-     "kind": "destination",
-     "when": null,
-     "who": "All riders",
-     "whoLimited": false,
-     "isAd": false,
-     "date": "4 Nov",
-     "since": false,
-     "sortDate": "2026-11-04",
-     "more": [],
-     "scope": "destination",
-     "place": "UMALL, Sihanoukville",
-     "startISO": "2026-11-04",
-     "endISO": "2026-11-07",
-     "ended": true,
-     "endedOn": "7 Nov",
-     "month": null,
-     "monthHow": null,
-     "stripOk": false
-    },
-    {
-     "offer": "Terms not published",
-     "name": "Free Starbucks voucher ride",
+     "offer": "Free or half-price drink",
+     "name": "Starbucks drink vouchers",
      "isCode": false,
      "link": "https://www.facebook.com/limicambodia/posts/pfbid0NBHsnnRBEmxjzsytv6o9Y72uwjx4xNnWeJ7Vs5grmfx4gKfba42ZMtm6kMZxPnQdl",
      "tiers": [
@@ -2377,7 +2367,9 @@
      "date": "4 Nov",
      "since": false,
      "sortDate": "2026-11-04",
-     "more": [],
+     "more": [
+      "100 free-drink and 400 half-price vouchers for riding there"
+     ],
      "scope": "destination",
      "place": "Starbucks, Sihanoukville",
      "startISO": "2026-11-04",
@@ -2389,7 +2381,7 @@
      "stripOk": false
     },
     {
-     "offer": "32,000 riel off",
+     "offer": "Up to 32,000 riel off",
      "name": "New-user bundle",
      "isCode": false,
      "link": "https://www.facebook.com/limicambodia/posts/pfbid0ggPcfS5mEY4CLZCMCVRVgjnffTYjmqFPxchtZ57mRPXCoHEZKTCXCgXa2NqwUnPMl",
@@ -2408,14 +2400,44 @@
      "sortDate": "2026-11-03",
      "more": [
       "For: new riders",
-      "No end date printed · last posted 27 Nov"
+      "No end date printed · last posted 1 Dec",
+      "Last posted 1 Dec. Since 16 Dec Limi offers a $9.50 sign-up coupon in food posts instead; it does not say if rides count"
      ],
      "scope": "province",
      "place": "Sihanoukville",
      "startISO": "2026-11-03",
-     "endISO": "2026-12-27",
-     "ended": false,
-     "endedOn": "27 Dec",
+     "endISO": "2026-12-15",
+     "ended": true,
+     "endedOn": "15 Dec",
+     "month": null,
+     "monthHow": null,
+     "stripOk": false
+    },
+    {
+     "offer": "Free rides",
+     "name": "Free rides to UMALL prize booth",
+     "isCode": false,
+     "link": "https://www.facebook.com/limicambodia/posts/pfbid02Mj5dtA2CqMEB4eNPAZxSXTt5ZA3ZWgj81S5ix79mR4yXf1ChG29qD4hQ16MHPPV9l",
+     "tiers": [
+      "all"
+     ],
+     "ends": "7 Nov",
+     "isNew": false,
+     "kind": "destination",
+     "when": null,
+     "who": "All riders",
+     "whoLimited": false,
+     "isAd": false,
+     "date": "25 Oct",
+     "since": true,
+     "sortDate": "2026-10-25",
+     "more": [],
+     "scope": "destination",
+     "place": "UMALL, Sihanoukville",
+     "startISO": "2026-10-25",
+     "endISO": "2026-11-07",
+     "ended": true,
+     "endedOn": "7 Nov",
      "month": null,
      "monthHow": null,
      "stripOk": false
@@ -6938,49 +6960,252 @@
    {
     "op": "PassApp",
     "code": "Partner locations",
-    "caps": {
-     "The Slay": 3000,
-     "Woodland International School": 3000,
-     "Keang You Boutique Hotel": 3000,
-     "Vue Aston": 2500,
-     "Prasethapheap Hospital": 3000,
-     "Borey Heng Heang City": 3000,
-     "Sokha Beach Sihanouk": 4000,
-     "Era Badminton Club": 3000,
-     "Riverbeach Residential Building": 3000,
-     "Coco Coffee": 3000,
-     "Borey Garnet": 3000,
-     "Go Gym Cambodia": 2000,
-     "Cafe Chiet": 3000,
-     "Chillyard": 4000,
-     "Vachana Dental Clinic": 3000,
-     "Sai & Su Hotel": 3000,
-     "The Giving Tree International School": 3000,
-     "Woodland International Primary Campus": 3000,
-     "Rokha Spa": 3000,
-     "Lazé cafe": 3000,
-     "Bro&Sis Eatery": 3000,
-     "Grand Residence": 3000,
-     "Khema International Hospital": 3000,
-     "Anina Office and Serviced Apartment": 3000,
-     "Block 21 by VNL": 3000,
-     "Nimith Hotel & Restaurant": 3000,
-     "Haha Camping": 3000,
-     "Monivong Clover Hotel": 3000,
-     "Astro Club": 4000,
-     "Norkor Thom Apartment": 3000,
-     "JD Polman Hotel & Residence": 3000,
-     "Smile Boutique Hotel By EHM": 3000,
-     "Morodok Khmer Apartment": 3000,
-     "BongKe Cafe & Pub": 3000,
-     "7 Days Premium Hotel Phnom Penh": 3000,
-     "Svay Tum": 3000,
-     "Coco Park Cafe": 3000,
-     "Concord Party KTV": 3000,
-     "Grand Phnom Penh Golf Club": 3000,
-     "Cafe Klaing": 3000,
-     "Savage": 3000,
-     "Damnak Brasit": 3000
+    "byPlace": {
+     "The Slay": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Woodland International School": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Keang You Boutique Hotel": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Vue Aston": {
+      "pct": 50.0,
+      "cap": 2500,
+      "uses": 4
+     },
+     "Prasethapheap Hospital": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Borey Heng Heang City": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Sokha Beach Sihanouk": {
+      "pct": 50.0,
+      "cap": 4000,
+      "uses": 4
+     },
+     "Era Badminton Club": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Riverbeach Residential Building": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Coco Coffee": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Borey Garnet": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Go Gym Cambodia": {
+      "pct": 30.0,
+      "cap": 2000,
+      "uses": 10
+     },
+     "Cafe Chiet": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Chillyard": {
+      "pct": 50.0,
+      "cap": 4000,
+      "uses": 2
+     },
+     "Hanuman Fitness": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Vachana Dental Clinic": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Relax Gym": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 3
+     },
+     "Sai & Su Hotel": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 4
+     },
+     "The Giving Tree International School": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Woodland International Primary Campus": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Royal Phnom Penh Golf Club": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "SNV Badminton": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Rokha Spa": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Jumpzilla": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Lazé cafe": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Bro&Sis Eatery": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Grand Residence": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 5
+     },
+     "Khema International Hospital": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Anina Office and Serviced Apartment": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Block 21 by VNL": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Nimith Hotel & Restaurant": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 3
+     },
+     "Haha Camping": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Monivong Clover Hotel": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Astro Club": {
+      "pct": 50.0,
+      "cap": 4000,
+      "uses": 2
+     },
+     "Norkor Thom Apartment": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "One Fitness": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 3
+     },
+     "JD Polman Hotel & Residence": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Smile Boutique Hotel By EHM": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Morodok Khmer Apartment": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "My Gym Fitness": {
+      "pct": 50.0,
+      "cap": 4000,
+      "uses": 2
+     },
+     "BongKe Cafe & Pub": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "7 Days Premium Hotel Phnom Penh": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Svay Tum": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Coco Park Cafe": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Concord Party KTV": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Grand Phnom Penh Golf Club": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Cafe Klaing": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Savage": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     },
+     "Damnak Brasit": {
+      "pct": 50.0,
+      "cap": 3000,
+      "uses": 2
+     }
     },
     "tiers": [
      "3W",
@@ -6996,25 +7221,9 @@
     "ends": "31 Dec"
    },
    {
-    "op": "TADA",
-    "code": "FLYTADA",
-    "caps": null,
-    "tiers": [
-     "4W"
-    ],
-    "pct": null,
-    "cap": null,
-    "flat": 12000,
-    "days": null,
-    "newOnly": false,
-    "where": "names:Techo International Airport|Siem Reap-Angkor International Airport|Sihanouk International Airport",
-    "uses": "",
-    "ends": "10 Jan 2027"
-   },
-   {
     "op": "Grab",
     "code": "DAYOFF",
-    "caps": null,
+    "byPlace": null,
     "tiers": [
      "3W"
     ],
@@ -7033,7 +7242,7 @@
    {
     "op": "PassApp",
     "code": "WEEKDAY",
-    "caps": null,
+    "byPlace": null,
     "tiers": [
      "3W",
      "4W"
@@ -7050,28 +7259,12 @@
     "newOnly": false,
     "where": null,
     "uses": "2 a week",
-    "ends": "31 Dec 2099"
-   },
-   {
-    "op": "Grab",
-    "code": "GOGREEN",
-    "caps": null,
-    "tiers": [
-     "4W"
-    ],
-    "pct": 40.0,
-    "cap": 4000,
-    "flat": null,
-    "days": null,
-    "newOnly": false,
-    "where": null,
-    "uses": "4 uses",
-    "ends": "31 Dec"
+    "ends": null
    },
    {
     "op": "TADA",
     "code": "TADACAR80",
-    "caps": null,
+    "byPlace": null,
     "tiers": [
      "4W"
     ],
@@ -7081,13 +7274,13 @@
     "days": null,
     "newOnly": false,
     "where": null,
-    "uses": "5 uses",
-    "ends": "4 Jan 2027"
+    "uses": "5 uses, max 2 a day",
+    "ends": null
    },
    {
     "op": "PassApp",
     "code": "WEEKEND",
-    "caps": null,
+    "byPlace": null,
     "tiers": [
      "3W",
      "4W"
@@ -7103,12 +7296,12 @@
     "newOnly": false,
     "where": null,
     "uses": "2 uses",
-    "ends": "31 Dec 2099"
+    "ends": null
    },
    {
     "op": "Grab",
     "code": "GRABXMAS",
-    "caps": null,
+    "byPlace": null,
     "tiers": [
      "3W"
     ],
@@ -7123,13 +7316,13 @@
     ],
     "newOnly": false,
     "where": null,
-    "uses": "10 a month",
+    "uses": "10 uses",
     "ends": "31 Dec"
    },
    {
     "op": "PassApp",
     "code": "EMART24",
-    "caps": null,
+    "byPlace": null,
     "tiers": [
      "3W",
      "4W"
@@ -7146,7 +7339,7 @@
    {
     "op": "Grab",
     "code": "GRABNEW26",
-    "caps": null,
+    "byPlace": null,
     "tiers": [
      "3W",
      "4W"
@@ -7161,26 +7354,9 @@
     "ends": "31 Dec"
    },
    {
-    "op": "PassApp",
-    "code": "PASSAPP",
-    "caps": null,
-    "tiers": [
-     "3W",
-     "4W"
-    ],
-    "pct": null,
-    "cap": null,
-    "flat": 15000,
-    "days": null,
-    "newOnly": true,
-    "where": null,
-    "uses": "total",
-    "ends": "31 Dec"
-   },
-   {
     "op": "Grab",
     "code": "GRABFIRST",
-    "caps": null,
+    "byPlace": null,
     "tiers": [
      "3W",
      "4W"
@@ -7210,7 +7386,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7228,7 +7404,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7246,7 +7422,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 4,000 · to 31 Dec"
      }
     ]
    },
@@ -7264,7 +7440,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7282,7 +7458,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7300,7 +7476,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7318,7 +7494,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7336,7 +7512,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7354,7 +7530,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7372,7 +7548,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 30% off ×10, max 2,000 · to 31 Dec"
      }
     ]
    },
@@ -7390,7 +7566,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7408,7 +7584,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×5, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7426,7 +7602,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7444,7 +7620,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7462,7 +7638,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7480,7 +7656,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7498,7 +7674,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7516,7 +7692,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7534,7 +7710,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7552,7 +7728,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 4,000 · to 31 Dec"
      }
     ]
    },
@@ -7570,7 +7746,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×3, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7588,7 +7764,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7606,7 +7782,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×3, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7624,7 +7800,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7642,7 +7818,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×3, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7660,7 +7836,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7678,7 +7854,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7696,7 +7872,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7714,7 +7890,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7732,7 +7908,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×4, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7750,7 +7926,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7768,7 +7944,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7786,7 +7962,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×4, max 4,000 · to 31 Dec"
      }
     ]
    },
@@ -7804,7 +7980,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7822,7 +7998,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7840,7 +8016,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7858,7 +8034,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7876,7 +8052,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×4, max 2,500 · to 31 Dec"
      }
     ]
    },
@@ -7894,7 +8070,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -7912,7 +8088,7 @@
      {
       "op": "PassApp",
       "active": true,
-      "text": "PassApp Partner locations · 50% off, max 3,000 · to 31 Dec"
+      "text": "PassApp Partner locations · 50% off ×2, max 3,000 · to 31 Dec"
      }
     ]
    },
@@ -8356,7 +8532,7 @@
      {
       "op": "Limi",
       "active": false,
-      "text": "Limi Free Starbucks voucher ride · Free Starbucks voucher ride · ended 10 Nov"
+      "text": "Limi Starbucks drink vouchers · Starbucks drink vouchers · ended 10 Nov"
      }
     ]
    },
@@ -8374,25 +8550,7 @@
      {
       "op": "Grab",
       "active": false,
-      "text": "Grab IFLF2026 · 50% off · ended 8 Nov"
-     }
-    ]
-   },
-   {
-    "name": "Koh Norea",
-    "ll": [
-     11.5438,
-     104.9636
-    ],
-    "kind": null,
-    "province": false,
-    "active": false,
-    "op": "TADA",
-    "lines": [
-     {
-      "op": "TADA",
-      "active": false,
-      "text": "TADA DDDANCHOR · 3,000 off · ended 13 Dec"
+      "text": "Grab IFLF2026 · 50% off, max 5,000 · ended 8 Nov"
      }
     ]
    },
@@ -8440,13 +8598,13 @@
      10.627,
      103.522
     ],
-    "active": true,
+    "active": false,
     "op": "Limi",
     "promos": [
      {
       "op": "Limi",
-      "active": true,
-      "text": "Limi New-user bundle · 32,000 off · to 27 Dec"
+      "active": false,
+      "text": "Limi New-user bundle · 32,000 off · ended 15 Dec"
      },
      {
       "op": "TADA",
@@ -8473,6 +8631,11 @@
       "op": "TADA",
       "active": true,
       "text": "TADA BIKEDEC · 30% off, max 1,000 · to 31 Dec"
+     },
+     {
+      "op": "Moove",
+      "active": true,
+      "text": "Moove Telegram sign-up · 10% off · no end date printed"
      }
     ]
    },
@@ -8491,6 +8654,11 @@
       "text": "TADA BIKEDEC · 30% off, max 1,000 · to 31 Dec"
      },
      {
+      "op": "TADA",
+      "active": true,
+      "text": "TADA HELLOBIKE · 80% off, max 3,000 · no end date printed"
+     },
+     {
       "op": "Grab",
       "active": false,
       "text": "Grab RUNWITHGRAB · 60% off, max 4,000 · ended 6 Dec"
@@ -8504,11 +8672,6 @@
       "op": "PassApp",
       "active": false,
       "text": "PassApp LOVESR · 3,000 off · ended 7 Dec"
-     },
-     {
-      "op": "TADA",
-      "active": false,
-      "text": "TADA HELLOBIKE · 80% off, max 3,000 · ended 5 Dec"
      },
      {
       "op": "TADA",

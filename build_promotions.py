@@ -13,7 +13,7 @@ If none was printed: last time it was seen + 30 days, flagged end_estimated=1.
 
     python build_promotions.py
 """
-import json, re, sqlite3, sys
+import json, re, sqlite3, sys, unicodedata
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -44,9 +44,10 @@ TITLES = {
     "PASSAPP-PARTNERS": "Partner locations",
     "LIMI-NEWUSER": "New-user bundle",
     "LIMI-UMALL": "Free rides to UMALL prize booth",
-    "LIMI-STARBUCKS": "Free Starbucks voucher ride",
+    "LIMI-STARBUCKS": "Starbucks drink vouchers",
     "MOVE-PACK": "$0.99 monthly coupon pack",
     "MOVE-TELEGRAM": "Telegram sign-up",
+    "MOVE-NEWUSER": "New-customer coupons",
     "TADA-CAPS": "Free TADA cap, Siem Reap",
     "TADA-SURVEY": "Heineken survey",
     "WOWNOW-NEWRIDER": "New-rider tuk-tuk pack",
@@ -103,7 +104,7 @@ SCOPE = {
     ("PassApp", "KHEXPO"): ("destination", "Koh Pich expo"),
     ("PassApp", "PASSAPP-PARTNERS"): ("destination", "Partner places"),
     ("PassApp", "LOVESR"): ("province", "Siem Reap"),
-    ("TADA", "DDDANCHOR"): ("destination", "Koh Norea"),
+    ("Moove", "MOVE-TELEGRAM"): ("province", "Phnom Penh"),   # 30 Nov: "Phnom Penh only". DDDANCHOR has no place limit (6 Nov reel).
     ("Grab", "SKIPTHEJAM"): ("destination", "Koh Pich (Night Runners HQ)"),
     ("TADA", "SEAFEST"): ("province", "Sihanoukville"),
     ("PassApp", "GO2SEA"): ("province", "Sihanoukville"),
@@ -257,6 +258,18 @@ for code, terms in EXTRA_CODES.items():
     if imgs:
         build(code, imgs[0]["op"], imgs, terms)
 
+# A guessed end date counts from the last post naming the code, videos included (they have no image, so
+# they are not in the groups above). 22 Dec: HELLOBIKE was ended on a guess though a 4 Dec reel still sold it.
+WORDS = {"PASSAPP", "WEEKEND", "LUCKY", "NOVEMBER"}   # codes that are also ordinary words
+_posts = [(o, d, unicodedata.normalize("NFKC", t or "").upper()) for o, d, t in c.execute(
+    "select competitor, posted_date, text from posts join pages using(page_slug)")]
+for op, key, seen_ in c.execute("select operator, promo_key, last_seen from promotions where end_estimated = 1").fetchall():
+    if key in WORDS or "-" in key:
+        continue
+    last = max([d for o, d, t in _posts if o == op and re.search(rf"(?<![#\w]){re.escape(key)}(?!\w)", t)] + [seen_])
+    c.execute("update promotions set last_seen = ?, end_date = ? where operator = ? and promo_key = ?",
+              (last, (date.fromisoformat(last) + timedelta(days=GRACE_DAYS)).isoformat(), op, key))
+
 # Corrections from re-reading the artwork and captions (9 Dec). Each says what the source says.
 CORRECTIONS = {
     ("PassApp", "WEEKEND"): dict(days="Fri-Sun"),        # caption: every Friday, Saturday & Sunday
@@ -264,6 +277,13 @@ CORRECTIONS = {
     ("PassApp", "PASSAPPABA"): dict(start_date="2026-10-13", end_date="2027-04-12", end_estimated=0),
     ("Grab", "SKIPTHEJAM"): dict(tier="bike", days="Tue 5:30pm-10:30pm"),   # caption 14 Dec: GrabBike, 5:30-10:30pm
     ("PassApp", "PASSAPP"): dict(end_date="2026-12-31", end_estimated=1),   # Kevin 14 Dec: no end printed; 12-13 Dec on the artwork is MEGA1212's. Assume December.
+    # 22 Dec audit: real first post of long-running offers
+    ("Grab", "GRABXABA"): dict(start_date="2026-08-04"),
+    ("Grab", "GRABNEW26"): dict(start_date="2026-10-16"),
+    ("TADA", "TADAWIN2"): dict(start_date="2026-10-14"),
+    # Limi: every sign-up post since 16 Dec offers a $9.50 coupon in food adverts; the ride bundle was last posted 1 Dec
+    ("Limi", "LIMI-NEWUSER"): dict(last_seen="2026-12-01", end_date="2026-12-15", end_estimated=1),
+    ("PassApp", "SAFERIDE"): dict(days="Fri-Sun nights"),   # posts disagree: 5pm-6am (1, 14 Nov) / 8pm-5am (Oct, 28 Nov)
     ("Grab", "LUCKY"): dict(end_date="2026-11-30", end_estimated=0, tier="tuk-tuk, bike, car (SaveLuy)"),
                                                          # caption 18 Nov: valid until 30 Nov; GrabBike, Standard TukTuk, SaveLuy Car only
                                                          # PassApp's own ad (Ad Library, 4 Dec) prints 13 Oct 2026 - 12 Apr 2027  # 16 Nov: new & existing users, no day limit;
