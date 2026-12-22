@@ -58,7 +58,6 @@ export interface DashboardData {
   footer: string
   map: MapData
   fare: FareData
-  bike: BikeData
 }
 
 export interface FareCell {
@@ -122,19 +121,4 @@ export interface MapData {
 export interface DateRange {
   from: string
   to: string
-}
-
-export interface BikeData {
-  date: string
-  zones: { cols: string[]; rows: { op: string; cells: ("yes" | "no" | "nc" | "some")[]; note: string; link?: string }[] }
-  blocks: {
-    code: string
-    name: string
-    baseOk: boolean
-    rows: { op: string; key: string; service: string; fee: number; time: string; min: number | null; base: number; perKm: number; r2: number; n: number }[]
-    cols: { key: string; op: string }[]
-    fitTime: string
-    quotes: ({ time: string; km: number } & Record<string, number | string>)[]
-  }[]
-  map: MapData
 }

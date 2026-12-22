@@ -315,9 +315,6 @@ data = {
     "historyFrom": min(p["first_seen"] for p in promos),
     "fare": map_data.fare_rates(),
     "map": map_data.build(promos, TODAY.isoformat(), DRAWS, PAID, fmt_date),
-    # 2W tab: bike fares + zones, and the map rebuilt from bike promotions only
-    "bike": map_data.bike() | {"map": map_data.build([p for p in promos if "bike" in (p["tier"] or "").lower()],
-                                                      TODAY.isoformat(), DRAWS, PAID, fmt_date)},
     "footer": ("Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since "
                "1 Nov, when collection of the artwork began. Codes with no printed end date stay listed "
                "30 days after their last post."),
