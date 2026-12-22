@@ -22,8 +22,9 @@ export function StickerSurvey({ data, s }: { data: DashboardData; s: StickerData
   const step = "flex h-full w-8 cursor-pointer items-center justify-center hover:bg-muted disabled:pointer-events-none disabled:opacity-30"
   const share = m.share!, counts = m.counts!
   return (
-    <section className="mt-9">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+    <section className="mt-6">
+      {/* stays at the top while scrolling, so the month can be changed from the map and table */}
+      <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-2 border-b bg-background px-4 py-2.5 text-xs text-muted-foreground sm:-mx-7 sm:px-7">
         <span>Month</span>
         <div className="flex h-8 items-center divide-x overflow-hidden rounded-md border text-foreground">
           <button aria-label="Previous month" disabled={!prev} onClick={() => setKey(prev.key)} className={step}><ChevronLeft className="size-3.5" /></button>
