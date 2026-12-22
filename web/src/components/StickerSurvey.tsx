@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { Fragment, useEffect, useRef, useState } from "react"
 import L from "leaflet"
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react"
 import "leaflet/dist/leaflet.css"
@@ -21,11 +21,8 @@ export function StickerSurvey({ data, s }: { data: DashboardData; s: StickerData
   const m = counted[i], prev = counted[i - 1], next = counted[i + 1]
   const step = "flex h-full w-8 cursor-pointer items-center justify-center hover:bg-muted disabled:pointer-events-none disabled:opacity-30"
   const share = m.share!, counts = m.counts!
-  return (
-    <section className="mt-6">
-      {/* stays at the top while scrolling, so the month can be changed from the map and table */}
-      <div className="sticky top-0 z-20 -mx-4 flex flex-wrap items-center gap-2 border-b bg-background px-4 py-2.5 text-xs text-muted-foreground sm:-mx-7 sm:px-7">
-        <span>Month</span>
+  // shown twice: above the cards and beside the place table
+  const picker = (
         <div className="flex h-8 items-center divide-x overflow-hidden rounded-md border text-foreground">
           <button aria-label="Previous month" disabled={!prev} onClick={() => setKey(prev.key)} className={step}><ChevronLeft className="size-3.5" /></button>
           <div className="relative h-full">
@@ -37,6 +34,13 @@ export function StickerSurvey({ data, s }: { data: DashboardData; s: StickerData
           </div>
           <button aria-label="Next month" disabled={!next} onClick={() => setKey(next.key)} className={step}><ChevronRight className="size-3.5" /></button>
         </div>
+  )
+  return (
+    <section className="mt-6">
+      {/* stays at the top while scrolling, so the month can be changed from the map and table */}
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <span>Month</span>
+        {picker}
         <span className="ml-1">Phnom Penh · {n(m.n)} vehicles</span>
       </div>
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -59,10 +63,13 @@ export function StickerSurvey({ data, s }: { data: DashboardData; s: StickerData
           )
         })}
       </div>
-      <Trend s={s} mark={mark} picked={key} />
-      <div className="mt-12 grid items-start gap-x-8 gap-y-10 lg:grid-cols-2">
+      <div className="mt-12">
+        <h3 className="mb-3 text-sm font-medium">Share by month <span className="font-normal text-muted-foreground">· Phnom Penh only, the points visited every round</span></h3>
+        <Trend months={s.months} ops={s.ops} mark={mark} picked={key} name="Phnom Penh" />
+      </div>
+      <div className="mt-12 grid items-start gap-x-8 gap-y-10 min-[1360px]:grid-cols-2">
         <PlaceMap m={m} ops={s.ops} mark={mark} />
-        <PlaceTable m={m} prev={prev} ops={s.ops} mark={mark} />
+        <PlaceTable m={m} prev={prev} ops={s.ops} mark={mark} picker={picker} months={s.months} />
       </div>
       <p className="mt-10 max-w-3xl text-xs leading-relaxed text-muted-foreground">
         Share = vehicles with that sticker ÷ every vehicle counted, no-sticker included. The small remainder is WOWNOW, other
@@ -92,7 +99,9 @@ function Lines({ x, ops, mark }: { x: { share: Record<string, number> }; ops: st
   ))
 }
 
-function Trend({ s, mark, picked }: { s: StickerData; mark: Mark; picked: string }) {
+type Point = Pick<StickerMonth, "key" | "label" | "name" | "year" | "n" | "share">
+
+function Trend({ months: ms, ops, mark, picked, name, height: H = 320 }: { months: Point[]; ops: string[]; mark: Mark; picked: string; name: string; height?: number }) {
   const box = useRef<HTMLDivElement>(null)
   const [W, setW] = useState(800)
   const [at, setAt] = useState<number | null>(null)
@@ -102,21 +111,27 @@ function Trend({ s, mark, picked }: { s: StickerData; mark: Mark; picked: string
     ro.observe(box.current)
     return () => ro.disconnect()
   }, [])
-  const ms = s.months, H = 320, left = 44, right = 128, top = 12, bottom = 44
-  const yTop = Math.ceil(Math.max(...ms.flatMap((m) => (m.share ? s.ops.map((o) => m.share![o]) : [0]))) / 10) * 10
+  const left = 44, right = 128, top = 12, bottom = 44
+  const yTop = Math.ceil(Math.max(...ms.flatMap((m) => (m.share ? ops.map((o) => m.share![o]) : [0]))) / 10) * 10
   const X = (i: number) => left + 12 + (i / (ms.length - 1)) * (W - left - right - 24)
   const Y = (v: number) => top + (1 - v / yTop) * (H - top - bottom)
   // a month with no data breaks the line instead of being bridged
   const runs: number[][] = [[]]
   ms.forEach((m, i) => { if (m.share) runs[runs.length - 1].push(i); else runs.push([]) })
   const end = ms.length - 1
+  // names at the line ends, nudged apart so they never overlap
+  const lastAt = ms.reduce((a, m, i) => (m.share ? i : a), 0)
+  const ends = ops.map((o) => ({ o, y: Y(ms[lastAt].share![o]) })).sort((a, b) => a.y - b.y)
+  for (let i = ends.length - 2, max = H - bottom; i >= -1; i--) {
+    const e = ends[i + 1]
+    e.y = Math.min(e.y, max); max = e.y - 14
+  }
+  const gapEnd = (i: number) => { while (ms[i + 1] && !ms[i + 1].share) i++; return i }   // one label per gap
   const every = W < 560 ? 3 : 1
   const hit = at == null ? null : ms[at]
   return (
-    <div className="mt-12">
-      <h3 className="text-sm font-medium">Share by month <span className="font-normal text-muted-foreground">· Phnom Penh only, the points visited every round</span></h3>
-      <div ref={box} className="relative mt-3" onMouseLeave={() => setAt(null)}>
-        <svg width={W} height={H} className="block" role="img" aria-label="Sticker share by month in Phnom Penh"
+      <div ref={box} className="relative" onMouseLeave={() => setAt(null)}>
+        <svg width={W} height={H} className="block" role="img" aria-label={`Sticker share by month, ${name}`}
           onMouseMove={(e) => {
             const x = e.clientX - e.currentTarget.getBoundingClientRect().left
             setAt(ms.reduce((a, _, i) => (Math.abs(X(i) - x) < Math.abs(X(a) - x) ? i : a), 0))
@@ -132,29 +147,28 @@ function Trend({ s, mark, picked }: { s: StickerData; mark: Mark; picked: string
             <g key={i} fontSize="11" fill="#85858e" textAnchor="middle">
               {(end - i) % every === 0 && <text x={X(i)} y={H - 24} fill={m.key === picked ? "#fafafa" : undefined}>{m.label}</text>}
               {((i === 0 && W >= 560) || m.label === "Jan") && <text x={X(i)} y={H - 8}>{m.year}</text>}
-              {!m.share && W >= 560 && <text x={X(i)} y={Y(yTop * 0.62)}>no data</text>}
+              {!m.share && ms[i - 1]?.share !== null && W >= 560 && <text x={(X(i) + X(gapEnd(i))) / 2} y={Y(yTop * 0.62)}>no data</text>}
             </g>
           ))}
           {at != null && <line x1={X(at)} x2={X(at)} y1={top} y2={H - bottom} stroke="#52525b" />}
-          {s.ops.map((o) => (
+          {ops.map((o) => (
             <g key={o}>
               {runs.map((r, k) => <polyline key={k} fill="none" stroke={mark(o).color} strokeWidth={2} strokeLinejoin="round"
                 points={r.map((i) => `${X(i)},${Y(ms[i].share![o])}`).join(" ")} />)}
               {ms.map((m, i) => m.share && <circle key={i} cx={X(i)} cy={Y(m.share[o])} r={at === i ? 5 : 4} fill={mark(o).color} stroke="#09090b" strokeWidth={2} />)}
-              <text x={X(end) + 12} y={Y(ms[end].share![o]) + 4} fontSize="12" fill="#d4d4d8">{o} {pct(ms[end].share![o])}</text>
             </g>
           ))}
+          {ends.map(({ o, y }) => <text key={o} x={X(end) + 12} y={y + 4} fontSize="12" fill="#d4d4d8">{o} {pct(ms[lastAt].share![o])}</text>)}
         </svg>
         {hit && at != null && (
           <div className="pointer-events-none absolute top-2 w-44 rounded-md border bg-popover px-3 py-2 text-xs shadow"
-            style={{ left: Math.max(0, X(at) + 190 > W ? X(at) - 188 : X(at) + 12) }}>
+            style={{ left: Math.max(0, X(at) + 190 > W - right ? X(at) - 188 : X(at) + 12) }}>
             <div className="mb-1 font-medium">{hit.name} {hit.year}</div>
-            {hit.share ? <><Lines x={{ share: hit.share }} ops={s.ops} mark={mark} /><div className="mt-1 text-muted-foreground">{n(hit.n)} counted</div></>
+            {hit.share ? <><Lines x={{ share: hit.share }} ops={ops} mark={mark} /><div className="mt-1 text-muted-foreground">{n(hit.n)} counted</div></>
               : <div className="text-muted-foreground">Nothing collected</div>}
           </div>
         )}
       </div>
-    </div>
   )
 }
 
@@ -233,11 +247,15 @@ function PlaceMap({ m, ops: main, mark }: PlaceProps) {
   )
 }
 
-function PlaceTable({ m, prev, ops, mark }: PlaceProps & { prev?: StickerMonth }) {
+function PlaceTable({ m, prev, ops, mark, picker, months }: PlaceProps & { prev?: StickerMonth; picker: React.ReactNode; months: StickerMonth[] }) {
+  const [open, setOpen] = useState<string | null>(null)
   const td = "py-2.5 pl-2 sm:pl-3 text-right tabular-nums whitespace-nowrap"
   return (
     <div className="min-w-0">
-      <h3 className="mb-3 flex min-h-8 items-center gap-1 text-sm font-medium">By place <span className="font-normal text-muted-foreground">· {m.period}{prev && `, change vs ${prev.label} in points`}</span></h3>
+      <div className="mb-3 flex min-h-8 flex-wrap items-center justify-between gap-2">
+        <h3 className="text-sm font-medium">By place{prev && <span className="font-normal text-muted-foreground"> · change vs {prev.label} in points</span>}<span className="block text-xs font-normal text-muted-foreground">Click a place for its graph</span></h3>
+        {picker}
+      </div>
       <div className="overflow-x-auto">
         <table className="w-full text-xs sm:text-sm">
           <thead>
@@ -251,8 +269,12 @@ function PlaceTable({ m, prev, ops, mark }: PlaceProps & { prev?: StickerMonth }
             {m.places.map((p) => {
               const was = prev?.places.find((x) => x.name === p.name)
               return (
-              <tr key={p.name} className="border-b">
-                <td className="py-2.5 sm:whitespace-nowrap">{p.name}<div className="text-xs text-muted-foreground">{p.city}</div></td>
+              <Fragment key={p.name}>
+              <tr className="cursor-pointer border-b hover:bg-muted/40" onClick={() => setOpen(open === p.name ? null : p.name)}>
+                <td className="py-2.5 sm:whitespace-nowrap">
+                  <button aria-expanded={open === p.name} className="flex cursor-pointer items-center gap-1 text-left">
+                    {p.name}<ChevronDown className={`hidden size-3.5 shrink-0 text-muted-foreground transition-transform sm:block ${open === p.name ? "rotate-180" : ""}`} />
+                  </button><div className="text-xs text-muted-foreground">{p.city}</div></td>
                 {ops.map((o) => (
                   <td key={o} className={td} title={`${n(p.counts[o])} of ${n(p.n)} vehicles${was ? ` · ${prev!.label}: ${pct(was.share[o])}, ${n(was.counts[o])} of ${n(was.n)}` : ""}`}>
                     {pct(p.share[o])}
@@ -261,6 +283,19 @@ function PlaceTable({ m, prev, ops, mark }: PlaceProps & { prev?: StickerMonth }
                 ))}
                 <td className={td + " text-muted-foreground"}>{n(p.n)}</td>
               </tr>
+              {open === p.name && (
+                <tr className="border-b">
+                  <td colSpan={ops.length + 2} className="max-w-0 py-4">
+                    <Trend ops={ops} mark={mark} picked={m.key} name={p.name} height={240}
+                      months={months.map((x) => {
+                        const at = x.places.find((y) => y.name === p.name)
+                        return { key: x.key, label: x.label, name: x.name, year: x.year, n: at?.n ?? 0, share: at?.share ?? null }
+                      })} />
+                    {p.city !== "Phnom Penh" && <p className="mt-1 text-xs text-muted-foreground">Few vehicles are counted here each month, so small ups and downs are rough.</p>}
+                  </td>
+                </tr>
+              )}
+              </Fragment>
               )
             })}
           </tbody>
