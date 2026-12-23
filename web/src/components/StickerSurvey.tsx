@@ -90,16 +90,17 @@ function Change({ d, unit = "" }: { d: number; unit?: string }) {
   )
 }
 
-function Lines({ x, ops, mark }: { x: { share: Record<string, number> }; ops: string[]; mark: Mark }) {
+function Lines({ x, ops, mark }: { x: { share: Record<string, number>; counts: Record<string, number> }; ops: string[]; mark: Mark }) {
   return ops.map((o) => (
-    <div key={o} className="flex items-center justify-between gap-5">
+    <div key={o} className="grid grid-cols-[1fr_auto_42px] items-center gap-3">
       <span className="flex items-center gap-1.5"><i className="inline-block size-2 rounded-full" style={{ background: mark(o).color }} />{o}</span>
-      <span className="tabular-nums">{pct(x.share[o])}</span>
+      <span className="text-right text-muted-foreground tabular-nums">{n(x.counts[o])}</span>
+      <span className="text-right tabular-nums">{pct(x.share[o])}</span>
     </div>
   ))
 }
 
-type Point = Pick<StickerMonth, "key" | "label" | "name" | "year" | "n" | "share">
+type Point = Pick<StickerMonth, "key" | "label" | "name" | "year" | "n" | "share" | "counts">
 
 function Trend({ months: ms, ops, mark, picked, name, height: H = 320 }: { months: Point[]; ops: string[]; mark: Mark; picked: string; name: string; height?: number }) {
   const box = useRef<HTMLDivElement>(null)
@@ -161,10 +162,10 @@ function Trend({ months: ms, ops, mark, picked, name, height: H = 320 }: { month
           {ends.map(({ o, y }) => <text key={o} x={X(end) + 12} y={y + 4} fontSize="12" fill="#d4d4d8">{o} {pct(ms[lastAt].share![o])}</text>)}
         </svg>
         {hit && at != null && (
-          <div className="pointer-events-none absolute top-2 w-44 rounded-md border bg-popover px-3 py-2 text-xs shadow"
-            style={{ left: Math.max(0, X(at) + 190 > W - right ? X(at) - 188 : X(at) + 12) }}>
+          <div className="pointer-events-none absolute top-2 w-52 rounded-md border bg-popover px-3 py-2 text-xs shadow"
+            style={{ left: Math.max(0, X(at) + 222 > W - right ? X(at) - 220 : X(at) + 12) }}>
             <div className="mb-1 font-medium">{hit.name} {hit.year}</div>
-            {hit.share ? <><Lines x={{ share: hit.share }} ops={ops} mark={mark} /><div className="mt-1 text-muted-foreground">{n(hit.n)} counted</div></>
+            {hit.share ? <><Lines x={{ share: hit.share, counts: hit.counts! }} ops={ops} mark={mark} /><div className="mt-1 text-muted-foreground">{n(hit.n)} vehicles counted</div></>
               : <div className="text-muted-foreground">Nothing collected</div>}
           </div>
         )}
@@ -289,7 +290,7 @@ function PlaceTable({ m, prev, ops, mark, picker, months }: PlaceProps & { prev?
                     <Trend ops={ops} mark={mark} picked={m.key} name={p.name} height={240}
                       months={months.map((x) => {
                         const at = x.places.find((y) => y.name === p.name)
-                        return { key: x.key, label: x.label, name: x.name, year: x.year, n: at?.n ?? 0, share: at?.share ?? null }
+                        return { key: x.key, label: x.label, name: x.name, year: x.year, n: at?.n ?? 0, share: at?.share ?? null, counts: at?.counts ?? null }
                       })} />
                     {p.city !== "Phnom Penh" && <p className="mt-1 text-xs text-muted-foreground">Few vehicles are counted here each month, so small ups and downs are rough.</p>}
                   </td>
