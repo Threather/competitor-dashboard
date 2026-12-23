@@ -21,7 +21,7 @@ SHEET = "Result"
 WINDOW_DAYS = 1                    # latest collection day only (Kevin, 8 Dec)
 PRICED = ["PassApp", "Grab", "TADA"]
 # Real offers the calculator must not use, because its price is a normal tuk-tuk / standard car, 0.5-10 km:
-NO_CALC = {"GOGREEN",   # GrabCar Eco-Friendly only, a different price from Grab Standard
+NO_CALC = {"ECO2SR", "GOGREEN",   # GrabCar Eco-Friendly only, a different price from Grab Standard
            "PASSAPP",   # "up to 15,000" in total; the amount per ride is not printed
            "FLYTADA"}   # airport trips are longer than the distances measured
 
@@ -201,15 +201,26 @@ def _long(bikes=False):
 
 
 def _drop_typos(df):
-    """Leave out a quote under half the price of a shorter trip in the same vehicle and place: a typing
-    slip (22 Dec: Premium Executive 10 km = 16,200 while 6.3 km = 106,100). Printed so it gets fixed in V4."""
+    """Leave out typing slips. A trip should never cost over twice a longer trip in the same vehicle and
+    place; where it does, one of the two is wrong, and it is the quote that clashes with the most others.
+    Works both ways: too low (22 Dec: Premium Executive 10 km = 16,200) and too high (23 Dec:
+    Eco-friendly 2 km = 67,600). Printed so it gets fixed in V4."""
     bad = []
     for _, g in df.groupby(["op", "service", "loc"]):
-        for r in g.itertuples():
-            shorter = g[g["km"] < r.km]["fare"]
-            if len(shorter) and r.fare < shorter.max() * 0.5 and r.fare < shorter.median():
-                bad.append(r.Index)
-                print(f"WARNING fare left out, check V4: {r.op} {r.service} {r.loc} {r.km} km = {r.fare:,}")
+        rows = list(g.itertuples())
+        while True:
+            clash = {r.Index: 0 for r in rows}
+            for a in rows:
+                for b in rows:
+                    if a.km < b.km and a.fare > 2 * b.fare:
+                        clash[a.Index] += 1
+                        clash[b.Index] += 1
+            worst = max(rows, key=lambda r: (clash[r.Index], r.km))   # a tie drops the longer trip
+            if not clash[worst.Index]:
+                break
+            bad.append(worst.Index)
+            rows.remove(worst)
+            print(f"WARNING fare left out, check V4: {worst.op} {worst.service} {worst.loc} {worst.km} km = {worst.fare:,}")
     return df.drop(index=bad)
 
 

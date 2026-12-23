@@ -96,6 +96,7 @@ SCOPE = {
     ("Grab", "MANULIFE"): ("destination", "Royal Palace park, Siem Reap"),
     ("Grab", "WELCOMEKH"): ("destination", "Airports"),
     ("Grab", "RUNWITHGRAB"): ("province", "Siem Reap"),
+    ("Grab", "ECO2SR"): ("province", "Siem Reap"),
     ("Grab", "OMTUK26"): ("province", "Provinces only"),
     ("PassApp", "EMART24"): ("destination", "emart24 stores"),
     ("PassApp", "PASSAPPABA"): ("destination", "ABA Bank branches"),
@@ -162,7 +163,7 @@ def build(key, op, imgs, extra=None):
     seen = sorted(i["posted"] for i in imgs)
     def pick(f):  # most common non-null value, ties -> latest post
         vals = [i[f] for i in sorted(imgs, key=lambda i: i["posted"], reverse=True) if i[f] not in (None, "")]
-        return max(set(vals), key=vals.count) if vals else None
+        return max(dict.fromkeys(vals), key=vals.count) if vals else None   # not set(): its order is random, so ties flipped between runs
     rec = {f: pick(f) for f in FIELDS}
     # days: keep the most detailed version (one WEEKDAY post omits the 6am-10pm hours)
     dvals = [i["days"] for i in imgs if i["days"]]

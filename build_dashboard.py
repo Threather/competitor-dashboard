@@ -67,6 +67,7 @@ def label(p):
 OFFER_TEXT = {"PASSAPP": "Up to 15,000 riel off",                    # total, split per ride not printed
               "MOVE-TELEGRAM": "10% off tuk-tuk · 20% off car",
               "MOVE-NEWUSER": "Up to 60% off, coupon bundle",
+              "ECO2SR": "50% off · max 5,000 · Eco-Friendly, Siem Reap only",
               "GOGREEN": "40% off · max 4,000 · Eco-Friendly only",
               "SAFERIDE": "50% off · max 3,000 · Comfort only",
               "ORIENTAL": "8,000 riel off · fares from 12,000",
