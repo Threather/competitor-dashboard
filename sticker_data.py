@@ -6,7 +6,10 @@ Only totals leave this file -- never staff names (PIC_*) or photo links. The she
 in data/sticker_source.txt (not in git), because the sheet itself holds both.
 Raw rows are used for every month: duplicates are only marked 4 May - 12 Aug.
 """
+import io
 import json
+import os
+import urllib.request
 from pathlib import Path
 
 import pandas as pd
@@ -36,8 +39,13 @@ def split(rows):
 
 
 def build():
-    url = (ROOT / "data" / "sticker_source.txt").read_text().strip()
-    d = pd.read_csv(url, usecols=["Date Record", "Sticker_Category", "Sub_Location"])
+    # Google can take minutes: STICKER_CSV=<file> uses a copy already downloaded, and a stalled
+    # download gives up after 60 s without data (build_dashboard.py then keeps the last totals)
+    src = os.environ.get("STICKER_CSV")
+    if not src:
+        url = (ROOT / "data" / "sticker_source.txt").read_text().strip()
+        src = io.BytesIO(urllib.request.urlopen(url, timeout=60).read())
+    d = pd.read_csv(src, usecols=["Date Record", "Sticker_Category", "Sub_Location"])
     d["date"] = pd.to_datetime(d["Date Record"], format="%m/%d/%Y")
     d["place"] = d["Sub_Location"].replace(
         {"Canadia Bank Vimean Ekareach": MONUMENT, "Preah Norodom Blvd 41": MONUMENT})

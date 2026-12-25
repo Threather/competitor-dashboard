@@ -37,7 +37,7 @@ def dot(o):
     if o in LOGO:
         return f'<img class="lg" src="{LOGO[o]}" alt="">'
     return f'<i style="background:{COLOR.get(o, "#85858e")}"></i>'
-DRAWS = {"RIDEWIN", "LUCKY", "TADAWIN2", "XANADU"}
+DRAWS = {"MOVE-GIVEAWAY", "RIDEWIN", "LUCKY", "TADAWIN2", "XANADU"}
 PAID = {"MOVE-PACK": "$0.99 a month for 20 coupons"}   # bought, not a discount code
 PACK_NAME = {"MOVE-PACK": "Monthly Savings Pack"}       # the pack's own name (Moove artwork); carries the link
 
@@ -67,6 +67,8 @@ def label(p):
 OFFER_TEXT = {"PASSAPP": "Up to 15,000 riel off",                    # total, split per ride not printed
               "MOVE-TELEGRAM": "10% off tuk-tuk · 20% off car",
               "MOVE-NEWUSER": "Up to 60% off, coupon bundle",
+              "COMFORTSR": "30% off · max 3,000 · Comfort, Siem Reap only",
+              "2AIRPORT": "$2 off",
               "ECO2SR": "50% off · max 5,000 · Eco-Friendly, Siem Reap only",
               "GOGREEN": "40% off · max 4,000 · Eco-Friendly only",
               "SAFERIDE": "50% off · max 3,000 · Comfort only",
@@ -85,6 +87,9 @@ EXTRA = {
     "SAFERIDE": ["Hours from the latest post, 28 Nov (14 Nov post said 5pm–6am)"],
     "WEEKEND": ["31 Oct artwork also printed 6am–8pm; later posts print no hours"],
     "FLYTADA": ["To or from Techo, Siem Reap-Angkor and Sihanoukville airports", "Number of uses not printed"],
+    "2AIRPORT": ["Rides to Techo and Siem Reap-Angkor airports only, not from", "Uses and vehicle type not printed; artwork shows cars"],
+    "MOVE-GIVEAWAY": ["Facebook game: like, share, tag 3 friends and comment the answer; no ride needed", "40 winners on 5 Jan: 10 umbrellas, 10 tumblers, 20 pairs of 50% coupons"],
+    "COMFORTSR": ["Comfort has just arrived in Siem Reap"],
     "TADAWIN2": ["Final month, per 10 Dec post", "Car trip = 2 entries, bike or tuk-tuk = 1"],
     "MOVE-NEWUSER": ["No code: coupons arrive on sign-up", "Number of coupons and cap not printed"],
     "MOVE-TELEGRAM": ["No limit on rides or on the discount"],
@@ -229,6 +234,10 @@ def post_link(p):
 
 
 promos = [dict(r) for r in c.execute("select * from promotions")]
+# announced but not started yet: kept off the page until its first day
+for p in [p for p in promos if (p["start_date"] or "") > TODAY.isoformat()]:
+    print(f"NOT STARTED, hidden until {p['start_date']}: {p['operator']} {p['promo_key']}")
+    promos.remove(p)
 live = [p for p in promos if p["end_date"] >= TODAY.isoformat()]
 ended = [p for p in promos if (TODAY - timedelta(days=ENDED_DAYS)).isoformat() <= p["end_date"] < TODAY.isoformat()]
 new_cut = (TODAY - timedelta(days=NEW_DAYS)).isoformat()

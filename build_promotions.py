@@ -28,6 +28,7 @@ KEYLESS = [  # (operator, regex on notes/funded_by/image_text, key)
     ("Limi", r"UMALL", "LIMI-UMALL"),
     ("Limi", r"Starbucks", "LIMI-STARBUCKS"),
     ("Limi", r"new.?(user|rider)|\$8|\$20|weekend coupons", "LIMI-NEWUSER"),
+    ("Moove", r"Move Giveaway", "MOVE-GIVEAWAY"),
     ("Moove", r"XANADU", "XANADU"),
     ("Moove", r"0\.99|Monthly Savings|subscription", "MOVE-PACK"),
     ("Moove", r"Telegram", "MOVE-TELEGRAM"),
@@ -48,6 +49,7 @@ TITLES = {
     "MOVE-PACK": "$0.99 monthly coupon pack",
     "MOVE-TELEGRAM": "Telegram sign-up",
     "MOVE-NEWUSER": "New-customer coupons",
+    "MOVE-GIVEAWAY": "Christmas giveaway",
     "TADA-CAPS": "Free TADA cap, Siem Reap",
     "TADA-SURVEY": "Heineken survey",
     "WOWNOW-NEWRIDER": "New-rider tuk-tuk pack",
@@ -79,6 +81,9 @@ NEW_RIDER = {
                      notes="New customers 4,000 riel off x4 on GrabBike (printed on the GRABBIKE artwork, no code).")),
 }
 EXTRA_CODES = {  # code seen only in notes -> its terms
+    "NEWYEAR": dict(discount_pct=80, cap_riel=3000, uses="3", tier="tuk-tuk, car", audience="all riders",
+                    start_date="2026-12-29", end_date="2027-01-03",
+                    notes="PassApp New Year code, printed beside XMAS26 (24 Dec artwork and caption). Latest app version only."),
     "GRABFIRST": dict(discount_pct=70, cap_riel=7000, uses="2", tier="tuk-tuk, bike, car",
                       audience="new riders", end_date="2026-12-31",
                       notes="New-rider code shown beside NOVEMBER, DAYOFF, GRABXMAS, OMTUK26 and the Kampot launch."),
@@ -96,6 +101,8 @@ SCOPE = {
     ("Grab", "MANULIFE"): ("destination", "Royal Palace park, Siem Reap"),
     ("Grab", "WELCOMEKH"): ("destination", "Airports"),
     ("Grab", "RUNWITHGRAB"): ("province", "Siem Reap"),
+    ("Grab", "2AIRPORT"): ("destination", "Airports"),
+    ("PassApp", "COMFORTSR"): ("province", "Siem Reap"),
     ("Grab", "ECO2SR"): ("province", "Siem Reap"),
     ("Grab", "OMTUK26"): ("province", "Provinces only"),
     ("PassApp", "EMART24"): ("destination", "emart24 stores"),
@@ -175,6 +182,8 @@ def build(key, op, imgs, extra=None):
     ends = [i["end_date"] for i in imgs if i["end_date"]]
     if extra and extra.get("end_date"):
         ends.append(extra["end_date"])
+    if extra and extra.get("start_date"):
+        starts.append(extra["start_date"])
     end = max(ends) if ends else None
     est = 0
     if not end:

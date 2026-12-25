@@ -23,7 +23,7 @@ PRICED = ["PassApp", "Grab", "TADA"]
 # Real offers the calculator must not use, because its price is a normal tuk-tuk / standard car, 0.5-10 km:
 NO_CALC = {"ECO2SR", "GOGREEN",   # GrabCar Eco-Friendly only, a different price from Grab Standard
            "PASSAPP",   # "up to 15,000" in total; the amount per ride is not printed
-           "FLYTADA"}   # airport trips are longer than the distances measured
+           "2AIRPORT", "FLYTADA"}   # airport trips are longer than the distances measured
 
 # Pins. Coordinates from OpenStreetMap; add partner places here as they are located.
 PLACES = {
