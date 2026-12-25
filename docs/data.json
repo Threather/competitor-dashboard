@@ -1,8 +1,8 @@
 {
- "build": "20261225142229",
- "updated": "25 Dec 2026, 2:22 pm",
+ "build": "20261225165438",
+ "updated": "25 Dec 2026, 4:54 pm",
  "latestPost": "25 Dec",
- "running": 32,
+ "running": 33,
  "strip": {
   "cells": [
    {
@@ -2126,40 +2126,6 @@
      "stripOk": false
     },
     {
-     "offer": "3,000 riel off",
-     "name": "DDDANCHOR",
-     "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0QwW9oLFezijX1g1UM29cqDpk9nMAqCEQcRF9hb75zV9cuDnTqg7BUCbeh6qMP3U7l",
-     "tiers": [
-      "car"
-     ],
-     "ends": null,
-     "isNew": false,
-     "kind": "code-days",
-     "when": "Fri",
-     "who": "All riders",
-     "whoLimited": false,
-     "isAd": false,
-     "date": "13 Nov",
-     "since": false,
-     "sortDate": "2026-11-13",
-     "more": [
-      "Uses: 2",
-      "Days: Fri",
-      "For: all riders",
-      "No end date printed · last posted 13 Nov"
-     ],
-     "scope": "anywhere",
-     "place": null,
-     "startISO": "2026-11-13",
-     "endISO": "2026-12-13",
-     "ended": true,
-     "endedOn": "13 Dec",
-     "month": 6000,
-     "monthHow": "3,000 × 2 uses",
-     "stripOk": false
-    },
-    {
      "offer": "80% off · max 3,000",
      "name": "HELLOBIKE",
      "isCode": true,
@@ -2224,6 +2190,43 @@
      "month": 10000,
      "monthHow": "1,000 × 10 uses",
      "stripOk": true
+    },
+    {
+     "offer": "3,000 riel off",
+     "name": "DDDANCHOR",
+     "isCode": true,
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid036UAUuUcZXm8NZ9WkH5qahPzXiDmSAxScdUBGsKZbV7QEAn2zsg3p5sNCspou8Uqul",
+     "tiers": [
+      "tuk-tuk",
+      "car",
+      "bike"
+     ],
+     "ends": null,
+     "isNew": false,
+     "kind": "code-days",
+     "when": "Fri",
+     "who": "All riders",
+     "whoLimited": false,
+     "isAd": false,
+     "date": "16 Oct",
+     "since": true,
+     "sortDate": "2026-10-16",
+     "more": [
+      "Uses: 2",
+      "Days: Fri",
+      "For: all riders",
+      "No end date printed · last posted 25 Dec",
+      "Christmas post, 25 Dec, prints no days or end; earlier posts said every Friday"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-10-16",
+     "endISO": "2027-01-24",
+     "ended": false,
+     "endedOn": "24 Jan 2027",
+     "month": 6000,
+     "monthHow": "3,000 × 2 uses",
+     "stripOk": false
     },
     {
      "offer": "Prize draw",
@@ -9807,6 +9810,25 @@
     "where": "kind:partner",
     "uses": "2 uses",
     "ends": "31 Dec"
+   },
+   {
+    "op": "TADA",
+    "code": "DDDANCHOR",
+    "byPlace": null,
+    "tiers": [
+     "3W",
+     "4W"
+    ],
+    "pct": null,
+    "cap": null,
+    "flat": 3000,
+    "days": [
+     5
+    ],
+    "newOnly": false,
+    "where": null,
+    "uses": "2 uses",
+    "ends": null
    },
    {
     "op": "Grab",

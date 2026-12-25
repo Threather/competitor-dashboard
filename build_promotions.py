@@ -290,6 +290,7 @@ CORRECTIONS = {
     # 22 Dec audit: real first post of long-running offers
     ("Grab", "GRABXABA"): dict(start_date="2026-08-04"),
     ("Grab", "GRABNEW26"): dict(start_date="2026-10-16"),
+    ("TADA", "DDDANCHOR"): dict(start_date="2026-10-16"),   # first posted 16 Oct; back on 25 Dec
     ("TADA", "TADAWIN2"): dict(start_date="2026-10-14"),
     # Limi: every sign-up post since 16 Dec offers a $9.50 coupon in food adverts; the ride bundle was last posted 1 Dec
     ("Limi", "LIMI-NEWUSER"): dict(last_seen="2026-12-01", end_date="2026-12-15", end_estimated=1),

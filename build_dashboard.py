@@ -90,6 +90,7 @@ EXTRA = {
     "2AIRPORT": ["Rides to Techo and Siem Reap-Angkor airports only, not from", "Uses and vehicle type not printed; artwork shows cars"],
     "MOVE-GIVEAWAY": ["Facebook game: like, share, tag 3 friends and comment the answer; no ride needed", "40 winners on 5 Jan: 10 umbrellas, 10 tumblers, 20 pairs of 50% coupons"],
     "COMFORTSR": ["Comfort has just arrived in Siem Reap"],
+    "DDDANCHOR": ["Christmas post, 25 Dec, prints no days or end; earlier posts said every Friday"],
     "TADAWIN2": ["Final month, per 10 Dec post", "Car trip = 2 entries, bike or tuk-tuk = 1"],
     "MOVE-NEWUSER": ["No code: coupons arrive on sign-up", "Number of coupons and cap not printed"],
     "MOVE-TELEGRAM": ["No limit on rides or on the discount"],
