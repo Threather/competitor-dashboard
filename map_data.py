@@ -130,7 +130,7 @@ OWN_SHEETS = {"Grab": "GRAB", "WOWNOW": "WOWNOW", "Limi": "Limi"}
 FROM_COMBINED = {"PassApp": "PassApp", "TADA": "TADA"}
 ORDER = {"PassApp": ["Rickshaw", "Rormork", "Economy", "Standard", "Comfort", "Standard XL", "SUV", "Premium"],
          "TADA": ["Tuk Tuk", "TukTuk", "TukTuk Pro", "TukTuk Large", "ONiON T1 (E-tuktuk)", "Remorque", "Car", "TADA Saver", "TADA Fast", "EV Car", "TADA EV", "SUV"]}
-BIKES = {"TADA Bike", "Standard Bike", "Bike Saver", "Bike Fast", "Motordub"}
+BIKES = {"Bike", "TADA Bike", "Standard Bike", "Bike Saver", "Bike Fast", "Motordub"}
 # Kevin, 8 Dec: fare = max(minimum fare, base + per km x km) + platform fee, fee assumed 200 riel for
 # every operator. Minimum = the under-1 km quote minus the fee; base = the line's 0-km price minus the fee. The calculator still uses
 # the full fitted price (fee included), so its totals do not change.

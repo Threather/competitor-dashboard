@@ -28,7 +28,7 @@ NEW_DAYS, ENDED_DAYS, SOON_DAYS, ONE_OFF_DAYS = 7, 30, 5, 7
 ORDER = ["PassApp", "Grab", "TADA", "WOWNOW", "Moove", "Limi"]
 COLOR = {"PassApp": "#E0910F", "Grab": "#3FB950", "TADA": "#F2C230", "WOWNOW": "#D94F4F",
          "Moove": "#5B8DEF", "Limi": "#A78BFA"}
-NOTE = {"Limi": "Sihanoukville only"}
+NOTE = {"Limi": "Rides in Sihanoukville only"}   # 25 Dec: food delivery started in Phnom Penh, no rides announced
 LOGO = {"PassApp": "logo-passapp.png", "Grab": "logo-grab.png", "TADA": "logo-tada.png",
         "WOWNOW": "logo-wownow.png", "Moove": "logo-moove.png"}   # files in web/public/, copied to docs/ by the build
 

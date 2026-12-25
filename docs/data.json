@@ -1,6 +1,6 @@
 {
- "build": "20261225085958",
- "updated": "25 Dec 2026, 8:59 am",
+ "build": "20261225142229",
+ "updated": "25 Dec 2026, 2:22 pm",
  "latestPost": "25 Dec",
  "running": 32,
  "strip": {
@@ -770,7 +770,7 @@
      "offer": "$2 off",
      "name": "2AIRPORT",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid02uCDMEfczcYa297kNdi4DbaAiiEc8M7j723zXzzsNFDsbeSrnZwr7yCHQmwbKqN2zl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid0qeaAKVzdmQD1WprewUmxCU4xLbEyStrrGZySkodagfPtxYytUtE5LkUJHu2GFexjl",
      "tiers": [
       "car"
      ],
@@ -815,7 +815,7 @@
      "whoLimited": false,
      "isAd": false,
      "date": "23 Dec",
-     "since": true,
+     "since": false,
      "sortDate": "2026-12-23",
      "more": [
       "Uses: 4",
@@ -1734,7 +1734,7 @@
      "offer": "50% off · max 1,500",
      "name": "MIDDEC",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid02HWFBZJNiJDAjwqgzow3KfLPtEjZsVUTvaTr4xYgQjP6HtHEo8cCPojsrm37BW1HFl",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0Dxbze8kMSyDjGYhhQUxXcRzmLvmnC3zgQFSAR2hcVYFfQasmAHFxDoqHxVY3JKcdl",
      "tiers": [
       "all"
      ],
@@ -2047,14 +2047,14 @@
      "more": [
       "Uses: 5, max 2 a day",
       "For: all riders",
-      "No end date printed · last posted 23 Dec"
+      "No end date printed · last posted 22 Dec"
      ],
      "scope": "anywhere",
      "place": null,
      "startISO": "2026-11-16",
-     "endISO": "2027-01-22",
+     "endISO": "2027-01-21",
      "ended": false,
-     "endedOn": "22 Jan 2027",
+     "endedOn": "21 Jan 2027",
      "month": 15000,
      "monthHow": "3,000 × 5 uses",
      "stripOk": true
@@ -2547,7 +2547,7 @@
    "name": "Limi",
    "color": "#A78BFA",
    "logo": null,
-   "note": "Sihanoukville only",
+   "note": "Rides in Sihanoukville only",
    "promos": [
     {
      "offer": "Free or half-price drink",
@@ -2686,7 +2686,7 @@
  ],
  "historyFrom": "2026-09-05",
  "fare": {
-  "date": "23 Dec 2026",
+  "date": "25 Dec 2026",
   "operators": [
    "PassApp",
    "Grab",
@@ -4163,6 +4163,13 @@
        {
         "op": "Grab",
         "service": "Eco-friendly",
+        "route": "A1_ppl1.2",
+        "km": 2.0,
+        "fare": 6700
+       },
+       {
+        "op": "Grab",
+        "service": "Eco-friendly",
         "route": "OTO2_OTO3",
         "km": 3.0,
         "fare": 8800
@@ -4172,7 +4179,7 @@
         "service": "Eco-friendly",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 9800
+        "fare": 10000
        },
        {
         "op": "Grab",
@@ -4228,7 +4235,7 @@
         "service": "Premium 4-seat",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 17000
+        "fare": 17300
        },
        {
         "op": "Grab",
@@ -4284,7 +4291,7 @@
         "service": "Premium Executive",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 69900
+        "fare": 70900
        },
        {
         "op": "Grab",
@@ -4340,7 +4347,7 @@
         "service": "SUV",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 12400
+        "fare": 12600
        },
        {
         "op": "Grab",
@@ -4396,7 +4403,7 @@
         "service": "SaveLuy Car",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 8300
+        "fare": 8400
        },
        {
         "op": "Grab",
@@ -4452,7 +4459,7 @@
         "service": "Standard 4-seat",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 10300
+        "fare": 10500
        },
        {
         "op": "Grab",
@@ -4508,7 +4515,7 @@
         "service": "Standard 6-seat",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 15000
+        "fare": 15200
        },
        {
         "op": "Grab",
@@ -5236,7 +5243,7 @@
         "service": "Tuktuk",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 6000
+        "fare": 5800
        },
        {
         "op": "WOWNOW",
@@ -5369,18 +5376,18 @@
          "n": 8,
          "kind": "4W",
          "min": 4000,
-         "base": 1737,
-         "perKm": 1848,
+         "base": 1765,
+         "perKm": 1845,
          "fee": 200
         },
         {
          "service": "Eco-friendly",
          "full": "Eco-friendly",
-         "n": 7,
+         "n": 8,
          "kind": "4W",
          "min": 4800,
-         "base": 2053,
-         "perKm": 2195,
+         "base": 2135,
+         "perKm": 2185,
          "fee": 200
         },
         {
@@ -5389,8 +5396,8 @@
          "n": 8,
          "kind": "4W",
          "min": 5000,
-         "base": 2232,
-         "perKm": 2303,
+         "base": 2288,
+         "perKm": 2298,
          "fee": 200
         },
         {
@@ -5399,8 +5406,8 @@
          "n": 8,
          "kind": "4W",
          "min": 5300,
-         "base": 2704,
-         "perKm": 2761,
+         "base": 2760,
+         "perKm": 2755,
          "fee": 200
         },
         {
@@ -5409,8 +5416,8 @@
          "n": 8,
          "kind": "4W",
          "min": 7400,
-         "base": 3327,
-         "perKm": 3335,
+         "base": 3383,
+         "perKm": 3329,
          "fee": 200
         },
         {
@@ -5419,8 +5426,8 @@
          "n": 8,
          "kind": "4W",
          "min": 8000,
-         "base": 3564,
-         "perKm": 3863,
+         "base": 3648,
+         "perKm": 3854,
          "fee": 200
         },
         {
@@ -5429,8 +5436,8 @@
          "n": 8,
          "kind": "4W",
          "min": 34800,
-         "base": 20768,
-         "perKm": 14236,
+         "base": 21049,
+         "perKm": 14207,
          "fee": 200
         }
        ],
@@ -5533,8 +5540,8 @@
          "n": 8,
          "kind": "3W",
          "min": 3000,
-         "base": 1838,
-         "perKm": 1097,
+         "base": 1782,
+         "perKm": 1103,
          "fee": 200
         }
        ],
@@ -5555,6 +5562,34 @@
        5.0
       ],
       "quotes": [
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A2_srl1.1",
+        "km": 0.5,
+        "fare": 6300
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A2_srl1.2",
+        "km": 2.0,
+        "fare": 8500
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A2_srl1.3",
+        "km": 4.0,
+        "fare": 13500
+       },
+       {
+        "op": "PassApp",
+        "service": "Comfort",
+        "route": "A2_A2.1",
+        "km": 5.0,
+        "fare": 16000
+       },
        {
         "op": "PassApp",
         "service": "Rickshaw",
@@ -5679,21 +5714,21 @@
         "service": "Standard 4-seat",
         "route": "A2_srl1.2",
         "km": 2.0,
-        "fare": 8900
+        "fare": 9000
        },
        {
         "op": "Grab",
         "service": "Standard 4-seat",
         "route": "A2_srl1.3",
         "km": 4.0,
-        "fare": 14900
+        "fare": 15200
        },
        {
         "op": "Grab",
         "service": "Standard 4-seat",
         "route": "A2_A2.1",
         "km": 5.0,
-        "fare": 17100
+        "fare": 17400
        },
        {
         "op": "Grab",
@@ -5707,21 +5742,21 @@
         "service": "Standard 6-seat",
         "route": "A2_srl1.2",
         "km": 2.0,
-        "fare": 13800
+        "fare": 13900
        },
        {
         "op": "Grab",
         "service": "Standard 6-seat",
         "route": "A2_srl1.3",
         "km": 4.0,
-        "fare": 23100
+        "fare": 23500
        },
        {
         "op": "Grab",
         "service": "Standard 6-seat",
         "route": "A2_A2.1",
         "km": 5.0,
-        "fare": 26500
+        "fare": 26900
        },
        {
         "op": "Grab",
@@ -5815,6 +5850,16 @@
          "fee": 200
         },
         {
+         "service": "Comfort",
+         "full": "Comfort",
+         "n": 4,
+         "kind": "4W",
+         "min": 6100,
+         "base": 3300,
+         "perKm": 2500,
+         "fee": 200
+        },
+        {
          "service": "XL",
          "full": "Standard XL",
          "n": 4,
@@ -5852,8 +5897,8 @@
          "n": 4,
          "kind": "4W",
          "min": 5000,
-         "base": 3271,
-         "perKm": 2771,
+         "base": 3243,
+         "perKm": 2843,
          "fee": 200
         },
         {
@@ -5862,8 +5907,8 @@
          "n": 4,
          "kind": "4W",
          "min": 5000,
-         "base": 5193,
-         "perKm": 4293,
+         "base": 5100,
+         "perKm": 4400,
          "fee": 200
         }
        ],
@@ -6102,7 +6147,7 @@
         "service": "Tuk Tuk",
         "route": "A3_A3.1",
         "km": 5.0,
-        "fare": 8400
+        "fare": 8300
        },
        {
         "op": "Grab",
@@ -6123,7 +6168,7 @@
         "service": "Tuk Tuk more space",
         "route": "A3_shvl1.3",
         "km": 4.0,
-        "fare": 8000
+        "fare": 7900
        },
        {
         "op": "Grab",
@@ -6251,8 +6296,8 @@
          "n": 4,
          "kind": "3W",
          "min": 3000,
-         "base": 1850,
-         "perKm": 1250,
+         "base": 1921,
+         "perKm": 1221,
          "fee": 200
         },
         {
@@ -6261,8 +6306,8 @@
          "n": 4,
          "kind": "3W",
          "min": 3500,
-         "base": 2221,
-         "perKm": 1421,
+         "base": 2214,
+         "perKm": 1414,
          "fee": 200
         },
         {
@@ -9449,34 +9494,34 @@
     "PassApp": {
      "base": 2275,
      "perKm": 1077,
-     "src": "23 Dec"
+     "src": "25 Dec"
     },
     "Grab": {
      "base": 2245,
      "perKm": 1072,
-     "src": "23 Dec"
+     "src": "25 Dec"
     },
     "TADA": {
      "base": 2079,
      "perKm": 1106,
-     "src": "23 Dec"
+     "src": "25 Dec"
     }
    },
    "4W": {
     "PassApp": {
      "base": 3416,
      "perKm": 2121,
-     "src": "23 Dec"
+     "src": "25 Dec"
     },
     "Grab": {
-     "base": 3066,
-     "perKm": 2201,
-     "src": "23 Dec"
+     "base": 3101,
+     "perKm": 2199,
+     "src": "25 Dec"
     },
     "TADA": {
      "base": 3334,
      "perKm": 2167,
-     "src": "23 Dec"
+     "src": "25 Dec"
     }
    },
    "km": [
