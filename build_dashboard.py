@@ -98,6 +98,7 @@ EXTRA = {
     "KTI20": ["Rides to Techo airport, with Airport Transfer in the app"],
     "KTI50": ["Rides to Techo airport, with Airport Transfer in the app"],
     "NEWYEAR": ["29 Dec video says max 4,000; the 24 Dec picture said 3,000", "Latest app version only"],
+    "BIKE": ["Limited number, first come, first served", "Latest app version only"],
     "NIGHTRIDE": ["Not for SaveLuy Car or GrabExecutive"],
     "MERRYVILLE": ["Rides to Smart MerryVille, posted by Smart", "Ends with the event, 31 Dec; the code's own end is not printed"],
     "WING-BOX": ["Pay with the Wing Bank app, then open a Surprise Box to win it", "Cap, uses and end not printed"],

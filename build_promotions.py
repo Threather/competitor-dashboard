@@ -282,7 +282,7 @@ for code, terms in EXTRA_CODES.items():
 
 # A guessed end date counts from the last post naming the code, videos included (they have no image, so
 # they are not in the groups above). 22 Dec: HELLOBIKE was ended on a guess though a 4 Dec reel still sold it.
-WORDS = {"PASSAPP", "WEEKEND", "LUCKY", "NOVEMBER"}   # codes that are also ordinary words
+WORDS = {"PASSAPP", "BIKE", "WEEKEND", "LUCKY", "NOVEMBER"}   # codes that are also ordinary words
 _posts = [(o, d, unicodedata.normalize("NFKC", t or "").upper()) for o, d, t in c.execute(
     "select competitor, posted_date, text from posts join pages using(page_slug)")]
 for op, key, seen_ in c.execute("select operator, promo_key, last_seen from promotions where end_estimated = 1").fetchall():

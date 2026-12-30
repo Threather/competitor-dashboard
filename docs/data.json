@@ -1,8 +1,8 @@
 {
- "build": "20261230113346",
- "updated": "30 Dec 2026, 11:33 am",
- "latestPost": "29 Dec",
- "running": 38,
+ "build": "20261230144155",
+ "updated": "30 Dec 2026, 2:41 pm",
+ "latestPost": "30 Dec",
+ "running": 39,
  "strip": {
   "cells": [
    {
@@ -27,6 +27,40 @@
    "logo": "logo-passapp.png",
    "note": null,
    "promos": [
+    {
+     "offer": "5,000 riel off",
+     "name": "BIKE",
+     "isCode": true,
+     "link": "https://www.facebook.com/passappkh/posts/pfbid037u4H4iJ7CgsdJDfFaXRWPdH6zaWKfobZEhjEhe6GjKG7tMgy6Q6ffvyYo4x3Zvvql",
+     "tiers": [
+      "bike"
+     ],
+     "ends": "31 Jan 2027",
+     "isNew": true,
+     "kind": "code",
+     "when": null,
+     "who": "All riders",
+     "whoLimited": false,
+     "isAd": false,
+     "date": "30 Dec",
+     "since": false,
+     "sortDate": "2026-12-30",
+     "more": [
+      "Uses: 5, max 2 a day",
+      "For: all riders",
+      "Limited number, first come, first served",
+      "Latest app version only"
+     ],
+     "scope": "anywhere",
+     "place": null,
+     "startISO": "2026-12-30",
+     "endISO": "2027-01-31",
+     "ended": false,
+     "endedOn": "31 Jan 2027",
+     "month": 25000,
+     "monthHow": "5,000 × 5 uses",
+     "stripOk": true
+    },
     {
      "offer": "50% off · max 8,000 · Standard XL, Comfort",
      "name": "KTI50",
@@ -1010,7 +1044,7 @@
      "offer": "$2 off",
      "name": "2AIRPORT",
      "isCode": true,
-     "link": "https://www.facebook.com/GrabKH/posts/pfbid0qJG9jDTA8BJaaHkexrVWL5BAE2T4y7kduyn1YHg7GdZq3JrYmnVnQ739LJUwhF9Bl",
+     "link": "https://www.facebook.com/GrabKH/posts/pfbid02u9hrutNyyd8mvfXmbuERjRx8WVwGna3GmSmDVBTNBPL3ujPjksrCoX1CpwKeLeArl",
      "tiers": [
       "car"
      ],
@@ -1055,7 +1089,7 @@
      "whoLimited": false,
      "isAd": false,
      "date": "23 Dec",
-     "since": true,
+     "since": false,
      "sortDate": "2026-12-23",
      "more": [
       "Uses: 4",
@@ -2435,7 +2469,7 @@
      "offer": "3,000 riel off",
      "name": "DDDANCHOR",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid0367rUKC55tgvfH1ZzWTgqJqbRXeTveuspMdP7jjngzujJkYwbeVVyP46yciQ4hi92l",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid022aDHQ2Sj3Tr7aJnkLAhNcxQQaza53rfK9m7fc5aBY8rbcDaPUy97tedCYQWiJEU7l",
      "tiers": [
       "tuk-tuk",
       "car",
@@ -2472,7 +2506,7 @@
      "offer": "Prize draw",
      "name": "TADAWIN2",
      "isCode": true,
-     "link": "https://www.facebook.com/TADAKHM/posts/pfbid022v65dgAcAYaoP6zn4jWtCcom78t9bbC4JU4Sv761HbTA3RcXXYMmPkvVFUQpA7Awl",
+     "link": "https://www.facebook.com/TADAKHM/posts/pfbid036mXnpM6S1ztqy6v7vx1xkMY1QKDMg3QNwRFK6egEGEWDYLZo6EbaKDgUKa2Tb8Fbl",
      "tiers": [
       "all"
      ],
@@ -2488,16 +2522,16 @@
      "sortDate": "2026-10-14",
      "more": [
       "For: all riders",
-      "No end date printed · last posted 29 Dec",
+      "No end date printed · last posted 28 Dec",
       "Final month, per 10 Dec post",
       "Car trip = 2 entries, bike or tuk-tuk = 1"
      ],
      "scope": "anywhere",
      "place": null,
      "startISO": "2026-10-14",
-     "endISO": "2027-01-28",
+     "endISO": "2027-01-27",
      "ended": false,
-     "endedOn": "28 Jan 2027",
+     "endedOn": "27 Jan 2027",
      "month": null,
      "monthHow": null,
      "stripOk": false
