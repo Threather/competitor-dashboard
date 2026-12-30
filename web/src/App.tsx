@@ -10,7 +10,8 @@ export default function App() {
   const [data, setData] = useState<DashboardData | null>(null)
   const [error, setError] = useState(false)
   // the hash keeps the tab on refresh (#fare, #sticker)
-  const [tab, setTab] = useState(["#fare", "#sticker"].includes(location.hash) ? location.hash.slice(1) : "promotion")
+  const fromHash = () => (["#fare", "#sticker"].includes(location.hash) ? location.hash.slice(1) : "promotion")
+  const [tab, setTab] = useState(fromHash)
   const pick = (t: string) => { setTab(t); history.replaceState(null, "", t === "promotion" ? location.pathname + location.search : "#" + t) }
 
   useEffect(() => {
@@ -18,6 +19,13 @@ export default function App() {
       .then((r) => r.json())
       .then(setData)
       .catch(() => setError(true))
+  }, [])
+
+  // a shared link pasted into a tab where the page is already open
+  useEffect(() => {
+    const go = () => setTab(fromHash())
+    window.addEventListener("hashchange", go)
+    return () => window.removeEventListener("hashchange", go)
   }, [])
 
   if (error) return <p className="p-10 text-sm text-muted-foreground">Could not load the data. Refresh to try again.</p>
