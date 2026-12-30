@@ -28,7 +28,7 @@ NEW_DAYS, ENDED_DAYS, SOON_DAYS, ONE_OFF_DAYS = 7, 30, 5, 7
 ORDER = ["PassApp", "Grab", "TADA", "WOWNOW", "Moove", "Limi"]
 COLOR = {"PassApp": "#E0910F", "Grab": "#3FB950", "TADA": "#F2C230", "WOWNOW": "#D94F4F",
          "Moove": "#5B8DEF", "Limi": "#A78BFA"}
-NOTE = {"Limi": "Rides in Sihanoukville only"}   # 25 Dec: food delivery started in Phnom Penh, no rides announced
+NOTE = {"Limi": "Sihanoukville; Phnom Penh taxi announced 27 Dec"}   # 27 Dec video: food delivery and taxi in Phnom Penh
 LOGO = {"PassApp": "logo-passapp.png", "Grab": "logo-grab.png", "TADA": "logo-tada.png",
         "WOWNOW": "logo-wownow.png", "Moove": "logo-moove.png"}   # files in web/public/, copied to docs/ by the build
 
@@ -69,6 +69,10 @@ OFFER_TEXT = {"PASSAPP": "Up to 15,000 riel off",                    # total, sp
               "MOVE-NEWUSER": "Up to 60% off, coupon bundle",
               "COMFORTSR": "30% off · max 3,000 · Comfort, Siem Reap only",
               "2AIRPORT": "$2 off",
+              "KTI20": "20% off · max 8,000 · Standard, Economy",
+              "KTI50": "50% off · max 8,000 · Standard XL, Comfort",
+              "WING-BOX": "Up to 50% off, by chance",
+              "LIMI-YEAREND": "Up to 50% off · tuk-tuk max 3,000 · car max 4,000",
               "ECO2SR": "50% off · max 5,000 · Eco-Friendly, Siem Reap only",
               "GOGREEN": "40% off · max 4,000 · Eco-Friendly only",
               "SAFERIDE": "50% off · max 3,000 · Comfort only",
@@ -90,6 +94,12 @@ EXTRA = {
     "2AIRPORT": ["Rides to Techo and Siem Reap-Angkor airports only, not from", "Uses and vehicle type not printed; artwork shows cars"],
     "MOVE-GIVEAWAY": ["Facebook game: like, share, tag 3 friends and comment the answer; no ride needed", "40 winners on 5 Jan: 10 umbrellas, 10 tumblers, 20 pairs of 50% coupons"],
     "COMFORTSR": ["Comfort has just arrived in Siem Reap"],
+    "KTI20": ["Rides to Techo airport, with Airport Transfer in the app"],
+    "KTI50": ["Rides to Techo airport, with Airport Transfer in the app"],
+    "NEWYEAR": ["29 Dec video says max 4,000; the 24 Dec picture said 3,000", "Latest app version only"],
+    "NIGHTRIDE": ["Not for SaveLuy Car or GrabExecutive"],
+    "MERRYVILLE": ["Rides to Smart MerryVille, posted by Smart", "Ends with the event, 31 Dec; the code's own end is not printed"],
+    "WING-BOX": ["Pay with the Wing Bank app, then open a Surprise Box to win it", "Cap, uses and end not printed"],
     "DDDANCHOR": ["Christmas post, 25 Dec, prints no days or end; earlier posts said every Friday"],
     "TADAWIN2": ["Final month, per 10 Dec post", "Car trip = 2 entries, bike or tuk-tuk = 1"],
     "MOVE-NEWUSER": ["No code: coupons arrive on sign-up", "Number of coupons and cap not printed"],
@@ -104,6 +114,7 @@ EXTRA = {
 # Best post to open when the newest one carries narrower terms (e.g. GRABBIKE's 6 Dec post is Siem Reap only).
 _G = "https://www.facebook.com/GrabKH/posts/"
 LINK = {
+    "NEWYEAR": "https://www.facebook.com/reel/1559279456261131/",   # 29 Dec, the latest cap
     "SAFERIDE": "https://www.facebook.com/reel/1511581407495574/",   # 28 Nov, the latest hours
     "GRABFIRST": _G + "pfbid02qeT5HVRsu4XC9t8htS1SNzwmWq2zrTMiVHXBJukChcu7FpbQXGh32B7Bhjrdn1aLl",
     "GRABBIKE": _G + "pfbid0xcCkA9nLiD6aq5gkMqPDV7Tt21MUWSC4EC6xXFfggG6WaAu1v9qYQyf4RrrVtajQl",

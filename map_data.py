@@ -23,7 +23,8 @@ PRICED = ["PassApp", "Grab", "TADA"]
 # Real offers the calculator must not use, because its price is a normal tuk-tuk / standard car, 0.5-10 km:
 NO_CALC = {"ECO2SR", "GOGREEN",   # GrabCar Eco-Friendly only, a different price from Grab Standard
            "PASSAPP",   # "up to 15,000" in total; the amount per ride is not printed
-           "2AIRPORT", "FLYTADA"}   # airport trips are longer than the distances measured
+           "NIGHTRIDE",   # 10pm-5am only
+           "2AIRPORT", "KTI20", "KTI50", "FLYTADA"}   # airport trips are longer than the distances measured
 
 # Pins. Coordinates from OpenStreetMap; add partner places here as they are located.
 PLACES = {
@@ -318,6 +319,7 @@ VENUES = {
     "Coconut Park, Koh Norea": [11.546848, 104.957182],
     "Hun Sen Park": [11.55663, 104.936692],
     "Koh Pich Exhibition Center": [11.552344, 104.941851],
+    "AEON Mall Sen Sok City": [11.600216, 104.885368],
     "CJCC": [11.569071, 104.893764],
     "Koh Pich City Hall": [11.55036, 104.941161],
     "Koh Pich (Night Runners HQ)": [11.5452, 104.9402],   # island centre; exact HQ not published
@@ -336,6 +338,8 @@ EVENT_PLACES = {
     "Koh Pich (Night Runners HQ)": ["Koh Pich (Night Runners HQ)"],
     "Koh Pich City Hall": ["Koh Pich City Hall"],
     "CJCC, Phnom Penh": ["CJCC"],
+    "AEON Mall Sen Sok City": ["AEON Mall Sen Sok City"],
+    "Techo Airport": ["Techo International Airport"],
     "Airports": ["Techo International Airport", "Siem Reap-Angkor International Airport"],
     "3 airports": ["Techo International Airport", "Siem Reap-Angkor International Airport", "Sihanouk International Airport"],
     "Royal Palace park, Siem Reap": ["Royal Gardens, Siem Reap"],
