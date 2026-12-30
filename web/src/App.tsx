@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { FareTable } from "@/components/FareTable"
+import { FareTab } from "@/components/FareTab"
 import { PromoMap } from "@/components/PromoMap"
 import { RunningNow } from "@/components/RunningNow"
 import { StickerSurvey } from "@/components/StickerSurvey"
@@ -50,7 +50,7 @@ export default function App() {
       {shown === "promotion" ? (<>
         <RunningNow data={data} />
         <PromoMap data={data} />
-      </>) : sticker ? <StickerSurvey data={data} s={sticker} /> : <FareTable data={data} />}
+      </>) : sticker ? <StickerSurvey data={data} s={sticker} /> : <FareTab data={data} />}
 
       {shown === "promotion" && <footer className="mt-14 text-xs text-muted-foreground">{data.footer}</footer>}
       <UpdateNotice build={data.build} />

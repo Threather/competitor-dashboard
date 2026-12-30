@@ -1,5 +1,5 @@
 {
- "build": "20261230090505",
+ "build": "20261230110052",
  "updated": "30 Dec 2026, 9:05 am",
  "latestPost": "29 Dec",
  "running": 38,
@@ -2789,7 +2789,7 @@
   {
    "name": "Limi",
    "color": "#A78BFA",
-   "logo": null,
+   "logo": "logo-limi.png",
    "note": "Sihanoukville; Phnom Penh taxi announced 27 Dec",
    "promos": [
     {
@@ -7435,6 +7435,461 @@
     ]
    }
   ]
+ },
+ "fareDaily": {
+  "date": "30 Dec 2026",
+  "time": "9:00",
+  "position": {
+   "pp": [
+    {
+     "name": "10 km",
+     "2W": {
+      "PassApp": null,
+      "Grab": 9000,
+      "TADA": 9200,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "3W": {
+      "PassApp": 13300,
+      "Grab": 13200,
+      "TADA": 13200,
+      "WOWNOW": 13000,
+      "Limi": null
+     },
+     "4W": {
+      "PassApp": 25100,
+      "Grab": 25700,
+      "TADA": 25600,
+      "WOWNOW": null,
+      "Limi": null
+     }
+    },
+    {
+     "name": "Inner city, 6.3 km",
+     "2W": {
+      "PassApp": null,
+      "Grab": 5900,
+      "TADA": 6400,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "3W": {
+      "PassApp": 8800,
+      "Grab": 8700,
+      "TADA": 9100,
+      "WOWNOW": 8900,
+      "Limi": null
+     },
+     "4W": {
+      "PassApp": 16400,
+      "Grab": 16200,
+      "TADA": 16200,
+      "WOWNOW": null,
+      "Limi": null
+     }
+    },
+    {
+     "name": "Outer city, 4.4 km",
+     "2W": {
+      "PassApp": null,
+      "Grab": 5000,
+      "TADA": 4800,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "3W": {
+      "PassApp": 7000,
+      "Grab": 7300,
+      "TADA": 6800,
+      "WOWNOW": 7000,
+      "Limi": null
+     },
+     "4W": {
+      "PassApp": 12700,
+      "Grab": 13300,
+      "TADA": 12600,
+      "WOWNOW": null,
+      "Limi": null
+     }
+    }
+   ],
+   "airport": [
+    {
+     "name": "15.7 km",
+     "2W": {
+      "PassApp": null,
+      "Grab": null,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "3W": {
+      "PassApp": 19500,
+      "Grab": 19800,
+      "TADA": 19200,
+      "WOWNOW": 19400,
+      "Limi": null
+     },
+     "4W": {
+      "PassApp": 37500,
+      "Grab": 38700,
+      "TADA": 37300,
+      "WOWNOW": null,
+      "Limi": null
+     }
+    }
+   ],
+   "province": [
+    {
+     "name": "Siem Reap",
+     "2W": {
+      "PassApp": null,
+      "Grab": null,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "3W": {
+      "PassApp": 8000,
+      "Grab": 8100,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "4W": {
+      "PassApp": 15100,
+      "Grab": 17300,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     }
+    },
+    {
+     "name": "Sihanoukville",
+     "2W": {
+      "PassApp": null,
+      "Grab": null,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "3W": {
+      "PassApp": 8200,
+      "Grab": 8200,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": 7400
+     },
+     "4W": {
+      "PassApp": 13700,
+      "Grab": 11600,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": 14500
+     }
+    },
+    {
+     "name": "Poipet",
+     "2W": {
+      "PassApp": null,
+      "Grab": null,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "3W": {
+      "PassApp": 7500,
+      "Grab": 8400,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "4W": {
+      "PassApp": null,
+      "Grab": null,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     }
+    },
+    {
+     "name": "Kampot",
+     "2W": {
+      "PassApp": null,
+      "Grab": null,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "3W": {
+      "PassApp": 7700,
+      "Grab": 7800,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "4W": {
+      "PassApp": null,
+      "Grab": null,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     }
+    },
+    {
+     "name": "Battambang",
+     "2W": {
+      "PassApp": null,
+      "Grab": null,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "3W": {
+      "PassApp": 7700,
+      "Grab": 7900,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "4W": {
+      "PassApp": null,
+      "Grab": null,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     }
+    },
+    {
+     "name": "Bavet",
+     "2W": {
+      "PassApp": null,
+      "Grab": null,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "3W": {
+      "PassApp": 13100,
+      "Grab": 21900,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     },
+     "4W": {
+      "PassApp": null,
+      "Grab": null,
+      "TADA": null,
+      "WOWNOW": null,
+      "Limi": null
+     }
+    }
+   ]
+  },
+  "source": {},
+  "changes": {
+   "from": "25 Dec 2026",
+   "fromTime": "9:00",
+   "message": [
+    "WOWNOW raised 3W by 1,100 on Phnom Penh inner 3.5 km (5,800 → 6,900), now 1,000 above PassApp.",
+    "TADA raised 2W by 200–400 on 5 Phnom Penh trips.",
+    "Grab made 10 changes of 100–200: 3 up, 7 down.",
+    "PassApp cut 4W by 100–300 on Phnom Penh inner 3.5 km."
+   ],
+   "items": [
+    {
+     "place": "Phnom Penh inner 3.5 km",
+     "route": "ITI1_ITI3",
+     "vehicle": "3W",
+     "op": "WOWNOW",
+     "service": "Tuktuk",
+     "from": 5800,
+     "to": 6900,
+     "change": 1100
+    },
+    {
+     "place": "Phnom Penh outer 3 km",
+     "route": "OTO2_OTO3",
+     "vehicle": "2W",
+     "op": "TADA",
+     "service": "Bike Fast",
+     "from": 3400,
+     "to": 3800,
+     "change": 400
+    },
+    {
+     "place": "Phnom Penh 4 km",
+     "route": "A1_ppl1.3",
+     "vehicle": "2W",
+     "op": "TADA",
+     "service": "Bike Fast",
+     "from": 4400,
+     "to": 4800,
+     "change": 400
+    },
+    {
+     "place": "Phnom Penh outer 4.4 km",
+     "route": "OTO1_A1.1",
+     "vehicle": "2W",
+     "op": "TADA",
+     "service": "Bike Fast",
+     "from": 4400,
+     "to": 4800,
+     "change": 400
+    },
+    {
+     "place": "Phnom Penh inner 3.5 km",
+     "route": "ITI1_ITI3",
+     "vehicle": "4W",
+     "op": "PassApp",
+     "service": "Standard XL",
+     "from": 15200,
+     "to": 14900,
+     "change": -300
+    },
+    {
+     "place": "Phnom Penh 2 km",
+     "route": "A1_ppl1.2",
+     "vehicle": "2W",
+     "op": "TADA",
+     "service": "Bike Fast",
+     "from": 2600,
+     "to": 2900,
+     "change": 300
+    },
+    {
+     "place": "Phnom Penh inner 3.5 km",
+     "route": "ITI1_ITI3",
+     "vehicle": "4W",
+     "op": "PassApp",
+     "service": "Standard",
+     "from": 10600,
+     "to": 10400,
+     "change": -200
+    },
+    {
+     "place": "Siem Reap 4 km",
+     "route": "A2_srl1.3",
+     "vehicle": "4W",
+     "op": "Grab",
+     "service": "Standard Car 6 seater",
+     "from": 23500,
+     "to": 23300,
+     "change": -200
+    },
+    {
+     "place": "Phnom Penh 0.5 km",
+     "route": "A1_ppl1.1",
+     "vehicle": "2W",
+     "op": "TADA",
+     "service": "Bike Fast",
+     "from": 2000,
+     "to": 2200,
+     "change": 200
+    },
+    {
+     "place": "Phnom Penh inner 3.5 km",
+     "route": "ITI1_ITI3",
+     "vehicle": "4W",
+     "op": "PassApp",
+     "service": "Economy",
+     "from": 8900,
+     "to": 8800,
+     "change": -100
+    },
+    {
+     "place": "Phnom Penh inner 3.5 km",
+     "route": "ITI1_ITI3",
+     "vehicle": "3W",
+     "op": "Grab",
+     "service": "Tuk Tuk",
+     "from": 5800,
+     "to": 5900,
+     "change": 100
+    },
+    {
+     "place": "Phnom Penh inner 3.5 km",
+     "route": "ITI1_ITI3",
+     "vehicle": "2W",
+     "op": "Grab",
+     "service": "Standard Bike",
+     "from": 4000,
+     "to": 4100,
+     "change": 100
+    },
+    {
+     "place": "Phnom Penh 10 km",
+     "route": "A1_A1.1",
+     "vehicle": "4W",
+     "op": "Grab",
+     "service": "SaveLuy Car",
+     "from": 20600,
+     "to": 20500,
+     "change": -100
+    },
+    {
+     "place": "Siem Reap 2 km",
+     "route": "A2_srl1.2",
+     "vehicle": "4W",
+     "op": "Grab",
+     "service": "Standard Car 4 seater",
+     "from": 9000,
+     "to": 8900,
+     "change": -100
+    },
+    {
+     "place": "Siem Reap 2 km",
+     "route": "A2_srl1.2",
+     "vehicle": "4W",
+     "op": "Grab",
+     "service": "Standard Car 6 seater",
+     "from": 13900,
+     "to": 13800,
+     "change": -100
+    },
+    {
+     "place": "Siem Reap 4 km",
+     "route": "A2_srl1.3",
+     "vehicle": "4W",
+     "op": "Grab",
+     "service": "Standard Car 4 seater",
+     "from": 15200,
+     "to": 15100,
+     "change": -100
+    },
+    {
+     "place": "Siem Reap 5 km",
+     "route": "A2_A2.1",
+     "vehicle": "4W",
+     "op": "Grab",
+     "service": "Standard Car 4 seater",
+     "from": 17400,
+     "to": 17300,
+     "change": -100
+    },
+    {
+     "place": "Sihanoukville 2 km",
+     "route": "A3_shvl1.2",
+     "vehicle": "3W",
+     "op": "Grab",
+     "service": "Tuk Tuk",
+     "from": 4600,
+     "to": 4700,
+     "change": 100
+    },
+    {
+     "place": "Sihanoukville 5 km",
+     "route": "A3_A3.1",
+     "vehicle": "3W",
+     "op": "Grab",
+     "service": "Tuk Tuk",
+     "from": 8300,
+     "to": 8200,
+     "change": -100
+    }
+   ]
+  }
  },
  "sticker": {
   "to": "24 Dec 2026",

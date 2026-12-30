@@ -58,6 +58,7 @@ export interface DashboardData {
   footer: string
   map: MapData
   fare: FareData
+  fareDaily?: FareDaily | null
   sticker?: StickerData   // only present once it may be shown
 }
 
@@ -148,4 +149,33 @@ export interface StickerData {
   to: string
   ops: string[]
   months: StickerMonth[]
+}
+
+// Daily fare survey, written by fare_compare.py
+export type FareByOp = Record<string, number | null>   // null = no fare returned
+
+export interface FarePosition {
+  name: string
+  "2W": FareByOp
+  "3W": FareByOp
+  "4W": FareByOp
+}
+
+export interface FareChange {
+  place: string
+  route: string
+  vehicle: "2W" | "3W" | "4W"
+  op: string
+  service: string
+  from: number
+  to: number
+  change: number
+}
+
+export interface FareDaily {
+  date: string
+  time: string
+  position: { pp: FarePosition[]; airport: FarePosition[]; province: FarePosition[] }
+  source: Partial<Record<"pp" | "province" | "airport", string>>   // spreadsheet behind each table
+  changes: { from: string; fromTime: string; message: string[]; items: FareChange[] } | null   // null = first survey
 }

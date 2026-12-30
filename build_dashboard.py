@@ -11,6 +11,7 @@ Writes docs/index.html (text only) plus docs/logo.png (PassApp logo, kept in the
 Minimal layout: tuk-tuk strip -> running now (cards) -> ended without a replacement.
 """
 import html, json, re, sqlite3, sys
+import fare_compare
 import map_data
 import sticker_data
 from datetime import date, timedelta
@@ -30,7 +31,7 @@ COLOR = {"PassApp": "#E0910F", "Grab": "#3FB950", "TADA": "#F2C230", "WOWNOW": "
          "Moove": "#5B8DEF", "Limi": "#A78BFA"}
 NOTE = {"Limi": "Sihanoukville; Phnom Penh taxi announced 27 Dec"}   # 27 Dec video: food delivery and taxi in Phnom Penh
 LOGO = {"PassApp": "logo-passapp.png", "Grab": "logo-grab.png", "TADA": "logo-tada.png",
-        "WOWNOW": "logo-wownow.png", "Moove": "logo-moove.png"}   # files in web/public/, copied to docs/ by the build
+        "WOWNOW": "logo-wownow.png", "Moove": "logo-moove.png", "Limi": "logo-limi.png"}   # files in web/public/, copied to docs/ by the build
 
 
 def dot(o):
@@ -399,6 +400,7 @@ data = {
     "kinds": [{"key": k, "label": l} for k, l in KINDS],
     "historyFrom": min(p["first_seen"] for p in promos),
     "fare": map_data.fare_rates(),
+    "fareDaily": fare_compare.build(),   # daily survey files in data/fares/; a bad file stops the build
     "sticker": sticker(),
     "map": map_data.build(promos, TODAY.isoformat(), DRAWS, PAID, fmt_date),
     "footer": ("Facebook posts, terms as printed. Value = cap × uses. Post date is the first post since "
