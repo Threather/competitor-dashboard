@@ -1,6 +1,6 @@
 {
- "build": "20261230112928",
- "updated": "30 Dec 2026, 9:05 am",
+ "build": "20261230113346",
+ "updated": "30 Dec 2026, 11:33 am",
  "latestPost": "29 Dec",
  "running": 38,
  "strip": {
@@ -2962,7 +2962,7 @@
  ],
  "historyFrom": "2026-09-05",
  "fare": {
-  "date": "25 Dec 2026",
+  "date": "30 Dec 2026",
   "operators": [
    "PassApp",
    "Grab",
@@ -4119,7 +4119,7 @@
         "service": "Comfort",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 11800
+        "fare": 11600
        },
        {
         "op": "PassApp",
@@ -4175,7 +4175,7 @@
         "service": "Economy",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 8900
+        "fare": 8800
        },
        {
         "op": "PassApp",
@@ -4287,7 +4287,7 @@
         "service": "Rormork",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 8500
+        "fare": 8400
        },
        {
         "op": "PassApp",
@@ -4343,7 +4343,7 @@
         "service": "Standard",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 10600
+        "fare": 10400
        },
        {
         "op": "PassApp",
@@ -4399,7 +4399,7 @@
         "service": "XL",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 15200
+        "fare": 14900
        },
        {
         "op": "PassApp",
@@ -4595,7 +4595,7 @@
         "service": "Premium Executive",
         "route": "A1_A1.1",
         "km": 10.0,
-        "fare": 164800
+        "fare": 164700
        },
        {
         "op": "Grab",
@@ -4707,7 +4707,7 @@
         "service": "SaveLuy Car",
         "route": "A1_A1.1",
         "km": 10.0,
-        "fare": 20600
+        "fare": 20500
        },
        {
         "op": "Grab",
@@ -4847,7 +4847,7 @@
         "service": "Tuk Tuk",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 5800
+        "fare": 5900
        },
        {
         "op": "Grab",
@@ -4959,7 +4959,7 @@
         "service": "Tuk Tuk pet",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 9800
+        "fare": 9900
        },
        {
         "op": "Grab",
@@ -5519,7 +5519,7 @@
         "service": "Tuktuk",
         "route": "ITI1_ITI3",
         "km": 3.5,
-        "fare": 5800
+        "fare": 6900
        },
        {
         "op": "WOWNOW",
@@ -5570,8 +5570,8 @@
          "n": 8,
          "kind": "3W",
          "min": 4100,
-         "base": 3101,
-         "perKm": 1500,
+         "base": 3073,
+         "perKm": 1503,
          "fee": 200
         },
         {
@@ -5580,8 +5580,8 @@
          "n": 8,
          "kind": "4W",
          "min": 4100,
-         "base": 2453,
-         "perKm": 1802,
+         "base": 2424,
+         "perKm": 1805,
          "fee": 200
         },
         {
@@ -5590,8 +5590,8 @@
          "n": 8,
          "kind": "4W",
          "min": 5100,
-         "base": 2712,
-         "perKm": 2202,
+         "base": 2656,
+         "perKm": 2208,
          "fee": 200
         },
         {
@@ -5600,8 +5600,8 @@
          "n": 8,
          "kind": "4W",
          "min": 5600,
-         "base": 2837,
-         "perKm": 2516,
+         "base": 2781,
+         "perKm": 2522,
          "fee": 200
         },
         {
@@ -5610,8 +5610,8 @@
          "n": 8,
          "kind": "4W",
          "min": 7100,
-         "base": 2755,
-         "perKm": 3515,
+         "base": 2671,
+         "perKm": 3524,
          "fee": 200
         }
        ],
@@ -5632,8 +5632,8 @@
          "n": 8,
          "kind": "3W",
          "min": 3000,
-         "base": 1788,
-         "perKm": 1114,
+         "base": 1816,
+         "perKm": 1111,
          "fee": 200
         },
         {
@@ -5642,8 +5642,8 @@
          "n": 8,
          "kind": "3W",
          "min": 7000,
-         "base": 5788,
-         "perKm": 1114,
+         "base": 5816,
+         "perKm": 1111,
          "fee": 200
         },
         {
@@ -5652,8 +5652,8 @@
          "n": 8,
          "kind": "4W",
          "min": 4000,
-         "base": 1765,
-         "perKm": 1845,
+         "base": 1809,
+         "perKm": 1833,
          "fee": 200
         },
         {
@@ -5712,8 +5712,8 @@
          "n": 8,
          "kind": "4W",
          "min": 34800,
-         "base": 21049,
-         "perKm": 14207,
+         "base": 21092,
+         "perKm": 14194,
          "fee": 200
         }
        ],
@@ -5816,8 +5816,8 @@
          "n": 8,
          "kind": "3W",
          "min": 3000,
-         "base": 1782,
-         "perKm": 1103,
+         "base": 2091,
+         "perKm": 1071,
          "fee": 200
         }
        ],
@@ -5990,21 +5990,21 @@
         "service": "Standard 4-seat",
         "route": "A2_srl1.2",
         "km": 2.0,
-        "fare": 9000
+        "fare": 8900
        },
        {
         "op": "Grab",
         "service": "Standard 4-seat",
         "route": "A2_srl1.3",
         "km": 4.0,
-        "fare": 15200
+        "fare": 15100
        },
        {
         "op": "Grab",
         "service": "Standard 4-seat",
         "route": "A2_A2.1",
         "km": 5.0,
-        "fare": 17400
+        "fare": 17300
        },
        {
         "op": "Grab",
@@ -6018,14 +6018,14 @@
         "service": "Standard 6-seat",
         "route": "A2_srl1.2",
         "km": 2.0,
-        "fare": 13900
+        "fare": 13800
        },
        {
         "op": "Grab",
         "service": "Standard 6-seat",
         "route": "A2_srl1.3",
         "km": 4.0,
-        "fare": 23500
+        "fare": 23300
        },
        {
         "op": "Grab",
@@ -6173,7 +6173,7 @@
          "n": 4,
          "kind": "4W",
          "min": 5000,
-         "base": 3243,
+         "base": 3143,
          "perKm": 2843,
          "fee": 200
         },
@@ -6183,8 +6183,8 @@
          "n": 4,
          "kind": "4W",
          "min": 5000,
-         "base": 5100,
-         "perKm": 4400,
+         "base": 4921,
+         "perKm": 4421,
          "fee": 200
         }
        ],
@@ -6409,7 +6409,7 @@
         "service": "Tuk Tuk",
         "route": "A3_shvl1.2",
         "km": 2.0,
-        "fare": 4600
+        "fare": 4700
        },
        {
         "op": "Grab",
@@ -6423,7 +6423,7 @@
         "service": "Tuk Tuk",
         "route": "A3_A3.1",
         "km": 5.0,
-        "fare": 8300
+        "fare": 8200
        },
        {
         "op": "Grab",
@@ -6437,7 +6437,7 @@
         "service": "Tuk Tuk more space",
         "route": "A3_shvl1.2",
         "km": 2.0,
-        "fare": 5300
+        "fare": 5400
        },
        {
         "op": "Grab",
@@ -6451,7 +6451,7 @@
         "service": "Tuk Tuk more space",
         "route": "A3_A3.1",
         "km": 5.0,
-        "fare": 9600
+        "fare": 9500
        },
        {
         "op": "Limi",
@@ -6572,8 +6572,8 @@
          "n": 4,
          "kind": "3W",
          "min": 3000,
-         "base": 1921,
-         "perKm": 1221,
+         "base": 2157,
+         "perKm": 1157,
          "fee": 200
         },
         {
@@ -6582,8 +6582,8 @@
          "n": 4,
          "kind": "3W",
          "min": 3500,
-         "base": 2214,
-         "perKm": 1414,
+         "base": 2450,
+         "perKm": 1350,
          "fee": 200
         },
         {
@@ -7069,7 +7069,7 @@
         "service": "Tuk Tuk more space",
         "route": "A6_A6.1",
         "km": 5.0,
-        "fare": 9004
+        "fare": 9006
        }
       ],
       "routes": 4,
@@ -7114,7 +7114,7 @@
          "n": 4,
          "kind": "3W",
          "min": 3480,
-         "base": 2185,
+         "base": 2183,
          "perKm": 1309,
          "fee": 200
         }
@@ -7444,7 +7444,7 @@
     {
      "name": "10 km",
      "2W": {
-      "PassApp": null,
+      "PassApp": 7400,
       "Grab": 9000,
       "TADA": 9200,
       "WOWNOW": null,
@@ -7468,7 +7468,7 @@
     {
      "name": "Inner city, 6.3 km",
      "2W": {
-      "PassApp": null,
+      "PassApp": 5000,
       "Grab": 5900,
       "TADA": 6400,
       "WOWNOW": null,
@@ -7492,7 +7492,7 @@
     {
      "name": "Outer city, 4.4 km",
      "2W": {
-      "PassApp": null,
+      "PassApp": 4000,
       "Grab": 5000,
       "TADA": 4800,
       "WOWNOW": null,
@@ -7687,7 +7687,11 @@
     }
    ]
   },
-  "source": {},
+  "source": {
+   "pp": "https://passapptechcomkh.sharepoint.com/:x:/r/sites/product/_layouts/15/Doc.aspx?sourcedoc=%7BA66ED9E0-A850-4EAE-B45F-224EEBAD81C7%7D&file=Province%20Pricing%20Study.xlsx&action=default&mobileredirect=true&share=cQrg2W6mUKiuTrRfIk7rrYHHEgUDHvAjTnNUBjmCtX0nENgidg",
+   "province": "https://passapptechcomkh.sharepoint.com/:x:/r/sites/product/_layouts/15/Doc.aspx?sourcedoc=%7BA66ED9E0-A850-4EAE-B45F-224EEBAD81C7%7D&file=Province%20Pricing%20Study.xlsx&action=default&mobileredirect=true&share=cQrg2W6mUKiuTrRfIk7rrYHHEgUDHvAjTnNUBjmCtX0nENgidg",
+   "airport": "https://passapptechcomkh.sharepoint.com/:x:/r/sites/product/_layouts/15/Doc.aspx?sourcedoc=%7BF3B511BA-715E-49B7-869A-3238D83B16EA%7D&file=Airport_Pricing_Monitoring.xlsx&wdLOR=c0D159186-677A-D548-ACE8-ADFA8B0C9C8F&fromShare=true&action=default&mobileredirect=true&share=cQq6EbXzXnG3SYaaMjjYOxbqEgUDSUcdjbifRVLOmqzWFBbOOA"
+  },
   "changes": {
    "from": "25 Dec 2026",
    "fromTime": "9:00",
@@ -10225,34 +10229,34 @@
     "PassApp": {
      "base": 2275,
      "perKm": 1077,
-     "src": "25 Dec"
+     "src": "30 Dec"
     },
     "Grab": {
-     "base": 2245,
-     "perKm": 1072,
-     "src": "25 Dec"
+     "base": 2262,
+     "perKm": 1071,
+     "src": "30 Dec"
     },
     "TADA": {
      "base": 2079,
      "perKm": 1106,
-     "src": "25 Dec"
+     "src": "30 Dec"
     }
    },
    "4W": {
     "PassApp": {
-     "base": 3416,
-     "perKm": 2121,
-     "src": "25 Dec"
+     "base": 3381,
+     "perKm": 2123,
+     "src": "30 Dec"
     },
     "Grab": {
      "base": 3101,
      "perKm": 2199,
-     "src": "25 Dec"
+     "src": "30 Dec"
     },
     "TADA": {
      "base": 3334,
      "perKm": 2167,
-     "src": "25 Dec"
+     "src": "30 Dec"
     }
    },
    "km": [
